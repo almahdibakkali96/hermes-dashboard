@@ -10,7 +10,7 @@
     "timezone": "Europe/Istanbul"
   },
   "page": "https://almahdibakkali96.github.io/hermes-dashboard/ports/trabzon",
-  "generated_utc": "2026-11-26T14:35:18.129Z",
+  "generated_utc": "2026-12-04T16:06:22.167Z",
   "tide_type_ar": "مختلط، نصف يومي غالباً",
   "datum": "LAT, lowest astronomical tide (chart datum, as official tide tables); heights in cm above it",
   "mean_sea_level_above_datum_cm": 8,
@@ -18,242 +18,230 @@
   "disclaimer": "Astronomical estimate. Not official harbour predictions. Not for navigation.",
   "days": [
     {
-      "date": "2026-11-26",
+      "date": "2026-12-04",
       "utc_offset_minutes": 180,
       "tides": [
         {
-          "type": "low",
-          "time_local": "06:32",
-          "time_utc": "2026-11-26T03:31:33.616Z",
-          "height_cm": 0
-        },
-        {
           "type": "high",
-          "time_local": "12:50",
-          "time_utc": "2026-11-26T09:49:46.876Z",
-          "height_cm": 10
+          "time_local": "05:15",
+          "time_utc": "2026-12-04T02:15:05.561Z",
+          "height_cm": 8
         },
         {
           "type": "low",
-          "time_local": "18:35",
-          "time_utc": "2026-11-26T15:34:44.205Z",
+          "time_local": "10:08",
+          "time_utc": "2026-12-04T07:07:30.319Z",
           "height_cm": 5
         },
         {
           "type": "high",
-          "time_local": "23:59",
-          "time_utc": "2026-11-26T20:59:10.776Z",
-          "height_cm": 12
-        }
-      ],
-      "moon": {
-        "phase_ar": "أحدب متناقص",
-        "phase_en": "Waning Gibbous",
-        "illumination": 0.94
-      }
-    },
-    {
-      "date": "2026-11-27",
-      "utc_offset_minutes": 180,
-      "tides": [
-        {
-          "type": "low",
-          "time_local": "07:09",
-          "time_utc": "2026-11-27T04:08:59.899Z",
-          "height_cm": 0
-        },
-        {
-          "type": "high",
-          "time_local": "13:28",
-          "time_utc": "2026-11-27T10:28:19.055Z",
-          "height_cm": 10
-        },
-        {
-          "type": "low",
-          "time_local": "19:16",
-          "time_utc": "2026-11-27T16:15:51.663Z",
-          "height_cm": 5
-        }
-      ],
-      "moon": {
-        "phase_ar": "أحدب متناقص",
-        "phase_en": "Waning Gibbous",
-        "illumination": 0.87
-      }
-    },
-    {
-      "date": "2026-11-28",
-      "utc_offset_minutes": 180,
-      "tides": [
-        {
-          "type": "high",
-          "time_local": "00:41",
-          "time_utc": "2026-11-27T21:41:28.109Z",
-          "height_cm": 12
-        },
-        {
-          "type": "low",
-          "time_local": "07:44",
-          "time_utc": "2026-11-28T04:43:35.262Z",
-          "height_cm": 0
-        },
-        {
-          "type": "high",
-          "time_local": "14:02",
-          "time_utc": "2026-11-28T11:02:11.569Z",
-          "height_cm": 11
-        },
-        {
-          "type": "low",
-          "time_local": "19:51",
-          "time_utc": "2026-11-28T16:50:40.232Z",
-          "height_cm": 5
-        }
-      ],
-      "moon": {
-        "phase_ar": "أحدب متناقص",
-        "phase_en": "Waning Gibbous",
-        "illumination": 0.78
-      }
-    },
-    {
-      "date": "2026-11-29",
-      "utc_offset_minutes": 180,
-      "tides": [
-        {
-          "type": "high",
-          "time_local": "01:22",
-          "time_utc": "2026-11-28T22:21:48.893Z",
-          "height_cm": 12
-        },
-        {
-          "type": "low",
-          "time_local": "08:15",
-          "time_utc": "2026-11-29T05:15:28.148Z",
-          "height_cm": 1
-        },
-        {
-          "type": "high",
-          "time_local": "14:33",
-          "time_utc": "2026-11-29T11:33:05.383Z",
-          "height_cm": 11
-        },
-        {
-          "type": "low",
-          "time_local": "20:21",
-          "time_utc": "2026-11-29T17:21:26.050Z",
-          "height_cm": 5
-        }
-      ],
-      "moon": {
-        "phase_ar": "أحدب متناقص",
-        "phase_en": "Waning Gibbous",
-        "illumination": 0.68
-      }
-    },
-    {
-      "date": "2026-11-30",
-      "utc_offset_minutes": 180,
-      "tides": [
-        {
-          "type": "high",
-          "time_local": "02:02",
-          "time_utc": "2026-11-29T23:01:41.984Z",
-          "height_cm": 12
-        },
-        {
-          "type": "low",
-          "time_local": "08:45",
-          "time_utc": "2026-11-30T05:44:36.876Z",
-          "height_cm": 2
-        },
-        {
-          "type": "high",
-          "time_local": "15:03",
-          "time_utc": "2026-11-30T12:02:31.324Z",
-          "height_cm": 11
-        },
-        {
-          "type": "low",
-          "time_local": "20:51",
-          "time_utc": "2026-11-30T17:51:10.727Z",
-          "height_cm": 5
-        }
-      ],
-      "moon": {
-        "phase_ar": "تربيع أخير",
-        "phase_en": "Last Quarter",
-        "illumination": 0.57
-      }
-    },
-    {
-      "date": "2026-12-01",
-      "utc_offset_minutes": 180,
-      "tides": [
-        {
-          "type": "high",
-          "time_local": "02:43",
-          "time_utc": "2026-11-30T23:42:34.951Z",
-          "height_cm": 11
-        },
-        {
-          "type": "low",
-          "time_local": "09:11",
-          "time_utc": "2026-12-01T06:10:53.326Z",
-          "height_cm": 2
-        },
-        {
-          "type": "high",
-          "time_local": "15:32",
-          "time_utc": "2026-12-01T12:32:06.607Z",
-          "height_cm": 10
-        },
-        {
-          "type": "low",
-          "time_local": "21:24",
-          "time_utc": "2026-12-01T18:23:55.076Z",
-          "height_cm": 5
-        }
-      ],
-      "moon": {
-        "phase_ar": "تربيع أخير",
-        "phase_en": "Last Quarter",
-        "illumination": 0.46
-      }
-    },
-    {
-      "date": "2026-12-02",
-      "utc_offset_minutes": 180,
-      "tides": [
-        {
-          "type": "high",
-          "time_local": "03:26",
-          "time_utc": "2026-12-02T00:26:09.205Z",
-          "height_cm": 10
-        },
-        {
-          "type": "low",
-          "time_local": "09:34",
-          "time_utc": "2026-12-02T06:34:01.364Z",
-          "height_cm": 3
-        },
-        {
-          "type": "high",
-          "time_local": "16:04",
-          "time_utc": "2026-12-02T13:03:40.875Z",
-          "height_cm": 10
-        },
-        {
-          "type": "low",
-          "time_local": "22:05",
-          "time_utc": "2026-12-02T19:04:41.720Z",
-          "height_cm": 4
+          "time_local": "17:25",
+          "time_utc": "2026-12-04T14:24:33.934Z",
+          "height_cm": 9
         }
       ],
       "moon": {
         "phase_ar": "هلال متناقص",
         "phase_en": "Waning Crescent",
-        "illumination": 0.36
+        "illumination": 0.17
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "utc_offset_minutes": 180,
+      "tides": [
+        {
+          "type": "low",
+          "time_local": "01:08",
+          "time_utc": "2026-12-04T22:07:38.402Z",
+          "height_cm": 4
+        },
+        {
+          "type": "high",
+          "time_local": "06:40",
+          "time_utc": "2026-12-05T03:39:30.693Z",
+          "height_cm": 7
+        },
+        {
+          "type": "low",
+          "time_local": "10:12",
+          "time_utc": "2026-12-05T07:11:43.605Z",
+          "height_cm": 6
+        },
+        {
+          "type": "high",
+          "time_local": "18:25",
+          "time_utc": "2026-12-05T15:25:22.598Z",
+          "height_cm": 9
+        }
+      ],
+      "moon": {
+        "phase_ar": "هلال متناقص",
+        "phase_en": "Waning Crescent",
+        "illumination": 0.1
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "utc_offset_minutes": 180,
+      "tides": [
+        {
+          "type": "low",
+          "time_local": "03:15",
+          "time_utc": "2026-12-06T00:15:24.411Z",
+          "height_cm": 3
+        },
+        {
+          "type": "high",
+          "time_local": "19:45",
+          "time_utc": "2026-12-06T16:45:04.298Z",
+          "height_cm": 9
+        }
+      ],
+      "moon": {
+        "phase_ar": "هلال متناقص",
+        "phase_en": "Waning Crescent",
+        "illumination": 0.05
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "utc_offset_minutes": 180,
+      "tides": [
+        {
+          "type": "low",
+          "time_local": "04:32",
+          "time_utc": "2026-12-07T01:31:56.252Z",
+          "height_cm": 2
+        },
+        {
+          "type": "high",
+          "time_local": "13:25",
+          "time_utc": "2026-12-07T10:25:27.334Z",
+          "height_cm": 7
+        },
+        {
+          "type": "low",
+          "time_local": "16:06",
+          "time_utc": "2026-12-07T13:05:48.801Z",
+          "height_cm": 7
+        },
+        {
+          "type": "high",
+          "time_local": "21:07",
+          "time_utc": "2026-12-07T18:06:36.862Z",
+          "height_cm": 9
+        }
+      ],
+      "moon": {
+        "phase_ar": "هلال متناقص",
+        "phase_en": "Waning Crescent",
+        "illumination": 0.02
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "utc_offset_minutes": 180,
+      "tides": [
+        {
+          "type": "low",
+          "time_local": "05:25",
+          "time_utc": "2026-12-08T02:25:26.254Z",
+          "height_cm": 2
+        },
+        {
+          "type": "high",
+          "time_local": "13:05",
+          "time_utc": "2026-12-08T10:04:35.949Z",
+          "height_cm": 7
+        },
+        {
+          "type": "low",
+          "time_local": "16:57",
+          "time_utc": "2026-12-08T13:57:04.253Z",
+          "height_cm": 6
+        },
+        {
+          "type": "high",
+          "time_local": "22:12",
+          "time_utc": "2026-12-08T19:11:37.969Z",
+          "height_cm": 10
+        }
+      ],
+      "moon": {
+        "phase_ar": "محاق",
+        "phase_en": "New Moon",
+        "illumination": 0
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "utc_offset_minutes": 180,
+      "tides": [
+        {
+          "type": "low",
+          "time_local": "06:07",
+          "time_utc": "2026-12-09T03:06:58.946Z",
+          "height_cm": 1
+        },
+        {
+          "type": "high",
+          "time_local": "12:44",
+          "time_utc": "2026-12-09T09:44:07.448Z",
+          "height_cm": 7
+        },
+        {
+          "type": "low",
+          "time_local": "17:32",
+          "time_utc": "2026-12-09T14:31:31.494Z",
+          "height_cm": 6
+        },
+        {
+          "type": "high",
+          "time_local": "23:01",
+          "time_utc": "2026-12-09T20:00:30.487Z",
+          "height_cm": 11
+        }
+      ],
+      "moon": {
+        "phase_ar": "محاق",
+        "phase_en": "New Moon",
+        "illumination": 0
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "utc_offset_minutes": 180,
+      "tides": [
+        {
+          "type": "low",
+          "time_local": "06:40",
+          "time_utc": "2026-12-10T03:40:03.835Z",
+          "height_cm": 1
+        },
+        {
+          "type": "high",
+          "time_local": "12:42",
+          "time_utc": "2026-12-10T09:41:38.714Z",
+          "height_cm": 8
+        },
+        {
+          "type": "low",
+          "time_local": "17:57",
+          "time_utc": "2026-12-10T14:56:54.263Z",
+          "height_cm": 5
+        },
+        {
+          "type": "high",
+          "time_local": "23:39",
+          "time_utc": "2026-12-10T20:39:16.786Z",
+          "height_cm": 11
+        }
+      ],
+      "moon": {
+        "phase_ar": "هلال متزايد",
+        "phase_en": "Waxing Crescent",
+        "illumination": 0.02
       }
     }
   ]
