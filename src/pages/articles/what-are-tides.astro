@@ -1,0 +1,191 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { articleBySlug } from '../../lib/articles';
+import { arabYearStats } from '../../lib/seas';
+import { dayExtremes, getTimezoneOffset, formatTime, portDay, type Constituent } from '../../lib/tides';
+import { nextPrincipalPhases } from '../../lib/astronomy';
+
+const meta = articleBySlug('what-are-tides');
+const BASE = (import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL + '/');
+const now = new Date();
+const year = now.getUTCFullYear();
+
+// --- Arab ports' ranges for the year (largest daily range), Iran left out as in the other Arab-sea articles
+const rows = (await arabYearStats(year)).filter(r => r.country !== 'IR');
+const byId = (id: string) => rows.find(r => r.id === id)!;
+const kuwait = byId('kuwait-city'), jeddah = byId('jeddah'), casa = byId('casablanca'), alex = byId('alexandria');
+const m = (cm: number) => (cm / 100).toFixed(1);
+const size = (cm: number) => (cm >= 100 ? `${m(cm)} م` : `${cm} سم`);
+
+// --- Live example: Casablanca's high tides today and tomorrow (its own local day)
+const casaData = (await import('../../data/places/casablanca.json')).default;
+const cons = casaData.constituents as Record<string, Constituent>;
+const tz = getTimezoneOffset(casaData.timezone, now);
+const day0 = portDay(now, tz), day1 = new Date(day0.getTime() + 86400000);
+const highs = (d: Date) => dayExtremes(cons, d, getTimezoneOffset(casaData.timezone, d)).filter(e => e.type === 'high');
+const h0 = highs(day0), h1 = highs(day1);
+const clock = (d: Date) => { const s = formatTime(d, tz); const [h, mm] = s.split(':').map(Number); return h * 60 + mm; };
+// Pair today's first high with tomorrow's high that comes 20–90 minutes later on the clock
+let pair: { a: string; b: string; delay: number } | null = null;
+for (const a of h0) {
+  for (const b of h1) {
+    const delay = clock(b.time) - clock(a.time);
+    if (delay >= 20 && delay <= 90 && !pair) pair = { a: formatTime(a.time, tz), b: formatTime(b.time, tz), delay };
+  }
+}
+const dayName = (d: Date) => d.toLocaleDateString('ar-EG-u-nu-latn', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+
+// --- Next spring tides: the next new and full moons
+const springs = nextPrincipalPhases(now, 4).filter(p => p.target === 0 || p.target === 0.5).map(p => ({
+  name: p.nameAr, emoji: p.emoji,
+  date: p.date.toLocaleDateString('ar-EG-u-nu-latn', { timeZone: 'Asia/Riyadh', weekday: 'long', day: 'numeric', month: 'long' }),
+}));
+
+const bars = [kuwait, casa, alex, jeddah];
+const barMax = Math.max(...bars.map(b => b.maxRange));
+
+const toc = [
+  { id: 'definition', label: 'تعريف المد والجزر' },
+  { id: 'cause', label: 'ما سبب المد والجزر؟' },
+  { id: 'twice', label: 'لماذا مرتين في اليوم؟' },
+  { id: 'sun', label: 'دور الشمس: المد الربيعي والمحاقي' },
+  { id: 'places', label: 'لماذا يختلف من بحر إلى بحر؟' },
+  { id: 'life', label: 'المد والجزر والحياة على الشاطئ' },
+  { id: 'energy', label: 'طاقة المد والجزر' },
+];
+const takeaways = [
+  '<strong>المد</strong> ارتفاع مستوى سطح البحر، و<strong>الجزر</strong> انخفاضه، ويتعاقبان بانتظام في أكثر سواحل العالم مرتين في اليوم.',
+  'سببه <strong>جاذبية القمر</strong> أولاً ثم <strong>جاذبية الشمس</strong>، مع دوران الأرض حول نفسها.',
+  'يتأخر المد نحو <strong>50 دقيقة كل يوم</strong>، لأن القمر يعود إلى الموضع نفسه في سمائنا كل 24 ساعة و50 دقيقة.',
+  `يكون أقوى عند <strong>البدر والمحاق</strong> (المد الربيعي)، ويختلف كثيراً من مكان إلى آخر: نحو <strong>${m(kuwait.maxRange)} م</strong> في الكويت، و<strong>${jeddah.maxRange} سم</strong> فقط في جدة.`,
+];
+const faq = [
+  { q: 'ما هو المد والجزر؟', a: 'المد والجزر ارتفاع مستوى سطح البحر وانخفاضه بانتظام. يسمى ارتفاع الماء مداً، وانخفاضه جزراً، ويحدث في أكثر السواحل مرتين في اليوم بسبب جاذبية القمر والشمس ودوران الأرض.' },
+  { q: 'ما سبب حدوث المد والجزر؟', a: 'يحدث بسبب جاذبية القمر أساساً، ثم جاذبية الشمس. يجذب القمر الماء القريب منه أكثر مما يجذب مركز الأرض، ويجذب مركز الأرض أكثر من الماء البعيد عنه، فينتفخ الماء في الجهتين. وحين تدور الأرض حول نفسها يمر كل ساحل بالانتفاخين، فيأتيه المد مرتين.' },
+  { q: 'كم مرة يحدث المد والجزر في اليوم؟', a: 'في أكثر السواحل يحدث مدّان وجزران كل 24 ساعة و50 دقيقة. وفي بعض الأماكن، كبعض موانئ الخليج العربي في بعض الأيام، يحدث مد واحد وجزر واحد فقط، وفي البحر المتوسط ووسط البحر الأحمر يكون المد صغيراً لا يكاد يُرى.' },
+  { q: 'لماذا يتأخر المد كل يوم؟', a: 'لأن القمر يدور حول الأرض في اتجاه دورانها نفسه، فتحتاج الأرض إلى نحو 50 دقيقة إضافية كل يوم حتى يعود القمر إلى الموضع نفسه فوق الساحل. لذلك يتأخر المد والجزر نحو 50 دقيقة كل يوم في المتوسط.' },
+  { q: 'هل للشمس دور في المد والجزر؟', a: 'نعم. قوة الشمس في رفع الماء نحو نصف قوة القمر تقريباً (46%). حين تصطف الشمس والقمر والأرض عند البدر والمحاق تتجمع القوتان فيكون المد الربيعي القوي، وحين يكون القمر في التربيع تتعارضان فيكون المد المحاقي الضعيف.' },
+  { q: 'طاقة المد والجزر نوع من أنواع الطاقة؟', a: 'طاقة المد والجزر نوع من أنواع الطاقة المتجددة، لأنها تأتي من حركة الماء التي يجددها القمر والشمس كل يوم. تُحوَّل إلى كهرباء بسدود أو توربينات في مصبات وخلجان يكون فيها المد كبيراً، مثل محطة لارانس في فرنسا ومحطة بحيرة سيهوا في كوريا الجنوبية.' },
+];
+---
+
+<ArticleLayout meta={meta} toc={toc} takeaways={takeaways} faq={faq} relatedPorts={['kuwait-city', 'casablanca', 'jeddah', 'alexandria']}>
+  <svg slot="art" viewBox="0 0 300 220" class="w-full h-auto" aria-hidden="true">
+    <ellipse cx="110" cy="110" rx="92" ry="66" fill="rgba(45,212,191,.35)" stroke="#5eead4" stroke-width="2"/>
+    <circle cx="110" cy="110" r="52" fill="#0f3d5c" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="262" cy="110" r="18" fill="#e2e8f0"/>
+    <path d="M168 110 H236" stroke="#fde68a" stroke-width="3" stroke-dasharray="4 6"/>
+    <text x="110" y="116" text-anchor="middle" fill="#e2e8f0" font-size="16">الأرض</text>
+    <text x="262" y="150" text-anchor="middle" fill="#cbd5e1" font-size="14">القمر</text>
+  </svg>
+
+  <h2 id="definition">تعريف المد والجزر</h2>
+  <p><strong>المد والجزر</strong> ارتفاع مستوى سطح البحر وانخفاضه بانتظام. حين يرتفع الماء ويتقدم نحو اليابسة نسميه <strong>مداً</strong>، وحين ينخفض ويتراجع ويكشف الرمل والصخور نسميه <strong>جزراً</strong>. وأعلى نقطة يبلغها الماء هي «المد العالي»، وأدنى نقطة هي «الجزر المنخفض»، ويسمى الفرق بينهما <strong>مدى المد</strong>.</p>
+  <p>على أكثر سواحل العالم يتكرر ذلك <strong>مرتين في اليوم</strong>: مدّان وجزران، بين كل مد وجزر نحو 6 ساعات و12 دقيقة. ولا علاقة للمد بالموج ولا بالريح: الموج يتحرك في ثوانٍ، أما المد فيرفع البحر كله ببطء على مدى ساعات.</p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="v">2×</div><div class="l">مدّان وجزران في أكثر السواحل كل يوم</div></div>
+    <div class="stat"><div class="v">6</div><div class="l">ساعات تقريباً بين المد والجزر</div></div>
+    <div class="stat"><div class="v">50</div><div class="l">دقيقة يتأخرها المد كل يوم في المتوسط</div></div>
+  </div>
+
+  <h2 id="cause">ما سبب المد والجزر؟</h2>
+  <p>السبب الأول هو <strong>جاذبية القمر</strong>. القمر يجذب الأرض كلها، لكن الجاذبية تضعف مع المسافة، فيجذب الماءَ في الجهة القريبة منه أكثر مما يجذب مركز الأرض، فيرتفع الماء نحوه قليلاً. وفي الجهة البعيدة يحدث العكس: يجذب القمر مركز الأرض أكثر مما يجذب الماء البعيد، فيتخلف الماء هناك ويرتفع هو أيضاً.</p>
+  <p>والنتيجة أن ماء المحيطات يأخذ شكلاً متطاولاً قليلاً فيه <strong>انتفاخان</strong>: واحد في الجهة المواجهة للقمر، وآخر في الجهة المقابلة. وبينهما ينخفض الماء.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 680 305" class="w-full h-auto" role="img" aria-label="الأرض والقمر وانتفاخا المد">
+      <ellipse cx="280" cy="150" rx="170" ry="112" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+      <circle cx="280" cy="150" r="92" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+      <text x="280" y="160" text-anchor="middle" font-size="30" fill="#334155" font-weight="700">الأرض</text>
+      <circle cx="615" cy="150" r="28" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+      <text x="615" y="215" text-anchor="middle" font-size="26" fill="#334155">القمر</text>
+      <path d="M470 150 H572" stroke="#d97706" stroke-width="3" stroke-dasharray="6 6"/>
+      <path d="M572 150 l-12 -7 v14z" fill="#d97706"/>
+      <text x="521" y="132" text-anchor="middle" font-size="22" fill="#b45309">الجاذبية</text>
+      <text x="418" y="160" text-anchor="middle" font-size="30" fill="#0f766e" font-weight="700">مد</text>
+      <text x="142" y="160" text-anchor="middle" font-size="30" fill="#0f766e" font-weight="700">مد</text>
+      <text x="280" y="30" text-anchor="middle" font-size="28" fill="#9a3412" font-weight="700">جزر</text>
+      <text x="280" y="295" text-anchor="middle" font-size="28" fill="#9a3412" font-weight="700">جزر</text>
+    </svg>
+    <figcaption>انتفاخان من الماء: واحد نحو القمر وآخر في الجهة المقابلة. الرسم مبالغ فيه كثيراً، ففي المحيط المفتوح لا يتجاوز الانتفاخ نصف متر تقريباً.</figcaption>
+  </figure>
+
+  <div class="callout fact"><span class="ic">💡</span><div>لماذا القمر أقوى من الشمس، وهي أكبر منه بكثير؟ لأن قوة المد لا تعتمد على حجم الجاذبية بل على <strong>الفرق</strong> بين جذبها للجهة القريبة والجهة البعيدة من الأرض، وهذا الفرق يضعف بسرعة كبيرة مع المسافة. والقمر أقرب إلينا بنحو 390 مرة، فيغلب أثره.</div></div>
+
+  <h2 id="twice">لماذا يحدث المد مرتين في اليوم؟</h2>
+  <p>الانتفاخان ثابتان تقريباً في اتجاه القمر، والأرض <strong>تدور تحتهما</strong> مرة كل يوم. فيمر كل ساحل بالانتفاخ الأول فيأتيه مد، ثم بمنطقة منخفضة فيأتيه جزر، ثم بالانتفاخ الثاني فيأتيه مد آخر، ثم جزر.</p>
+  <p>لكن القمر نفسه يتقدم في مداره حول الأرض في اتجاه دورانها، فتحتاج الأرض إلى نحو <strong>24 ساعة و50 دقيقة</strong> حتى يعود القمر فوق الساحل نفسه. لذلك يتأخر المد كل يوم نحو 50 دقيقة.</p>
+  {pair && (
+    <div class="callout tip"><span class="ic">🕐</span><div>مثال من حساباتنا في <a href={`${BASE}ports/casablanca`}>الدار البيضاء</a>: يأتي أحد المدّين العاليين يوم {dayName(day0)} في الساعة <span class="latin">{pair.a}</span>، ويوم {dayName(day1)} في الساعة <span class="latin">{pair.b}</span>، أي بعد <span class="latin">{pair.delay}</span> دقيقة. ولا يتأخر المد بالقدر نفسه كل يوم: يقصر التأخر قرب البدر والمحاق ويطول قرب التربيع، ومتوسطه على الشهر نحو 50 دقيقة.</div></div>
+  )}
+  <p>ولهذا لا يصلح أن تحفظ موعد المد في شاطئك وتعود إليه كل يوم في الساعة نفسها، بل تحتاج إلى <a href={`${BASE}articles/how-to-read-tide-table`}>جدول المد والجزر</a> لكل يوم.</p>
+
+  <h2 id="sun">دور الشمس: المد الربيعي والمد المحاقي</h2>
+  <p>للشمس أيضاً أثر في رفع الماء، يبلغ نحو <strong>46%</strong> من أثر القمر. ويتغير اتجاهها من القمر على مدار الشهر القمري:</p>
+  <figure class="figure">
+    <svg viewBox="0 0 680 230" class="w-full h-auto" role="img" aria-label="المد الربيعي والمد المحاقي">
+      <g>
+        <circle cx="40" cy="105" r="26" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+        <ellipse cx="190" cy="105" rx="58" ry="38" fill="#99f6e4" stroke="#14b8a6" stroke-width="2"/>
+        <circle cx="190" cy="105" r="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="290" cy="105" r="12" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+        <text x="170" y="185" text-anchor="middle" font-size="30" font-weight="700" fill="#0f766e">مد ربيعي</text>
+        <text x="170" y="222" text-anchor="middle" font-size="22" fill="#475569">بدر أو محاق</text>
+      </g>
+      <line x1="340" y1="10" x2="340" y2="225" stroke="#e2e8f0" stroke-width="2"/>
+      <g>
+        <circle cx="385" cy="105" r="26" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+        <ellipse cx="530" cy="105" rx="34" ry="42" fill="#99f6e4" stroke="#14b8a6" stroke-width="2"/>
+        <circle cx="530" cy="105" r="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <circle cx="530" cy="25" r="12" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+        <text x="510" y="185" text-anchor="middle" font-size="30" font-weight="700" fill="#b45309">مد محاقي</text>
+        <text x="510" y="222" text-anchor="middle" font-size="22" fill="#475569">تربيع أول أو أخير</text>
+      </g>
+    </svg>
+    <figcaption>حين تصطف الشمس والقمر تتجمع قوتاهما فيكبر المد، وحين يتعامدان تتعارضان فيصغر.</figcaption>
+  </figure>
+  <ul class="bullets">
+    <li><strong>المد الربيعي</strong>: عند البدر والمحاق، حين تقع الشمس والقمر والأرض على خط واحد. يرتفع المد أعلى وينخفض الجزر أدنى، والتيار أقوى. ولا علاقة لاسمه بفصل الربيع: يأتي مرتين كل شهر.</li>
+    <li><strong>المد المحاقي</strong>: عند التربيع الأول والأخير، حين يكون القمر في زاوية قائمة مع الشمس. يكون الفرق بين المد والجزر أصغر والماء أهدأ.</li>
+  </ul>
+  {springs.length > 0 && (
+    <p>أيام المد الربيعي القادمة تقع حول {springs.map((s, i) => <>{i > 0 && ' ثم '}<strong>{s.name}</strong> {s.emoji} يوم {s.date}</>)}، وقد يتأخر أقوى مد عنها يوماً أو يومين في بعض السواحل.</p>
+  )}
+  <p>وهذه الدورة هي سر علاقة <a href={`${BASE}articles/moon-phases-fishing`}>أطوار القمر بالصيد</a>، وسبب <a href={`${BASE}articles/tide-coefficient`}>معامل المد</a> الذي يرتفع وينخفض مرتين كل شهر.</p>
+
+  <h2 id="places">لماذا يختلف المد من بحر إلى بحر؟</h2>
+  <p>لو كانت الأرض كلها مغطاة بمحيط عميق واحد لكان المد متشابهاً في كل مكان. لكن القارات تقطع طريق الماء، فتتحرك موجة المد داخل كل بحر بحسب <strong>شكله وعمقه</strong>: تكبر في الخلجان الضحلة الطويلة، وتصغر في البحار شبه المغلقة. لذلك يختلف المد كثيراً بين موانئنا العربية:</p>
+  <figure class="figure">
+    <div class="space-y-3">
+      {bars.map(b => (
+        <a href={`${BASE}ports/${b.id}`} class="flex items-center gap-3 group">
+          <span class="w-28 shrink-0 text-sm font-semibold group-hover:text-[var(--accent-text)]">{b.name_ar}</span>
+          <span class="flex-1 h-6 rounded-md bg-[var(--surface-elevated)] overflow-hidden">
+            <span class="block h-full rounded-md bg-teal-500" style={`width:${Math.max(3, (b.maxRange / barMax) * 100)}%`}></span>
+          </span>
+          <span class="w-16 shrink-0 text-sm font-semibold">{size(b.maxRange)}</span>
+        </a>
+      ))}
+    </div>
+    <figcaption>أكبر فرق بين المد والجزر في يوم واحد خلال {year}، من حسابات ArabTides.</figcaption>
+  </figure>
+  <ul class="bullets">
+    <li><strong>الخليج العربي</strong>: تدخل موجة المد من مضيق هرمز وتتجمع في رأس الخليج الضحل، فيبلغ الفرق في الكويت نحو {m(kuwait.maxRange)} م في أقوى أيام السنة.</li>
+    <li><strong>ساحل المغرب الأطلسي</strong>: مفتوح على المحيط، فيأتي المد منتظماً مرتين في اليوم بفرق يقارب {m(casa.maxRange)} م في الدار البيضاء.</li>
+    <li><strong>البحر المتوسط</strong>: بحر شبه مغلق لا يتصل بالمحيط إلا بمضيق جبل طارق، فلا يدخله إلا مد صغير: نحو {alex.maxRange} سم في الإسكندرية.</li>
+    <li><strong>وسط البحر الأحمر</strong>: قرب جدة وبورتسودان نقطة يكاد المد يختفي حولها، فلا يتجاوز الفرق {jeddah.maxRange} سم في جدة.</li>
+  </ul>
+  <p>ويختلف أيضاً <strong>نوع المد</strong>: ففي بعض السواحل مدّان متساويان كل يوم، وفي غيرها مدّان مختلفان، وفي بعضها مد واحد فقط. نشرح ذلك بالرسوم في <a href={`${BASE}articles/how-to-read-tide-table`}>كيف تقرأ جدول المد والجزر</a>، ونرتب الموانئ كلها في <a href={`${BASE}articles/strongest-tides-arab-world`}>أين يكون المد أقوى في العالم العربي</a>.</p>
+
+  <h2 id="life">المد والجزر والحياة على الشاطئ</h2>
+  <p>الشريط الذي يغمره الماء عند المد وينكشف عند الجزر يسمى <strong>منطقة المد والجزر</strong>، وتعيش فيه كائنات تتحمل الماء والهواء معاً: السرطانات وبلح البحر والقواقع ونجوم البحر، والأسماك الصغيرة التي تبقى في برك الصخور. وتأتي الطيور المهاجرة إلى المسطحات الطينية عند الجزر لتتغذى عليها.</p>
+  <p>ويهم المد الصياد أيضاً: الماء المتحرك يحمل الغذاء فتنشط الأسماك، والمد العالي يقرّبها من الشاطئ. لكنه قد يكون خطراً: في السواحل ذات المد الكبير يرتفع الماء أسرع ما يكون في منتصف المد، وقد يقطع الطريق إلى صخرة كنت تمشي إليها على الرمل. اقرأ <a href={`${BASE}articles/tide-safety-rule-of-twelfths`}>قاعدة الاثني عشر</a> قبل أن تخرج.</p>
+  <div class="pull">المد لا يغيّر عمق الماء فقط، بل يغيّر شكل الشاطئ كله مرتين في اليوم.</div>
+
+  <h2 id="energy">طاقة المد والجزر</h2>
+  <p>طاقة المد والجزر نوع من أنواع <strong>الطاقة المتجددة</strong>، لأن القمر والشمس يجددان حركة الماء كل يوم دون وقود. تُبنى لها سدود في مصبات الأنهار والخلجان ذات المد الكبير، فيمر الماء عبر توربينات وهو يدخل ويخرج، أو تُوضع توربينات تحت الماء في مضائق يجري فيها التيار بقوة.</p>
+  <p>من أشهر محطاتها <strong>محطة لارانس</strong> في فرنسا، التي تعمل منذ 1966 بقدرة 240 ميغاواط، و<strong>محطة بحيرة سيهوا</strong> في كوريا الجنوبية، التي افتُتحت عام 2011 بقدرة 254 ميغاواط. وميزتها أن المد يُعرف موعده مسبقاً بدقة، بخلاف الريح والشمس، لكنها تحتاج إلى فرق كبير بين المد والجزر ومكان مناسب، وقد تؤثر سدودها في بيئة المصبات.</p>
+
+  <div class="callout tip"><span class="ic">🌊</span><div>هل تريد أن ترى المد في شاطئك؟ اختر ميناءك من <a href={`${BASE}#ports`}>قائمة الموانئ</a>: نرسم لك منحنى المد لليوم كله، مع أوقات المد العالي والجزر المنخفض لسبعة أيام.</div></div>
+</ArticleLayout>

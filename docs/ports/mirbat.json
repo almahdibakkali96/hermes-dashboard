@@ -10,48 +10,13 @@
     "timezone": "Asia/Muscat"
   },
   "page": "https://almahdibakkali96.github.io/hermes-dashboard/ports/mirbat",
-  "generated_utc": "2026-12-08T17:20:55.093Z",
+  "generated_utc": "2026-12-08T20:32:23.324Z",
   "tide_type_ar": "مختلط، نصف يومي غالباً",
   "datum": "LAT, lowest astronomical tide (chart datum, as official tide tables); heights in cm above it",
   "mean_sea_level_above_datum_cm": 128,
   "source": "EOT20 ocean tide model, Hart-Davis et al. 2021, doi:10.17882/79489, CC BY 4.0 — computed by ArabTides",
   "disclaimer": "Astronomical estimate. Not official harbour predictions. Not for navigation.",
   "days": [
-    {
-      "date": "2026-12-08",
-      "utc_offset_minutes": 240,
-      "tides": [
-        {
-          "type": "low",
-          "time_local": "02:24",
-          "time_utc": "2026-12-07T22:23:50.858Z",
-          "height_cm": 162
-        },
-        {
-          "type": "high",
-          "time_local": "06:23",
-          "time_utc": "2026-12-08T02:23:12.942Z",
-          "height_cm": 176
-        },
-        {
-          "type": "low",
-          "time_local": "14:40",
-          "time_utc": "2026-12-08T10:39:55.556Z",
-          "height_cm": 30
-        },
-        {
-          "type": "high",
-          "time_local": "22:56",
-          "time_utc": "2026-12-08T18:55:37.375Z",
-          "height_cm": 179
-        }
-      ],
-      "moon": {
-        "phase_ar": "محاق",
-        "phase_en": "New Moon",
-        "illumination": 0
-      }
-    },
     {
       "date": "2026-12-09",
       "utc_offset_minutes": 240,
@@ -117,9 +82,9 @@
         }
       ],
       "moon": {
-        "phase_ar": "هلال متزايد",
-        "phase_en": "Waxing Crescent",
-        "illumination": 0.03
+        "phase_ar": "محاق",
+        "phase_en": "New Moon",
+        "illumination": 0.01
       }
     },
     {
@@ -148,7 +113,7 @@
       "moon": {
         "phase_ar": "هلال متزايد",
         "phase_en": "Waxing Crescent",
-        "illumination": 0.06
+        "illumination": 0.03
       }
     },
     {
@@ -183,7 +148,7 @@
       "moon": {
         "phase_ar": "هلال متزايد",
         "phase_en": "Waxing Crescent",
-        "illumination": 0.12
+        "illumination": 0.07
       }
     },
     {
@@ -218,7 +183,7 @@
       "moon": {
         "phase_ar": "هلال متزايد",
         "phase_en": "Waxing Crescent",
-        "illumination": 0.18
+        "illumination": 0.13
       }
     },
     {
@@ -253,7 +218,42 @@
       "moon": {
         "phase_ar": "هلال متزايد",
         "phase_en": "Waxing Crescent",
-        "illumination": 0.26
+        "illumination": 0.19
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "utc_offset_minutes": 240,
+      "tides": [
+        {
+          "type": "high",
+          "time_local": "01:32",
+          "time_utc": "2026-12-14T21:31:33.636Z",
+          "height_cm": 182
+        },
+        {
+          "type": "low",
+          "time_local": "08:08",
+          "time_utc": "2026-12-15T04:07:52.830Z",
+          "height_cm": 135
+        },
+        {
+          "type": "high",
+          "time_local": "10:55",
+          "time_utc": "2026-12-15T06:54:58.533Z",
+          "height_cm": 139
+        },
+        {
+          "type": "low",
+          "time_local": "18:07",
+          "time_utc": "2026-12-15T14:07:04.726Z",
+          "height_cm": 78
+        }
+      ],
+      "moon": {
+        "phase_ar": "هلال متزايد",
+        "phase_en": "Waxing Crescent",
+        "illumination": 0.27
       }
     }
   ]

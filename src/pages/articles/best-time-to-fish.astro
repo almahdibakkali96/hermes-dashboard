@@ -1,0 +1,164 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { articleBySlug } from '../../lib/articles';
+import { dayExtremes, getTimezoneOffset, formatTime, portDay, type Constituent } from '../../lib/tides';
+import { sunTimes, moonTimes, nextPrincipalPhases } from '../../lib/astronomy';
+import { ratingsFrom, fishLabels, fishColors } from '../../lib/fishing';
+import placesIndex from '../../data/places/places_index.json';
+
+const meta = articleBySlug('best-time-to-fish');
+const BASE = (import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL + '/');
+const now = new Date();
+const places = placesIndex as { id: string; name_ar: string; lat: number; lon: number }[];
+
+// --- Today in eight Arab ports, each in its own local day and time
+const portIds = ['kuwait-city', 'dammam', 'doha', 'dubai', 'muscat', 'jeddah', 'alexandria', 'casablanca'];
+const mins = (s: string) => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const fmt = (x: number) => { x = ((Math.round(x) % 1440) + 1440) % 1440; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
+const rows = [];
+for (const id of portIds) {
+  const p = places.find(x => x.id === id)!;
+  const data = (await import(`../../data/places/${id}.json`)).default;
+  const cons = data.constituents as Record<string, Constituent>;
+  const tz = getTimezoneOffset(data.timezone, now);
+  const day = portDay(now, tz);
+  const sun = sunTimes(day, p.lat, p.lon, tz);
+  const moon = moonTimes(day, p.lat, p.lon, tz);
+  const ex = dayExtremes(cons, day, tz);
+  const rating = ratingsFrom(cons, day, 1, tz)[0].rating;
+  rows.push({
+    id, name: p.name_ar, rating,
+    dawn: sun.sunrise ? `${fmt(mins(sun.sunrise) - 60)}–${fmt(mins(sun.sunrise) + 60)}` : '—',
+    dusk: sun.sunset ? `${fmt(mins(sun.sunset) - 60)}–${fmt(mins(sun.sunset) + 60)}` : '—',
+    major: moon.lunarTransit ? `${fmt(mins(moon.lunarTransit) - 60)}–${fmt(mins(moon.lunarTransit) + 60)}` : '—',
+    turns: ex.map(e => ({ t: formatTime(e.time, tz), high: e.type === 'high' })),
+  });
+}
+const dateAr = portDay(now, 180).toLocaleDateString('ar-EG-u-nu-latn', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+// --- The next new and full moons: the strongest tides and solunar days
+const strong = nextPrincipalPhases(now, 4).filter(p => p.target === 0 || p.target === 0.5).map(p => ({
+  name: p.nameAr, emoji: p.emoji,
+  date: p.date.toLocaleDateString('ar-EG-u-nu-latn', { timeZone: 'Asia/Riyadh', weekday: 'long', day: 'numeric', month: 'long' }),
+}));
+
+const toc = [
+  { id: 'short', label: 'الجواب المختصر' },
+  { id: 'hour', label: 'أفضل وقت في اليوم' },
+  { id: 'tide', label: 'أفضل وقت حسب المد' },
+  { id: 'moon', label: 'أفضل الأيام حسب القمر' },
+  { id: 'season', label: 'أفضل الفصول' },
+  { id: 'shore-boat', label: 'من الشاطئ أم من القارب؟' },
+  { id: 'today', label: 'أوقات اليوم في ثمانية موانئ' },
+];
+const takeaways = [
+  'أفضل وقت للصيد في أكثر الأيام <strong>الفجر</strong> وما بعده، و<strong>الساعة التي قبل الغروب</strong>: الضوء خافت والأسماك تقترب لتتغذى.',
+  'اصطد والماء <strong>يتحرك</strong>: الساعات الوسطى بين المد والجزر أنشط من وقفة الماء عند المد أو الجزر نفسه.',
+  'أقوى الأيام حول <strong>البدر والمحاق</strong>، حين يكون المد في أقواه وتكون فترات السولونار أقوى.',
+  'أفضل ساعة هي التي <strong>تجتمع</strong> فيها هذه الثلاثة: ضوء خافت، وماء يتحرك، وفترة نشاط القمر.',
+];
+const faq = [
+  { q: 'ما هو أفضل وقت للصيد في البحر؟', a: 'في أكثر الأيام: من الفجر إلى ما بعد شروق الشمس بساعة أو ساعتين، ومن الساعة التي قبل الغروب إلى ما بعده بقليل، بشرط أن يكون الماء متحركاً لا واقفاً. وتزيد فرصتك في الأيام القريبة من البدر والمحاق.' },
+  { q: 'هل الصيد أفضل في المد أم في الجزر؟', a: 'الأهم أن يكون الماء متحركاً. من الشاطئ يفضّل كثير من الصيادين الساعتين الأوليين من ارتفاع الماء، لأن المد يقرّب الأسماك من الساحل. وأضعف الأوقات غالباً وقفة الماء عند أعلى المد أو أدنى الجزر، حين يكاد التيار يتوقف.' },
+  { q: 'ما أفضل وقت للصيد من الشاطئ؟', a: 'الفجر وقبل الغروب، مع ارتفاع الماء بعد الجزر. في هذا الوقت تقترب الأسماك من الشاطئ لتتغذى على ما يحمله الماء، ويكون الضوء خافتاً فتكون أقل حذراً.' },
+  { q: 'هل الصيد في الليل أفضل؟', a: 'في الصيف، خاصة في الخليج والبحر الأحمر، يكون الليل غالباً أفضل من النهار الحار، وكثير من الأسماك تتغذى في الظلام. وفي ليالي البدر تكون الإضاءة أقوى والمد أكبر. احمل مصباحاً وسترة نجاة، ولا تصطد وحدك على الصخور ليلاً.' },
+  { q: 'كيف أعرف أفضل وقت للصيد اليوم في مدينتي؟', a: 'افتح صفحة ميناءك على ArabTides: فيها تقييم الصيد لليوم من 1 إلى 5، وأوقات المد والجزر، وشروق الشمس وغروبها، وفترات السولونار، لسبعة أيام. ابحث عن الساعة التي يجتمع فيها الفجر أو الغروب مع حركة الماء.' },
+];
+---
+
+<ArticleLayout meta={meta} toc={toc} takeaways={takeaways} faq={faq} relatedPorts={['kuwait-city', 'dubai', 'alexandria', 'casablanca']}>
+  <svg slot="art" viewBox="0 0 300 220" class="w-full h-auto" aria-hidden="true">
+    <circle cx="150" cy="150" r="46" fill="#fbbf24" opacity=".9"/>
+    <rect x="0" y="150" width="300" height="70" fill="#0b2540"/>
+    <path d="M0 152 C50 140 100 164 150 152 S250 140 300 152" fill="none" stroke="#5eead4" stroke-width="4"/>
+    <path d="M70 40 Q120 90 128 150" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M40 30 L70 40" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M200 190 l24 -10 l-5 10 l5 10z" fill="#2dd4bf"/>
+  </svg>
+
+  <h2 id="short">الجواب المختصر</h2>
+  <p>لا توجد ساعة واحدة تصلح لكل بحر وكل سمكة، لكن أكثر الصيادين يتفقون على ثلاثة أشياء: <strong>الضوء الخافت</strong> عند الفجر وقبل الغروب، و<strong>الماء المتحرك</strong> بين المد والجزر، و<strong>الأيام القريبة من البدر والمحاق</strong>. وكلما اجتمعت هذه الثلاثة في ساعة واحدة كانت فرصتك أكبر.</p>
+  <div class="stat-grid">
+    <div class="stat"><div class="v">🌅</div><div class="l">الفجر وساعة قبل الغروب</div></div>
+    <div class="stat"><div class="v">🌊</div><div class="l">الماء يتحرك، لا واقف</div></div>
+    <div class="stat"><div class="v">🌕🌑</div><div class="l">أيام البدر والمحاق</div></div>
+  </div>
+
+  <h2 id="hour">أفضل وقت للصيد في اليوم</h2>
+  <p>في الضوء القوي تبقى أسماك كثيرة في الماء الأعمق أو بين الصخور، لأنها تُرى بسهولة. وعند <strong>الفجر</strong> و<strong>قبل الغروب</strong> يخفت الضوء، فتخرج لتتغذى وتقترب من الشاطئ، وتكون أقل حذراً من خيطك وطعمك. لذلك يبدأ كثير من الصيادين قبل الشروق بساعة، ويعودون إلى الماء في الساعة الأخيرة من النهار.</p>
+  <ul class="bullets">
+    <li><strong>الفجر</strong>: من نحو ساعة قبل الشروق إلى ساعة أو ساعتين بعده. الماء أبرد، والشاطئ هادئ.</li>
+    <li><strong>قبل الغروب</strong>: من نحو ساعة قبله إلى ما بعده بقليل.</li>
+    <li><strong>الليل</strong>: في الصيف يكون غالباً أفضل من النهار، خاصة في الخليج، إذ تتجاوز حرارة سطح البحر فيه 32 درجة في أشد الشهور حراً، فتتغذى أسماك كثيرة في ساعات الظلام الأبرد.</li>
+    <li><strong>منتصف النهار</strong>: أضعف الأوقات غالباً من الشاطئ، إلا إذا وافق مداً قوياً متحركاً أو يوماً غائماً.</li>
+  </ul>
+
+  <h2 id="tide">أفضل وقت للصيد حسب المد</h2>
+  <p>الماء المتحرك يحمل الغذاء: صغار الأسماك والربيان والديدان التي يقتلعها التيار من القاع. فتنشط الأسماك الكبيرة لتتغذى عليها. أما عند أعلى المد وأدنى الجزر فيكاد الماء يقف دقائق طويلة، وتقل الحركة.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 680 230" class="w-full h-auto" role="img" aria-label="منحنى المد وأفضل ساعات الصيد">
+      <rect x="90" y="40" width="50" height="135" rx="6" fill="#ccfbf1"/>
+      <rect x="240" y="40" width="50" height="135" rx="6" fill="#ccfbf1"/>
+      <rect x="390" y="40" width="50" height="135" rx="6" fill="#ccfbf1"/>
+      <rect x="540" y="40" width="50" height="135" rx="6" fill="#ccfbf1"/>
+      <path d="M40 170 C110 170 120 40 190 40 S270 170 340 170 S420 40 490 40 S570 170 640 170" fill="none" stroke="#0d9488" stroke-width="4"/>
+      <text x="190" y="26" text-anchor="middle" font-size="20" fill="#475569">مد عالٍ: الماء يقف</text>
+      <text x="490" y="26" text-anchor="middle" font-size="20" fill="#475569">مد عالٍ: الماء يقف</text>
+      <text x="340" y="194" text-anchor="middle" font-size="20" fill="#475569">جزر: الماء يقف</text>
+      <text x="115" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">يرتفع</text>
+      <text x="265" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">ينخفض</text>
+      <text x="415" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">يرتفع</text>
+      <text x="565" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">ينخفض</text>
+    </svg>
+    <figcaption>بين المد والجزر نحو 6 ساعات، والماء يجري أسرع ما يكون في الساعتين الوسطيين منها (المناطق الخضراء).</figcaption>
+  </figure>
+  <ul class="bullets">
+    <li><strong>من الشاطئ</strong>: يفضّل كثير من الصيادين الساعات الأولى من صعود الماء بعد الجزر، لأن المد يغمر الرمل والصخور ويحمل الأسماك نحو الساحل.</li>
+    <li><strong>عند الشعاب والمضائق</strong>: الساعات الوسطى بين المد والجزر، حين يكون التيار أقوى. وفي التيار القوي جداً تحتاج إلى ثقل أكبر.</li>
+    <li><strong>في البحار ذات المد الصغير</strong> (المتوسط ووسط البحر الأحمر): لا يتجاوز الفرق بين المد والجزر بضع عشرات من السنتيمترات، فالريح والموج وضوء النهار أهم لك من جدول المد.</li>
+  </ul>
+  <div class="callout warn"><span class="ic">⚠️</span><div>في السواحل ذات المد الكبير، كالخليج والأطلسي، قد يرتفع الماء بسرعة ويقطع طريق عودتك من صخرة أو لسان رملي. اعرف موعد المد قبل أن تخرج، واقرأ <a href={`${BASE}articles/tide-safety-rule-of-twelfths`}>قاعدة الاثني عشر</a>.</div></div>
+
+  <h2 id="moon">أفضل الأيام حسب القمر</h2>
+  <p>القمر يحدد قوة المد: عند <strong>البدر والمحاق</strong> يكون المد في أقواه والتيار أسرع، وعند التربيع يضعف. ويرى كثير من الصيادين أن الأسماك أنشط في الأيام القريبة من البدر والمحاق، وعلى هذا تقوم <a href={`${BASE}articles/solunar-fishing-hours`}>نظرية السولونار</a> التي تعطي كل يوم فترتين كبريين حول عبور القمر.</p>
+  {strong.length > 0 && (
+    <p>أقرب الأيام القوية: {strong.map((s, i) => <>{i > 0 && '، ثم '}<strong>{s.name}</strong> {s.emoji} يوم {s.date}</>)}. وفي ليالي البدر تكون الإضاءة أقوى، فبعض الصيادين يفضّلون فيها الفجر على الليل.</p>
+  )}
+  <p>نجمع طور القمر وقوة المد في <strong>تقييم الصيد</strong> من 1 إلى 5 لكل يوم في كل ميناء، ونشرح أثر الأطوار في <a href={`${BASE}articles/moon-phases-fishing`}>أطوار القمر والصيد</a>.</p>
+
+  <h2 id="season">أفضل الفصول للصيد</h2>
+  <p>تختلف المواسم من بحر إلى بحر ومن سمكة إلى أخرى، لكن هذه قواعد عامة:</p>
+  <ul class="bullets">
+    <li><strong>الربيع والخريف</strong> في أكثر بحارنا أنشط الفصول: حرارة الماء معتدلة، وتمر فيهما أسراب مهاجرة كثيرة.</li>
+    <li><strong>صيف الخليج والبحر الأحمر</strong>: الماء حار، فاصطد في الفجر والليل، وابحث عن الماء الأعمق والأبرد.</li>
+    <li><strong>شتاء الأطلسي والمتوسط</strong>: العواصف والأمواج العالية أكثر، فراقب الطقس قبل الخروج إلى الصخور.</li>
+    <li><strong>مواسم المنع</strong>: بعض الأسماك يُمنع صيدها في موسم تكاثرها، مثل الشعري والصافي في الإمارات من 1 مارس إلى 30 أبريل، والكنعد في بعض دول الخليج. تجد المواعيد في <a href={`${BASE}articles/kanad`}>دليل الكنعد</a> و<a href={`${BASE}articles/hamour`}>دليل الهامور</a>، وفي ملاحظات صفحات الموانئ.</li>
+  </ul>
+
+  <h2 id="shore-boat">من الشاطئ أم من القارب؟</h2>
+  <p><strong>من الشاطئ</strong> أنت مرتبط بما يقرّبه الماء إليك: اختر الفجر أو الغروب مع صعود الماء، وابحث عن الصخور والألسنة الرملية وحواف القنوات التي يمر بها التيار. <strong>من القارب</strong> تستطيع أن تلحق بالسمك، فيهمك التيار فوق الشعاب والحواف العميقة، وتهمك الريح والموج قبل أي شيء: لا تخرج إذا كانت التوقعات تنذر بريح قوية، مهما كان المد جيداً.</p>
+  <p>ولكل سمكة طعمها ووقتها أيضاً: اقرأ <a href={`${BASE}articles/fishing-bait-guide`}>دليل الطعم</a>، وتصفح <a href={`${BASE}fish`}>دليل الأسماك</a>.</p>
+
+  <h2 id="today">أوقات اليوم في ثمانية موانئ عربية</h2>
+  <p>هذه أوقات {dateAr} في كل ميناء بتوقيته المحلي: ساعة الفجر وساعة الغروب، والفترة الكبرى حول عبور القمر، وأوقات المد العالي (▲) والجزر (▼). ابحث عن الساعة التي يجتمع فيها أكثر من واحد منها.</p>
+  <div class="overflow-x-auto my-6">
+    <table class="data-table">
+      <thead><tr><th>الميناء</th><th>الشروق والغروب ±ساعة</th><th>فترة القمر الكبرى</th><th>المد ▲ والجزر ▼</th></tr></thead>
+      <tbody>
+        {rows.map(r => (
+          <tr>
+            <td>
+              <a href={`${BASE}ports/${r.id}`} class="font-semibold hover:text-[var(--accent-text)]">{r.name}</a>
+              <span class="block text-xs font-semibold" style={`color:${fishColors[r.rating]}`}>الصيد: {fishLabels[r.rating]}</span>
+            </td>
+            <td class="latin whitespace-nowrap text-sm"><span class="block">🌅 {r.dawn}</span><span class="block">🌇 {r.dusk}</span></td>
+            <td class="latin whitespace-nowrap text-sm">{r.major}</td>
+            <td class="whitespace-nowrap text-sm">{r.turns.map(e => <span class="block"><span class={e.high ? 'text-teal-700' : 'text-orange-700'}>{e.high ? '▲' : '▼'}</span> <span class="latin">{e.t}</span></span>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>تتغير هذه الأوقات كل يوم. للأيام السبعة القادمة، مع منحنى المد ساعة بساعة، افتح صفحة ميناءك من <a href={`${BASE}#ports`}>قائمة الموانئ</a>.</p>
+  <div class="callout tip"><span class="ic">🎣</span><div><strong>قاعدة سريعة:</strong> افتح يومك في صفحة الميناء، وابحث عن ساعة الفجر أو الغروب، ثم انظر: هل يتحرك الماء فيها؟ إذا كان المد أو الجزر يقع في منتصفها تماماً، فابدأ قبله بساعة أو انتظر بعده بساعة، حتى يعود الماء إلى الحركة.</div></div>
+</ArticleLayout>
