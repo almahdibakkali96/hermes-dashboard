@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو 4 أخطاء أخرى لصياد الشاطئ</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel. Frames are rendered by calling window.renderAt(seconds).
+     Reels safe area: keep text inside x 90–930, y 230–1480. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: linear-gradient(180deg, #0b2540 0%, #134a66 35%, #3d7f8c 58%, #c99a63 70%); }
+  .scene { position: absolute; inset: 0; padding: 0 100px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  /* left/top 0: in RTL an unanchored absolute box starts at the right edge */
+  .fish { left: 0; top: 0; }
+  .fish { position: absolute; width: 150px; height: 75px; margin: -37px 0 0 -75px; will-change: transform; }
+  #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .h1 { text-shadow: 0 4px 24px rgba(6, 22, 42, .7); }
+
+  #s1 .q { margin-top: 250px; font-size: 120px; line-height: 1.2; }
+  #s1 .a { margin-top: 30px; font-size: 66px; color: #fda4af; font-weight: 700; }
+  .m .no { margin-top: 250px; display: inline-block; padding: 8px 34px; border-radius: 999px; background: rgba(244, 63, 94, .92); font-size: 46px; font-weight: 700; }
+  .m .bad { margin-top: 24px; font-size: 88px; line-height: 1.2; }
+  .m .good { margin-top: 30px; font-size: 58px; line-height: 1.4; font-weight: 700; color: var(--lagoon); }
+  #s5 .card { margin-top: 34px; width: 780px; padding: 18px 26px 10px; border-radius: 28px; background: rgba(6, 22, 42, .72); border: 2px solid rgba(45, 212, 191, .4); }
+  #s6 { justify-content: flex-start; padding-top: 250px; }
+  #s6 img { width: 230px; height: 230px; }
+  #s6 .wm { font-family: var(--font-num); font-weight: 800; font-size: 108px; letter-spacing: -.02em; margin-top: 26px; direction: ltr; }
+  #s6 .p { font-size: 62px; margin-top: 30px; }
+  #s6 .url { font-family: var(--font-num); font-weight: 800; font-size: 92px; color: var(--lagoon); margin-top: 14px; direction: ltr; }
+  #s6 .share { margin-top: 40px; display: inline-block; padding: 14px 40px; border-radius: 999px; background: rgba(45, 212, 191, .18); border: 2px solid var(--lagoon); font-size: 52px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="world" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".55"/><stop offset=".25" stop-color="#0d6e7a" stop-opacity=".78"/><stop offset="1" stop-color="#0a3f55" stop-opacity=".95"/></linearGradient>
+      <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a8f"/><stop offset=".4" stop-color="#0d5368"/><stop offset="1" stop-color="#082f45"/></linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c88f"/><stop offset="1" stop-color="#b8925a"/></linearGradient>
+      <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7884"/><stop offset="1" stop-color="#2f3943"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa5ae"/><stop offset="1" stop-color="#6b7681"/></linearGradient>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#fbbf24" stop-opacity=".55"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+      <radialGradient id="ray"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="sun"><circle cx="930" cy="760" r="170" fill="url(#sunGlow)"/><circle cx="930" cy="760" r="56" fill="#fbbf24"/></g>
+
+    <!-- 1 · Panorama: rocks · beach · port -->
+    <g id="g1">
+      <path d="M0 1250 C40 1160 90 1120 150 1130 C200 1080 260 1100 300 1170 C320 1200 330 1230 340 1250 Z" fill="url(#rock)"/>
+      <path d="M330 1250 C420 1200 560 1195 700 1250 Z" fill="url(#sand)"/>
+      <rect x="720" y="1170" width="360" height="90" fill="url(#wall)"/>
+      <path d="M965 1170 L975 960 L1005 960 L1015 1170 Z" fill="#f4f8f9"/><path d="M969 1095 h42 v28 h-42z M972 1020 h36 v26 h-36z" fill="#f43f5e"/><rect x="965" y="935" width="50" height="28" rx="6" fill="#fde68a"/>
+      <path class="wv" fill="url(#sea)"/>
+      <g font-family="Noto Naskh Arabic" font-size="46" font-weight="700" text-anchor="middle" fill="#fff">
+        <text id="l1" x="170" y="1060">🪨 الصخور</text><text id="l2" x="515" y="1150">🏖️ الشاطئ</text><text id="l3" x="830" y="1130">⚓ الميناء</text>
+      </g>
+    </g>
+
+    <!-- 2 · Beach in low sun: the angler's shadow falls on the water -->
+    <g id="g2">
+      <path d="M1080 1000 L0 1750 L0 1920 L1080 1920 Z" fill="url(#sand)"/>
+      <path class="wv" fill="url(#sea)"/>
+      <path id="shadow" fill="#06162a" opacity=".6"/>
+      <g id="ang2" class="angler"></g>
+    </g>
+
+    <!-- 3 · Under water, close up: the hook and the bait -->
+    <g id="g3">
+      <path class="wv" fill="url(#deep)"/>
+      <path d="M0 1820 C200 1790 420 1830 640 1805 C820 1785 960 1815 1080 1800 V1920 H0Z" fill="#a7865a"/>
+      <g id="weed" stroke="#2f8f5b" stroke-width="14" fill="none" stroke-linecap="round"></g>
+      <ellipse cx="540" cy="1020" rx="520" ry="160" fill="url(#ray)"/>
+      <line id="hline" stroke="rgba(255,255,255,.8)" stroke-width="3"/>
+      <g id="hook">
+        <circle cx="0" cy="-132" r="11" fill="none" stroke="#e2e8f0" stroke-width="7"/>
+        <path d="M0 -120 V40 A40 40 0 0 1 -80 40 V8" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/>
+        <path d="M-80 8 L-62 34" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round"/>
+        <path id="bait" d="M4 -40 C30 -20 -26 0 4 20 C30 40 -20 60 -10 84 C-30 100 -70 96 -74 60" fill="none" stroke="#f9a8d4" stroke-width="22" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 4 · Rocky shore: low tide shows the rocks and the hole -->
+    <g id="g4">
+      <path id="floor4" fill="url(#rock)"/>
+      <path class="wv" fill="url(#sea)"/>
+      <g id="pin" opacity="0"><path d="M0 0 C-30 -40 -42 -60 -42 -84 A42 42 0 0 1 42 -84 C42 -60 30 -40 0 0Z" fill="#f43f5e" stroke="#fff" stroke-width="5"/><circle cx="0" cy="-84" r="15" fill="#fff"/></g>
+      <g id="ang4" class="angler"></g>
+    </g>
+
+    <!-- 5 · Outcrop joined to the beach by a low sand bar -->
+    <g id="g5">
+      <path d="M760 1300 C860 1220 960 1180 1080 1160 V1920 H760Z" fill="url(#sand)"/>
+      <path d="M470 1345 C560 1325 680 1325 800 1335 L800 1420 L470 1420Z" fill="url(#sand)"/>
+      <path d="M150 1460 C170 1290 230 1170 330 1150 C420 1130 480 1180 520 1290 C540 1350 545 1420 540 1460Z" fill="url(#rock)"/>
+      <path class="wv" fill="url(#sea)"/>
+      <g id="warn" opacity="0"><path d="M0 -60 L56 40 L-56 40Z" fill="#fbbf24" stroke="#0b2540" stroke-width="6" stroke-linejoin="round"/><path d="M0 -26 V8" stroke="#0b2540" stroke-width="11" stroke-linecap="round"/><circle cx="0" cy="25" r="6.5" fill="#0b2540"/></g>
+      <g id="ang5" class="angler"></g>
+    </g>
+
+    <g id="x" opacity="0"><circle r="44" fill="#f43f5e"/><path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>
+    <g id="ok" opacity="0"><circle r="44" fill="#0d9488"/><path d="M-20 0 L-6 15 L20 -14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg>
+
+  <div class="scene" id="s1">
+    <div class="d q h1"><span class="k">4</span> أخطاء أخرى<br>يقع فيها<br>صياد الشاطئ</div>
+    <div class="a h1">والرابع خطير ⚠️</div>
+  </div>
+  <div class="scene m" id="s2">
+    <div class="no">الخطأ <span class="k">1</span></div>
+    <div class="d bad h1">ظلّك على الماء</div>
+    <div class="good h1">✅ ارجع خطوتين عن الحافّة</div>
+  </div>
+  <div class="scene m" id="s3">
+    <div class="no">الخطأ <span class="k">2</span></div>
+    <div class="d bad h1">صنّارة كبيرة<br>لسمك صغير</div>
+    <div class="good h1">✅ على قدر فم السمكة</div>
+  </div>
+  <div class="scene m" id="s4">
+    <div class="no">الخطأ <span class="k">3</span></div>
+    <div class="d bad h1">لا ترى المكان</div>
+    <div class="good h1">✅ انظر وقت الجزر، وارمِ حين يرتفع الماء</div>
+  </div>
+  <div class="scene m" id="s5">
+    <div class="no">الخطأ <span class="k">4</span> · الأخطر</div>
+    <div class="d bad h1">المدّ يقطع طريقك</div>
+    <div class="good h1">✅ ارجع قبل المدّ العالي بساعة</div>
+    <svg class="card" viewBox="0 0 780 250" aria-hidden="true">
+      <path id="curve" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round"/>
+      <rect id="zone" y="18" height="190" rx="12" fill="#2dd4bf" opacity=".16"/>
+      <circle id="hi" r="13" fill="#2dd4bf"/><circle id="back" r="13" fill="#fde68a"/>
+      <g font-family="Noto Naskh Arabic" font-size="38" font-weight="700" text-anchor="middle">
+        <text id="hiT" fill="#2dd4bf">المدّ العالي</text><text id="backT" fill="#fde68a">ارجع هنا</text>
+      </g>
+      <text id="hr" font-family="Noto Naskh Arabic" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">ساعة</text>
+    </svg>
+  </div>
+  <div class="scene" id="s6">
+    <img src="../logo/arabtides-mark.svg" alt="">
+    <div class="wm">ArabTides</div>
+    <div class="p h1">متى المدّ العالي في ميناءك؟</div>
+    <div class="url">arabtides.com</div>
+    <div class="share h1">📤 أرسلها لصديقك الذي يصطاد</div>
+  </div>
+
+  <div class="layer" id="fishLayer"></div>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var seed = 53, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 4.5, 13, 21, 30, 39, 43];
+
+  // --- Fish: a body, a wagging tail, a fin and an eye; faces left in its own coordinates
+  var COLORS = [['#fde68a', '#f5c94a'], ['#2dd4bf', '#14b8a6'], ['#5eead4', '#0d9488'], ['#fca5a5', '#f87171'], ['#93c5fd', '#60a5fa']];
+  var fish = [];
+  for (var i = 0; i < 8; i++) {
+    var c = COLORS[i % COLORS.length], el = document.createElement('div');
+    el.className = 'fish';
+    el.innerHTML = '<svg viewBox="0 0 150 75" width="150" height="75">' +
+      '<path class="tail" d="M108 37 L146 12 L138 37 L146 62 Z" fill="' + c[1] + '"/>' +
+      '<path d="M58 14 Q72 -2 88 16 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="62" cy="37" rx="54" ry="25" fill="' + c[0] + '"/>' +
+      '<path d="M70 40 Q82 50 92 42" fill="none" stroke="' + c[1] + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="31" r="6.5" fill="#0b2540"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>';
+    $('#fishLayer').appendChild(el);
+    fish.push({ el: el, tail: el.querySelector('.tail'), ph: rnd() * 6.28, sc: .6 + rnd() * .35 });
+  }
+  function putFish(f, x, y, dir, t, w, o, sc) {
+    var s = sc || f.sc, bob = sc ? 0 : Math.sin(t * 2.2 + f.ph) * 6;
+    f.el.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px) scale(' + (dir > 0 ? -s : s) + ',' + s + ')';
+    f.el.style.opacity = o;
+    f.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * w + f.ph) * 14) + ' 108 37)');
+  }
+
+  // Sea surface: a gentle moving wave at level Y, filled down to the bottom
+  function seaPath(Y, t, amp) {
+    var p = 'M0 1920 L0 ' + Y;
+    for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (Y + Math.sin(x / 70 + t * 2.2) * amp + Math.sin(x / 31 - t * 1.4) * amp * .4).toFixed(1);
+    return p + ' L1080 1920 Z';
+  }
+  var waves = document.querySelectorAll('.wv');
+
+  // Angler: stands with feet at (x, y), rod tip up-left, line down to the water at (lx, ly)
+  function angler(g, x, y, lx, ly, t, walking) {
+    var step = walking ? Math.sin(t * 12) * 14 : 0;
+    var tipX = x - 120, tipY = y - 210 + Math.sin(t * 1.6) * 4;
+    g.innerHTML =
+      '<line x1="' + x + '" y1="' + (y - 70) + '" x2="' + (x - 14 + step) + '" y2="' + y + '" stroke="#0b2540" stroke-width="13" stroke-linecap="round"/>' +
+      '<line x1="' + x + '" y1="' + (y - 70) + '" x2="' + (x + 14 - step) + '" y2="' + y + '" stroke="#0b2540" stroke-width="13" stroke-linecap="round"/>' +
+      '<line x1="' + x + '" y1="' + (y - 70) + '" x2="' + x + '" y2="' + (y - 150) + '" stroke="#0f3d5c" stroke-width="26" stroke-linecap="round"/>' +
+      '<circle cx="' + x + '" cy="' + (y - 178) + '" r="20" fill="#e8b98a"/>' +
+      '<path d="M' + (x - 26) + ' ' + (y - 186) + ' Q' + x + ' ' + (y - 222) + ' ' + (x + 26) + ' ' + (y - 186) + 'Z" fill="#fde68a"/>' +
+      (walking || lx == null ? '' :
+      '<line x1="' + (x - 10) + '" y1="' + (y - 130) + '" x2="' + tipX + '" y2="' + tipY + '" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M' + tipX + ' ' + tipY + ' Q' + ((tipX + lx) / 2) + ' ' + (Math.max(tipY, ly) - 30) + ' ' + lx + ' ' + ly + '" stroke="rgba(255,255,255,.75)" stroke-width="2.5" fill="none"/>' +
+      '<circle cx="' + lx + '" cy="' + ly + '" r="7" fill="#f43f5e"/>');
+  }
+
+  // Beach geometry: sand surface falls from (1080, 1000) to (0, 1750)
+  var sandY = function (x) { return 1000 + (1080 - x) * 750 / 1080; };
+  var shoreX = function (Y) { return 1080 - (Y - 1000) * 1080 / 750; };
+
+  // Rocky shore (scene 4): high rock on the right, rocks in the middle, a hole at x≈430
+  var FLOOR = [[0, 1500], [120, 1470], [250, 1440], [330, 1480], [380, 1620], [430, 1690], [490, 1620], [530, 1470], [600, 1440], [680, 1450], [740, 1420], [880, 1090], [1080, 1080]];
+  function floorY(x) {
+    for (var n = 1; n < FLOOR.length; n++) if (x <= FLOOR[n][0]) { var a = FLOOR[n - 1], b = FLOOR[n]; return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0])); }
+    return 1080;
+  }
+  $('#floor4').setAttribute('d', 'M0 1920 ' + FLOOR.map(function (p) { return 'L' + p[0] + ' ' + p[1]; }).join(' ') + ' L1080 1920 Z');
+
+  // Seaweed for the close-up (scene 3)
+  var WEED = [[90, 1815, 260], [170, 1810, 190], [900, 1805, 280], [990, 1802, 200]];
+  function weed(t) {
+    $('#weed').innerHTML = WEED.map(function (w, n) {
+      var s = Math.sin(t * 1.3 + n) * 30;
+      return '<path d="M' + w[0] + ' ' + w[1] + ' Q' + (w[0] + s) + ' ' + (w[1] - w[2] / 2) + ' ' + (w[0] + s * 1.6) + ' ' + (w[1] - w[2]) + '"/>';
+    }).join('');
+  }
+
+  // Tide curve on the scene 5 card: high tide in the middle, "go back" one hour earlier
+  var CW = 780, curveY = function (x) { return 125 - 85 * Math.cos((x - 470) / CW * 2 * Math.PI * .85); };
+  (function () {
+    var p = '';
+    for (var x = 30; x <= 750; x += 10) p += (p ? ' L' : 'M') + x + ' ' + curveY(x).toFixed(1);
+    $('#curve').setAttribute('d', p);
+    $('#hi').setAttribute('cx', 470); $('#hi').setAttribute('cy', curveY(470));
+    $('#back').setAttribute('cx', 330); $('#back').setAttribute('cy', curveY(330));
+    $('#hiT').setAttribute('x', 590); $('#hiT').setAttribute('y', 236);
+    $('#backT').setAttribute('x', 250); $('#backT').setAttribute('y', 236);
+    $('#hr').setAttribute('x', 400); $('#hr').setAttribute('y', 236);
+    $('#zone').setAttribute('x', 330); $('#zone').setAttribute('width', 140);
+  })();
+
+  function mark(id, x, y, o) { $(id).setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + (.6 + .4 * o) + ')'); $(id).setAttribute('opacity', o); }
+
+  function drawAt(t) {
+    var D = DESIGN;
+    var s2 = vis(t, D[1], D[2]), s3 = vis(t, D[2], D[3]), s4 = vis(t, D[3], D[4]), s5 = vis(t, D[4], D[5]), s6 = seg(t, D[5], D[5] + .5, out);
+    $('#s1').style.opacity = 1; $('#s2').style.opacity = s2; $('#s3').style.opacity = s3; $('#s4').style.opacity = s4; $('#s5').style.opacity = s5; $('#s6').style.opacity = s6;
+    $('#g1').style.opacity = Math.max(clamp(t / .5) * (1 - seg(t, 4.1, 4.5)), s6);
+    $('#g2').style.opacity = s2; $('#g3').style.opacity = s3; $('#g4').style.opacity = s4; $('#g5').style.opacity = s5;
+    $('#sun').style.opacity = 1 - s3 - s5;
+    ['#s2', '#s3', '#s4', '#s5'].forEach(function (id, n) {
+      var a = D[n + 1];
+      show($(id + ' .no'), seg(t, a + .2, a + .6), 0);
+      show($(id + ' .bad'), seg(t, a + .4, a + .9), 30 * (1 - seg(t, a + .4, a + 1, out)));
+      show($(id + ' .good'), seg(t, a + 3.6, a + 4.1), 24 * (1 - seg(t, a + 3.6, a + 4.2, out)));
+    });
+    show($('#s5 .card'), seg(t, 33.9, 34.4), 30 * (1 - seg(t, 33.9, 34.5, out)));
+    show($('#s1 .q'), Math.min(seg(t, .2, .8), 1 - seg(t, 4.1, 4.5)), 40 * (1 - seg(t, .2, .9, out)));
+    show($('#s1 .a'), Math.min(seg(t, 2.2, 2.7), 1 - seg(t, 4.1, 4.5)), 30 * (1 - seg(t, 2.2, 2.8, out)));
+    ['#l1', '#l2', '#l3'].forEach(function (id, n) { $(id).style.opacity = seg(t, 1.2 + n * .45, 1.6 + n * .45) * (t < D[5] ? 1 : 0); });
+
+    // Water levels per scene
+    var Y2 = 1210;
+    var Y4 = t < 25 ? 1150 : t < 27.5 ? lerp(1150, 1560, seg(t, 25, 26.4)) : lerp(1560, 1160, seg(t, 27.5, 29.2));
+    var Y5 = t < 34.5 ? lerp(1400, 1290, seg(t, 30.6, 33)) : lerp(1290, 1400, seg(t, 34.6, 35.6));
+    var Ys = [1250, Y2, 900, Y4, Y5];
+    waves.forEach(function (w, n) { w.setAttribute('d', seaPath(Ys[n], t, n === 2 ? 5 : 9)); });
+
+    // Scene 2 · shadow: the angler stands at the edge, then steps back and the shadow lands on the sand
+    var back = seg(t, 8.4, 9.6), ax2 = lerp(860, 1010, back), ay2 = sandY(ax2);
+    angler($('#ang2'), ax2, ay2, back > 0 && back < 1 ? null : ax2 - 470, Y2 + 4, t, back > 0 && back < 1);
+    var L = 330, sx = ax2 - L, sy = sandY(sx) + 10;
+    $('#shadow').setAttribute('d', 'M' + (ax2 - 14) + ' ' + ay2 + ' L' + (ax2 + 14) + ' ' + ay2 + ' L' + (sx + 34) + ' ' + (sy + 30) + ' L' + (sx - 24) + ' ' + (sy + 4) + ' Z');
+    // Scene 3 · hook: big hook first, then a small one
+    weed(t);
+    var hs = lerp(1.7, .75, seg(t, 17.6, 18.5)), hx = 560, hy = 1330;
+    var bite = t > 19.9 ? Math.sin((t - 19.9) * 18) * 10 * (1 - seg(t, 21, 21.5)) : 0;
+    $('#hook').setAttribute('transform', 'translate(' + (hx + bite) + ',' + hy + ') scale(' + hs + ')');
+    $('#hline').setAttribute('x1', hx); $('#hline').setAttribute('y1', 860); $('#hline').setAttribute('x2', hx + bite); $('#hline').setAttribute('y2', hy - 143 * hs);
+    $('#bait').style.opacity = t < 16.4 ? 1 : seg(t, 18.3, 18.7);
+    // Scene 4 · rocky shore: cast into open water; at low tide walk down and mark the hole; cast there when the water is back
+    var walkDown = seg(t, 26, 27.2), walkUp = seg(t, 27.6, 28.8);
+    var ax4 = t < 27.4 ? lerp(960, 600, walkDown) : lerp(600, 960, walkUp), ay4 = floorY(ax4);
+    var walking4 = (walkDown > 0 && walkDown < 1) || (walkUp > 0 && walkUp < 1) || (t > 25 && t < 29);
+    var lx4 = t < 25 ? 120 : 430;
+    angler($('#ang4'), ax4, ay4, t > 25 && t < 29 ? null : lx4, Y4 + 4, t, walking4 && !(t > 29));
+    var pinO = t < 27 ? 0 : seg(t, 27, 27.4, out);
+    $('#pin').setAttribute('opacity', pinO); $('#pin').setAttribute('transform', 'translate(430,' + (1500 - 40 * (1 - pinO)) + ')');
+    // Scene 5 · the sand bar floods; then the angler walks back while it is still dry
+    var home = seg(t, 35.7, 37.2), ax5 = home > 0 ? (home < .5 ? lerp(400, 640, home * 2) : lerp(640, 900, home * 2 - 1)) : 400;
+    var ay5 = ax5 < 470 ? 1155 : ax5 < 790 ? 1340 : 1300 - (ax5 - 790) * .5;
+    angler($('#ang5'), ax5, ay5, home > 0 ? null : 120, Y5 + 4, t, home > 0 && home < 1);
+    var wo = Math.min(seg(t, 32.4, 32.8, out), 1 - seg(t, 34.3, 34.6)) * s5;
+    $('#warn').setAttribute('opacity', wo); $('#warn').setAttribute('transform', 'translate(640,' + (1200 - Math.abs(Math.sin(t * 4)) * 14) + ')');
+
+    // Red cross on each mistake, green tick on the fix
+    var co = 0, cx = 0, cy = 0, ko = 0, kx = 0, ky = 0;
+    if (t >= D[1] && t < D[2]) { co = Math.min(seg(t, 6, 6.4, out), 1 - seg(t, 8.1, 8.4)) * s2; cx = 560; cy = 1180; ko = seg(t, 11, 11.4, out) * s2; kx = 520; ky = 1180; }
+    else if (t >= D[2] && t < D[3]) { co = Math.min(seg(t, 16.5, 16.9, out), 1 - seg(t, 17.4, 17.7)) * s3; cx = 380; cy = 1250; ko = seg(t, 20.2, 20.6, out) * s3; kx = 380; ky = 1250; }
+    else if (t >= D[3] && t < D[4]) { co = Math.min(seg(t, 22.4, 22.8, out), 1 - seg(t, 24.6, 24.9)) * s4; cx = 120; cy = 1060; ko = seg(t, 29.3, 29.6, out) * s4; kx = 430; ky = 1080; }
+    else if (t >= D[4] && t < D[5]) { co = Math.min(seg(t, 33, 33.4, out), 1 - seg(t, 34.3, 34.6)) * s5; cx = 250; cy = 1020; ko = seg(t, 37.3, 37.7, out) * s5; kx = 900; ky = 1000; }
+    mark('#x', cx, cy, co); mark('#ok', kx, ky, ko);
+
+    // --- Fish choreography (stage px)
+    fish.forEach(function (f, i) {
+      var x, y, dir = 1, w = 8, o = 0, k = i % 4, sc = 0;
+      if (t < D[1]) {                                   // panorama: lazy drift below the surface
+        dir = i % 2 ? 1 : -1;
+        var ln = t * (40 + i * 6) + i * 170;
+        x = dir > 0 ? (ln % 1300) - 110 : 1190 - (ln % 1300);
+        y = 1360 + (i % 4) * 100; w = 5; o = clamp(t / .6) * (1 - seg(t, 4.1, 4.5));
+      } else if (t < D[2]) {                            // shadow: fish flee into deep water, come back once it is gone
+        var flee = seg(t, 5.6, 6.6) * (1 - seg(t, 9.8, 11.6)), a2 = t * (1 + k * .2) + i * 1.9;
+        var hx2 = 520 - (i % 3) * 70 + Math.cos(a2) * 45, hy2 = 1290 + (i % 3) * 70 + Math.sin(a2) * 14;
+        x = lerp(hx2, 70 + (i % 3) * 50, flee); y = Math.min(lerp(hy2, 1620 + (i % 2) * 70, flee), sandY(x) - 45);
+        var running = (t > 5.6 && t < 6.6) || (t > 9.8 && t < 11.6);
+        dir = running ? (t < 8 ? -1 : 1) : (-Math.sin(a2) > 0 ? 1 : -1); w = running ? 16 : 8; o = s2 * (i < 6 ? 1 : 0);
+      } else if (t < D[3]) {                            // close-up: one fish steals the bait off the big hook, then takes the small one
+        if (i === 0) {
+          sc = 1.25; var mx = 65 * sc, bx = 560 - 40 * hs, by = 1330 + 60 * hs;
+          if (t < 18.6) {
+            var come = seg(t, 13.6, 15.2), nib = t > 15.2 && t < 16.4 ? Math.sin((t - 15.2) * 14) * 12 : 0, go = seg(t, 16.4, 17.2);
+            x = lerp(-120, bx - mx + nib, come) - go * 700; y = lerp(1500, by, come) + go * 120; dir = 1; w = go > 0 ? 18 : 10;
+          } else {
+            var come2 = seg(t, 18.6, 19.9), tug = t > 19.9 ? Math.sin((t - 19.9) * 18) * 10 : 0;
+            x = lerp(-120, bx - mx, come2) + tug; y = lerp(1560, by, come2); dir = 1; w = t > 19.9 ? 22 : 10;
+          }
+          o = s3;
+        } else {
+          dir = i % 2 ? 1 : -1;
+          var l3 = (t - D[2]) * (30 + i * 5) + i * 260;
+          x = dir > 0 ? (l3 % 1400) - 160 : 1240 - (l3 % 1400); y = 1500 + (i % 3) * 90; o = s3 * (i < 5 ? .55 : 0); w = 5; sc = .5;
+        }
+      } else if (t < D[4]) {                            // rocky shore: fish sit in the hole at high water, leave at low tide, come back
+        var away = seg(t, 25, 26.2) * (1 - seg(t, 28.2, 29.5)), a4 = t * (1.1 + k * .15) + i * 1.6;
+        x = lerp(430 + Math.cos(a4) * 40, -150, away); y = lerp(1560 + (i % 3) * 35 + Math.sin(a4) * 10, 1700, away);
+        dir = (t > 25 && t < 26.2) ? -1 : (t > 28.2 && t < 29.5) ? 1 : (-Math.sin(a4) > 0 ? 1 : -1); w = away > 0 && away < 1 ? 15 : 8;
+        o = s4 * (i < 5 ? 1 : 0); sc = .6;
+      } else if (t < D[5]) {                            // outcrop: fish swim past the rock in open water
+        dir = i % 2 ? 1 : -1;
+        var l5 = (t - D[4]) * (45 + i * 6) + i * 230;
+        x = dir > 0 ? (l5 % 900) - 160 : 740 - (l5 % 900); y = Math.max(Y5 + 120, 1500) + (i % 3) * 110; o = s5 * (i < 5 ? 1 : 0);
+      } else {                                          // end card: lanes under the panorama surface
+        dir = i % 2 ? 1 : -1;
+        var l6 = (t - D[5]) * 90 + i * 210;
+        x = dir > 0 ? (l6 % 1400) - 160 : 1240 - (l6 % 1400);
+        y = 1380 + (i % 3) * 110; o = s6 * (i < 6 ? 1 : 0); w = 9;
+      }
+      putFish(f, x, y, dir, t, w, o, sc);
+    });
+
+    $('#s6 img').style.transform = 'scale(' + (.6 + .4 * seg(t, D[5], D[5] + .8, out)) + ')';
+    show($('#s6 .p'), seg(t, D[5] + .6, D[5] + 1), 20 * (1 - seg(t, D[5] + .6, D[5] + 1.1, out)));
+    show($('#s6 .url'), seg(t, D[5] + .9, D[5] + 1.3), 20 * (1 - seg(t, D[5] + .9, D[5] + 1.4, out)));
+    show($('#s6 .share'), seg(t, D[5] + 2, D[5] + 2.4), 20 * (1 - seg(t, D[5] + 2, D[5] + 2.5, out)));
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

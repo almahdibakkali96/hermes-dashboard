@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — توقعات الصيد في الدول العربية</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel. Frames are rendered by calling window.renderAt(seconds).
+     Reels safe area: keep text inside x 90–930, y 230–1480.
+     Forecast series: a dotted globe turns to each region and gives every Arab country's fishing rating and best time.
+     Data: video/video-20-forecast/data.js from brand/forecast-data.mjs (same rating as the port pages), local times.
+     Globe: src/globe-dots.js from brand/globe-dots.mjs (Natural Earth, public domain). */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: radial-gradient(760px 620px at 50% 36%, rgba(45, 212, 191, .10), transparent 65%),
+                linear-gradient(180deg, #050f1e 0%, #0b2540 55%, #0f3d5c 78%); }
+  #globe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  /* left/top 0: in RTL an unanchored absolute box starts at the right edge */
+  .fish, .bubble { left: 0; top: 0; }
+  .fish { position: absolute; width: 150px; height: 75px; margin: -37px 0 0 -75px; will-change: transform; }
+  .bubble { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.3); }
+  #waves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 260px; }
+
+  #head { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 56px; opacity: 0; }
+  #head .dt { color: var(--sand); }
+  #hook { position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-size: 100px; line-height: 1.22; }
+  #hook .caret { display: inline-block; width: 8px; height: 96px; margin-inline-start: 10px; background: var(--lagoon); vertical-align: -12px; }
+  #badge { position: absolute; left: 0; top: 0; padding: 10px 34px 14px; border-radius: 999px; background: var(--lagoon); color: #062a2a;
+    font-weight: 700; font-size: 36px; white-space: nowrap; box-shadow: 0 0 40px rgba(45,212,191,.45); opacity: 0; }
+
+  #s0 .sub { position: absolute; left: 0; right: 0; top: 1300px; font-size: 54px; color: var(--sand); font-weight: 700; }
+  .card { position: absolute; left: 90px; right: 90px; border-radius: 40px; background: rgba(6,22,42,.78); border: 3px solid rgba(255,255,255,.14); }
+  #s1 .card { top: 1150px; padding: 30px 40px 34px; }
+  #s1 .rate { display: flex; align-items: center; justify-content: center; gap: 30px; }
+  #s1 .rate b { font-family: var(--font-display); font-size: 110px; line-height: 1.1; color: var(--lagoon); }
+  #s1 .of { font-size: 46px; font-weight: 700; margin-top: 4px; }
+  #s1 .note { font-size: 32px; color: var(--mist); margin-top: 10px; }
+
+  .tbl { position: absolute; left: 70px; right: 70px; top: 905px; }
+  .th, .row { display: grid; grid-template-columns: 58px 1fr 172px 214px; white-space: nowrap; align-items: center; column-gap: 16px; padding: 0 22px; }
+  .th { height: 38px; font-size: 26px; color: var(--mist); font-weight: 600; }
+  .th span:nth-child(1) { grid-column: 1 / 3; text-align: start; }
+  .row { height: 68px; border-radius: 22px; text-align: start; }
+  .row.on { background: rgba(45,212,191,.16); box-shadow: inset 0 0 0 3px rgba(45,212,191,.55); }
+  .row img { width: 56px; height: 42px; border-radius: 8px; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+  .row .nm b { display: block; font-size: 36px; line-height: 1.1; }
+  .row .nm small { display: block; font-size: 24px; line-height: 1.2; color: #cbd5e1; font-weight: 600; }
+  .row .rt { display: flex; gap: 3px; direction: ltr; justify-content: center; }
+  .row .tm { text-align: center; white-space: nowrap; }
+  .row .tm .w { font-size: 34px; font-weight: 800; line-height: 1.1; }
+  .row .tm small { display: block; font-size: 24px; color: #5eead4; font-weight: 600; line-height: 1.2; }
+
+  #s6 .card { top: 1150px; padding: 30px 40px 36px; }
+  #s6 .big { font-size: 64px; }
+  #s6 .url { font-family: var(--font-num); font-weight: 800; font-size: 76px; color: var(--lagoon); margin-top: 6px; }
+  #s6 .ask { font-size: 44px; font-weight: 700; color: var(--sand); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="globe" width="1080" height="1920"></canvas>
+  <div class="layer" id="bubbles"></div>
+
+  <div id="hook" class="d"><span id="hookText"></span><span class="caret"></span></div>
+  <div id="head" class="d">توقعات الصيد · <span class="dt" id="headDate"></span></div>
+  <div id="badge"></div>
+
+  <div class="scene" id="s0"><div class="sub">ابحث عن بلدك 👇</div></div>
+
+  <div class="scene" id="s1">
+    <div class="card">
+      <div class="rate"><b id="ovLabel"></b><span id="ovFish"></span></div>
+      <div class="of"><span class="k" id="ovN"></span> من <span class="k" id="ovAll"></span> ميناءً</div>
+      <div class="note">المد قوي بعد البدر · الأوقات بالتوقيت المحلي</div>
+    </div>
+  </div>
+
+  <div class="scene reg" id="s2"></div>
+  <div class="scene reg" id="s3"></div>
+  <div class="scene reg" id="s4"></div>
+  <div class="scene reg" id="s5"></div>
+
+  <div class="scene" id="s6">
+    <div class="card">
+      <div class="d big"><span class="k" id="ctaPorts"></span> ميناءً في <span class="k" id="ctaCountries"></span> دولة</div>
+      <div class="url">arabtides.com</div>
+      <div class="ask">اكتب بلدك في التعليقات 👇</div>
+    </div>
+  </div>
+
+  <div class="layer" id="fishLayer"></div>
+  <svg id="waves" viewBox="0 0 3240 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90c135-45 270-45 405 0s270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0v170H0z" fill="rgba(45,212,191,.10)"/>
+    <path d="M0 150c135-36 270-36 405 0s270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0v110H0z" fill="rgba(45,212,191,.16)"/>
+  </svg>
+</div>
+
+<script src="globe-dots.js"></script>
+<script src="../video/video-20-forecast/data.js"></script>
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var seed = 20, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 5, 11, 21, 31, 38, 46, 52];
+  var D = DESIGN;
+
+  var F = window.FORECAST, G = window.GLOBE;
+  var NAMES = { AE: 'الإمارات', BH: 'البحرين', DJ: 'جيبوتي', DZ: 'الجزائر', EG: 'مصر', IQ: 'العراق', JO: 'الأردن', KM: 'جزر القمر',
+    KW: 'الكويت', LB: 'لبنان', LY: 'ليبيا', MA: 'المغرب', MR: 'موريتانيا', OM: 'عُمان', PS: 'فلسطين', QA: 'قطر',
+    SA: 'السعودية', SD: 'السودان', SO: 'الصومال', SY: 'سوريا', TN: 'تونس', YE: 'اليمن' };
+  var DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var RATE = ['', 'ضعيف', 'دون المتوسط', 'متوسط', 'جيد', 'ممتاز'];
+  var RCOL = ['', '#f87171', '#fb923c', '#fbbf24', '#2dd4bf', '#4ade80'];
+  var day = new Date(F.date + 'T12:00:00Z');
+  var DAYNAME = DAYS[day.getUTCDay()];
+
+  // One port per country and region (ports in places_index.json); the globe view for each region
+  var REGIONS = [
+    { name: 'الخليج العربي', ports: ['kuwait-city', 'umm-qasr', 'dammam', 'manama', 'doha', 'dubai', 'muscat'], view: { lon: 52.5, lat: 26.3, R: 1700 } },
+    { name: 'البحر الأحمر والمحيط الهندي', ports: ['jeddah', 'aqaba', 'hurghada', 'port-sudan', 'aden', 'djibouti', 'mogadishu', 'moroni'], view: { lon: 41.5, lat: 9.5, R: 640 } },
+    { name: 'شرق المتوسط', ports: ['alexandria', 'gaza', 'beirut', 'latakia'], view: { lon: 32.8, lat: 33.2, R: 2000 } },
+    { name: 'المغرب العربي', ports: ['tripoli-ly', 'tunis', 'algiers', 'casablanca', 'nouakchott'], view: { lon: -1.5, lat: 26.5, R: 800 } },
+  ];
+  var byId = {}; F.ports.forEach(function (p) { byId[p.id] = p; });
+  var hours = function (s) { return +s.slice(0, 2) + s.slice(3, 5) / 60; };
+
+  var FISH = function (n, col, w) {
+    var s = '';
+    for (var i = 1; i <= 5; i++) s += '<svg viewBox="0 0 30 18" width="' + w + '" height="' + (w * .6) + '"><path d="M22 9 L29 3 L27.5 9 L29 15 Z M2 9 Q11 0 22 9 Q11 18 2 9 Z" fill="' + (i <= n ? col : 'rgba(255,255,255,.18)') + '"/></svg>';
+    return s;
+  };
+
+  // Header, overview and call to action from the data
+  $('#headDate').textContent = DAYNAME + ' ' + day.getUTCDate() + ' ' + MONTHS[day.getUTCMonth()];
+  var counts = [0, 0, 0, 0, 0, 0]; F.ports.forEach(function (p) { counts[p.rating]++; });
+  var best = counts.indexOf(Math.max.apply(null, counts));
+  $('#ovLabel').textContent = RATE[best]; $('#ovLabel').style.color = RCOL[best];
+  $('#ovFish').innerHTML = FISH(best, RCOL[best], 62);
+  $('#ovN').textContent = counts[best]; $('#ovAll').textContent = F.ports.length;
+  $('#ctaPorts').textContent = F.ports.length;
+  $('#ctaCountries').textContent = Object.keys(F.ports.reduce(function (a, p) { a[p.country] = 1; return a; }, {})).length;
+
+  // Region tables: flag, country and port, rating, best window and the high tide nearest to it
+  REGIONS.forEach(function (rg, i) {
+    var h = '<div class="tbl"><div class="th"><span>الدولة · الميناء</span><span>التقييم</span><span>أفضل وقت</span></div>';
+    rg.ports.forEach(function (id) {
+      var p = byId[id], b = p.best, mid = (hours(b.start) + hours(b.end)) / 2;
+      var hi = p.extremes.filter(function (e) { return e.type == 'high'; })
+        .sort(function (x, y) { return Math.abs(hours(x.t) - mid) - Math.abs(hours(y.t) - mid); })[0];
+      var icon = b.sunset ? '🌅 ' : b.sunrise ? '🌄 ' : '';
+      h += '<div class="row"><img src="../../public/flags/' + p.country.toLowerCase() + '.svg" alt="">' +
+        '<div class="nm"><b>' + NAMES[p.country] + '</b><small>' + p.name + '</small></div>' +
+        '<div class="rt">' + FISH(p.rating, RCOL[p.rating], 30) + '</div>' +
+        '<div class="tm"><div class="w"><span class="k">' + b.start + '–' + b.end + '</span></div>' +
+        (hi ? '<small>' + icon + '🌊 مد عالٍ <span class="k">' + hi.t + '</span></small>' : '') + '</div></div>';
+    });
+    $('#s' + (i + 2)).innerHTML = h + '</div>';
+    rg.rows = [].slice.call(document.querySelectorAll('#s' + (i + 2) + ' .row'));
+  });
+
+  // --- Globe: orthographic projection of the land dots, seen through a round lens
+  var cv = $('#globe'), ctx = cv.getContext('2d'), RAD = Math.PI / 180;
+  var N = G.lat.length, sLat = new Float32Array(N), cLat = new Float32Array(N), LON = new Float32Array(N);
+  for (var i = 0; i < N; i++) { sLat[i] = Math.sin(G.lat[i] * RAD); cLat[i] = Math.cos(G.lat[i] * RAD); LON[i] = G.lon[i] * RAD; }
+  var project = function (v, lat, lon) {
+    var dl = (lon - v.lon) * RAD, la = lat * RAD, s0 = Math.sin(v.lat * RAD), c0 = Math.cos(v.lat * RAD);
+    var z = s0 * Math.sin(la) + c0 * Math.cos(la) * Math.cos(dl);
+    return { x: v.cx + v.R * Math.cos(la) * Math.sin(dl), y: v.cy - v.R * (c0 * Math.sin(la) - s0 * Math.cos(la) * Math.cos(dl)), z: z };
+  };
+  var STARS = []; for (var j = 0; j < 90; j++) STARS.push([rnd() * 1080, rnd() * 1500, .8 + rnd() * 1.8, rnd() * 6.28]);
+
+  function drawGlobe(v, t, lit, pins, scan) {
+    ctx.clearRect(0, 0, 1080, 1920);
+    STARS.forEach(function (s) { ctx.globalAlpha = .35 + .35 * Math.sin(t * 1.7 + s[3]); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s[0], s[1], s[2], 0, 6.29); ctx.fill(); });
+    ctx.globalAlpha = 1;
+    // Halo and lens
+    var halo = ctx.createRadialGradient(v.cx, v.cy, v.r * .9, v.cx, v.cy, v.r * 1.35);
+    halo.addColorStop(0, 'rgba(45,212,191,.22)'); halo.addColorStop(1, 'rgba(45,212,191,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(v.cx, v.cy, v.r * 1.35, 0, 6.29); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(v.cx, v.cy, v.r, 0, 6.29); ctx.clip();
+    var sea = ctx.createRadialGradient(v.cx - v.r * .35, v.cy - v.r * .4, v.r * .1, v.cx, v.cy, v.r * 1.1);
+    sea.addColorStop(0, '#12304f'); sea.addColorStop(1, '#040b16');
+    ctx.fillStyle = sea; ctx.fillRect(v.cx - v.r, v.cy - v.r, 2 * v.r, 2 * v.r);
+    var s0 = Math.sin(v.lat * RAD), c0 = Math.cos(v.lat * RAD), l0 = v.lon * RAD, R = v.R;
+    var base = Math.max(1.4, Math.min(7.5, R * G.step * RAD * .36)), lim = (v.r + 10) * (v.r + 10);
+    var P = [new Path2D(), new Path2D(), new Path2D()];
+    for (var i = 0; i < N; i++) {
+      var dl = LON[i] - l0, cd = Math.cos(dl), z = s0 * sLat[i] + c0 * cLat[i] * cd;
+      if (z <= 0) continue;
+      var x = v.cx + R * cLat[i] * Math.sin(dl), y = v.cy - R * (c0 * sLat[i] - s0 * cLat[i] * cd);
+      var dx = x - v.cx, dy = y - v.cy;
+      if (dx * dx + dy * dy > lim) continue;
+      var c = G.cc[i], k = !c ? 0 : lit[G.codes[c - 1]] ? 2 : 1, r = base * (.45 + .55 * z) * (k == 2 ? 1.12 : 1);
+      P[k].moveTo(x + r, y); P[k].arc(x, y, r, 0, 6.29);
+    }
+    ctx.fillStyle = 'rgba(120,140,165,.55)'; ctx.fill(P[0]);
+    ctx.fillStyle = 'rgba(45,212,191,.42)'; ctx.fill(P[1]);
+    ctx.fillStyle = '#5eead4'; ctx.fill(P[2]);
+    // Limb darkening while the whole sphere is in the lens
+    if (R < v.r * 1.6) {
+      var limb = ctx.createRadialGradient(v.cx, v.cy, R * .55, v.cx, v.cy, R);
+      limb.addColorStop(0, 'rgba(4,11,22,0)'); limb.addColorStop(1, 'rgba(4,11,22,.6)');
+      ctx.fillStyle = limb; ctx.beginPath(); ctx.arc(v.cx, v.cy, R, 0, 6.29); ctx.fill();
+    }
+    // Ports: a dot in the rating colour; the active one pulses
+    pins.forEach(function (pn) {
+      if (pn.a <= 0) return;
+      var q = project(v, pn.lat, pn.lon); if (q.z <= 0) return;
+      if (pn.on) for (var m = 0; m < 2; m++) {
+        var ph = (t * .9 + m * .5) % 1;
+        ctx.globalAlpha = (1 - ph) * pn.a; ctx.strokeStyle = pn.col; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(q.x, q.y, 14 + ph * 40, 0, 6.29); ctx.stroke();
+      }
+      ctx.globalAlpha = pn.a; ctx.fillStyle = pn.col; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(q.x, q.y, pn.size * (.6 + .4 * pn.a), 0, 6.29); ctx.fill(); ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+    // Scan line sweeping down the lens
+    if (scan > 0 && scan < 1) {
+      var sy = v.cy - v.r + scan * 2 * v.r, g = ctx.createLinearGradient(0, sy - 60, 0, sy);
+      g.addColorStop(0, 'rgba(45,212,191,0)'); g.addColorStop(1, 'rgba(45,212,191,.28)');
+      ctx.fillStyle = g; ctx.fillRect(v.cx - v.r, sy - 60, 2 * v.r, 60);
+      ctx.fillStyle = '#5eead4'; ctx.fillRect(v.cx - v.r, sy - 2, 2 * v.r, 4);
+    }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(94,234,212,.75)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(v.cx, v.cy, v.r, 0, 6.29); ctx.stroke();
+    // Corner brackets
+    var e = v.r + 44, L = 70; ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 9; ctx.lineCap = 'square';
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (s) {
+      var x = v.cx + s[0] * e, y = v.cy + s[1] * e;
+      ctx.beginPath(); ctx.moveTo(x - s[0] * L, y); ctx.lineTo(x, y); ctx.lineTo(x, y - s[1] * L); ctx.stroke();
+    });
+  }
+
+  // Views per scene: where the globe looks (lon, lat, sphere radius R) and the lens on screen (cx, cy, r)
+  var LENS_BIG = { cx: 540, cy: 900, r: 320 }, LENS_MID = { cx: 540, cy: 720, r: 300 }, LENS_SMALL = { cx: 540, cy: 600, r: 236 };
+  var ARAB = { lon: 21, lat: 21, R: 470 };
+  var VIEWS = [
+    Object.assign({ lon: 21, lat: 21, R: 320 }, LENS_BIG),
+    Object.assign({}, ARAB, LENS_MID),
+  ].concat(REGIONS.map(function (rg) { return Object.assign({}, rg.view, LENS_SMALL); }))
+   .concat([Object.assign({}, ARAB, LENS_MID)]);
+  var mixView = function (a, b, p) {
+    var o = {}; ['lon', 'lat', 'cx', 'cy', 'r'].forEach(function (k) { o[k] = lerp(a[k], b[k], p); });
+    o.R = Math.exp(lerp(Math.log(a.R), Math.log(b.R), p)); return o;
+  };
+  var BADGES = ['🎣 <span class="k">' + F.ports.length + '</span> ميناءً عربياً', '🌕 بعد البدر بيومين']
+    .concat(REGIONS.map(function (rg, i) { return '<span class="k">' + (i + 1) + '/' + REGIONS.length + '</span> · ' + rg.name; }))
+    .concat(['🌊 كل الموانئ']);
+  var badge = $('#badge'), lastBadge = -1;
+
+  // --- Fish along the bottom
+  var COLORS = [['#2dd4bf', '#14b8a6'], ['#fde68a', '#f5c94a'], ['#5eead4', '#0d9488'], ['#fca5a5', '#f87171'], ['#93c5fd', '#60a5fa']];
+  var fish = [];
+  for (var i = 0; i < 7; i++) {
+    var c = COLORS[i % COLORS.length], el = document.createElement('div');
+    el.className = 'fish';
+    el.innerHTML = '<svg viewBox="0 0 150 75" width="150" height="75">' +
+      '<path class="tail" d="M108 37 L146 12 L138 37 L146 62 Z" fill="' + c[1] + '"/>' +
+      '<path d="M58 14 Q72 -2 88 16 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="62" cy="37" rx="54" ry="25" fill="' + c[0] + '"/>' +
+      '<path d="M70 40 Q82 50 92 42" fill="none" stroke="' + c[1] + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="31" r="6.5" fill="#0b2540"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>';
+    $('#fishLayer').appendChild(el);
+    fish.push({ el: el, tail: el.querySelector('.tail'), ph: rnd() * 6.28, sc: .5 + rnd() * .3 });
+  }
+  function putFish(f, x, y, dir, t, w, o) {
+    var bob = Math.sin(t * 2.2 + f.ph) * 8;
+    f.el.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px) scale(' + (dir > 0 ? -f.sc : f.sc) + ',' + f.sc + ')';
+    f.el.style.opacity = o;
+    f.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * w + f.ph) * 14) + ' 108 37)');
+  }
+  var bubbles = [];
+  for (var b = 0; b < 10; b++) { var be = document.createElement('div'); be.className = 'bubble'; var sz = 10 + rnd() * 18; be.style.width = be.style.height = sz + 'px'; $('#bubbles').appendChild(be); bubbles.push({ el: be, x: 60 + rnd() * 960, y0: rnd() * 400, v: 40 + rnd() * 50 }); }
+
+  var HOOK = ['أين تصطاد', 'يوم ' + DAYNAME + '؟'];
+
+  function drawAt(t) {
+    var sc = 0; while (sc < D.length - 2 && t >= D[sc + 1]) sc++;
+    var a = D[sc], z = D[sc + 1];
+
+    // Globe view: the hook spins in from the Atlantic, then each scene turns and zooms from the last view
+    var v;
+    if (sc == 0) v = Object.assign({}, VIEWS[0], { lon: lerp(-95, 21, seg(t, 0, 3.6, out)) });
+    else v = mixView(sc == 1 ? Object.assign({}, VIEWS[0], { lon: 21 }) : VIEWS[sc - 1], VIEWS[sc], seg(t, a, a + 1.8));
+
+    // Countries lit and ports pinned
+    var lit = {}, pins = [];
+    if (sc == 1 || sc == 6 || COVER) {
+      var p1 = COVER ? 1 : seg(t, a + .6, a + 2.2);
+      F.ports.forEach(function (p, i) { lit[p.country] = p1 > 0; pins.push({ lat: p.lat, lon: p.lon, col: RCOL[p.rating], a: clamp(p1 * 1.6 - (i % 9) * .08), size: 8, on: false }); });
+    }
+    var rg = sc >= 2 && sc <= 5 ? REGIONS[sc - 2] : null, active = -1;
+    if (rg) {
+      var step = (z - a - 2.6) / rg.ports.length;
+      rg.ports.forEach(function (id, i) {
+        var p = byId[id], at = a + 1.6 + i * step, ap = seg(t, at, at + .35, out);
+        if (ap > 0) { lit[p.country] = true; active = i; }
+        pins.push({ lat: p.lat, lon: p.lon, col: RCOL[p.rating], a: ap, size: 11, on: false });
+      });
+      if (active >= 0 && t < a + 1.6 + rg.ports.length * step + .4) pins[active].on = true; else active = -1;
+      rg.rows.forEach(function (row, i) {
+        var at = a + 1.6 + i * step, p = seg(t, at, at + .35, out);
+        row.style.opacity = p * (1 - seg(t, z - .4, z)); row.style.transform = 'translateX(' + ((1 - p) * -40) + 'px)';
+        row.classList.toggle('on', i == active);
+      });
+    }
+    drawGlobe(v, t, lit, pins, sc >= 2 && sc <= 5 ? seg(t, a + .2, a + 1.6, function (x) { return clamp(x); }) : -1);
+
+    // Text layers
+    var hookTyped = Math.floor(seg(t, .3, 2.4, function (x) { return clamp(x); }) * (HOOK[0].length + HOOK[1].length));
+    $('#hookText').innerHTML = HOOK[0].slice(0, hookTyped) + (hookTyped > HOOK[0].length ? '<br>' + HOOK[1].slice(0, hookTyped - HOOK[0].length) : '');
+    $('#hook .caret').style.opacity = Math.floor(t * 2.5) % 2 ? 0 : 1;
+    show($('#hook'), 1 - seg(t, D[1] - .4, D[1]));
+    show($('#head'), seg(t, D[1], D[1] + .5, out));
+    show($('#s0'), vis(t, 2.4, D[1]), (1 - seg(t, 2.4, 3, out)) * 30);
+    show($('#s1'), vis(t, D[1] + 1.4, D[2]), (1 - seg(t, D[1] + 1.4, D[1] + 2, out)) * 40);
+    for (var s = 2; s <= 5; s++) show($('#s' + s), t >= D[s] && t < D[s + 1] ? 1 : 0);
+    show($('#s6'), seg(t, D[6] + 1.2, D[6] + 1.8, out), (1 - seg(t, D[6] + 1.2, D[6] + 1.8, out)) * 40);
+
+    // Badge on the top edge of the lens, popping in at each scene
+    if (lastBadge != sc) { badge.innerHTML = BADGES[sc]; lastBadge = sc; }
+    var bp = seg(t, a + .2, a + .7, out), bw = badge.offsetWidth;
+    badge.style.opacity = sc == 0 ? seg(t, 2, 2.5) : bp;
+    badge.style.transform = 'translate(' + (v.cx - bw / 2) + 'px,' + (v.cy - v.r - 34) + 'px) scale(' + (.7 + .3 * bp) + ')';
+
+    // Sea strip: fish and bubbles
+    $('#waves').style.transform = 'translateX(' + ((t * 60) % 810) + 'px)';
+    fish.forEach(function (f, i) {
+      var dir = i % 2 ? 1 : -1, spd = 50 + i * 9, lane = (t * spd + i * 260) % 1400;
+      putFish(f, dir > 0 ? lane - 160 : 1240 - lane, 1640 + (i % 4) * 66, dir, t, 8, 1);
+    });
+    bubbles.forEach(function (bb) { var y = 1920 - ((bb.y0 + t * bb.v) % 420); bb.el.style.transform = 'translate(' + bb.x + 'px,' + y + 'px)'; bb.el.style.opacity = .7; });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  // ?cover: the finished hook with every Arab country lit, for the Reel cover
+  var COVER = q.has('cover');
+  window.renderAt(COVER ? 4 : q.has('t') ? +q.get('t') : 0);
+  if (COVER) $('#hook .caret').style.opacity = 0;
+</script>
+</body>
+</html>

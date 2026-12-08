@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو أ أم ب</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel, trial style "A or B" game: charcoal background, two clear photos stacked (whole fish in frame:
+     contained over a blurred copy), one question, a 3-second countdown, then the wrong card fades and the fact
+     takes its place. Five rounds. Photos from public/fish (Wikimedia Commons, credits in src/data/fish-photos.json). */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540; background: linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  #stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.7), transparent 70%); }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; }
+
+  #round { position: absolute; inset-inline: 0; top: 190px; text-align: center; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #3b6b8a; letter-spacing: .2em; direction: ltr; }
+  #qt { position: absolute; inset-inline: 40px; top: 240px; text-align: center; font-size: 92px; line-height: 1.15; }
+
+  .card { position: absolute; left: 70px; width: 940px; height: 500px; border-radius: 40px; overflow: hidden; border: 10px solid; background: #0b2540; box-shadow: 0 20px 50px rgba(11,37,64,.25); }
+  #A { top: 400px; border-color: #0d9488; }
+  #B { top: 960px; border-color: #f43f5e; }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: none; }
+  .card img.bg { object-fit: cover; filter: blur(26px) brightness(.5); transform: scale(1.2); }
+  .card .lt { position: absolute; top: 22px; right: 22px; width: 110px; height: 110px; border-radius: 50%; display: grid; place-items: center;
+              font-family: var(--font-display); font-weight: 700; font-size: 74px; color: #fff; }
+  #A .lt { background: #0d9488; } #B .lt { background: #f43f5e; }
+  .card .nm { position: absolute; inset-inline: 0; bottom: 0; padding: 14px 30px 18px; background: linear-gradient(transparent, rgba(0,0,0,.85)); font-size: 54px; font-weight: 700; text-align: center; opacity: 0; }
+  .card .cr { position: absolute; left: 18px; bottom: 10px; font-family: var(--font-num); font-size: 18px; color: rgba(255,255,255,.7); direction: ltr; }
+  .card .mark { position: absolute; left: 30px; top: 30px; width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; font-size: 84px; font-weight: 800; border: 8px solid #fff; opacity: 0; }
+
+  #vs { position: absolute; left: 50%; top: 930px; width: 150px; height: 60px; margin-left: -75px; border-radius: 30px; background: #fff; color: #0b2540; border: 5px solid #0b2540;
+        display: grid; place-items: center; font-family: var(--font-num); font-weight: 800; font-size: 34px; z-index: 3; }
+  #cd { position: absolute; left: 50%; top: 930px; width: 200px; height: 200px; margin: -70px 0 0 -100px; border-radius: 50%; background: #0b2540; color: #fde68a; z-index: 4;
+        display: grid; place-items: center; font-family: var(--font-num); font-weight: 800; font-size: 130px; opacity: 0; box-shadow: 0 0 0 12px #d6eefc; }
+
+  #fact { position: absolute; left: 70px; width: 940px; height: 500px; border-radius: 40px; background: #fff; color: #0b2540; border: 10px solid #fde68a; box-shadow: 0 20px 50px rgba(11,37,64,.25); padding: 40px 50px;
+          display: flex; flex-direction: column; justify-content: center; text-align: center; opacity: 0; }
+  #fact b { font-family: var(--font-display); font-size: 70px; line-height: 1.2; }
+  #fact span { margin-top: 20px; font-size: 46px; font-weight: 700; line-height: 1.4; }
+
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 80px; opacity: 0; background: linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  #end .big { font-size: 120px; line-height: 1.15; }
+  #end .row { display: flex; gap: 18px; margin-top: 60px; }
+  #end .row div { width: 150px; height: 150px; border-radius: 30px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 90px; color: #fff; }
+  #end .p { margin-top: 60px; font-size: 58px; font-weight: 700; line-height: 1.35; }
+
+  /* ArabTides light-blue rebrand: logo pill on top, brand waves along the bottom */
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+  #bwaves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 160px; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="round">1 / 5</div>
+  <div class="d" id="qt"></div>
+  <div class="card" id="A"><span class="cr"></span><div class="nm"></div><div class="lt">أ</div><div class="mark"></div></div>
+  <div class="card" id="B"><span class="cr"></span><div class="nm"></div><div class="lt">ب</div><div class="mark"></div></div>
+  <div id="vs">VS</div>
+  <div id="cd">3</div>
+  <div id="fact"><b></b><span></span></div>
+  <div id="end">
+    <div class="d big">كم أجبتَ<br>صحيحاً من <span class="k">5</span>؟</div>
+    <div class="row"><div style="background:#f43f5e">ب</div><div style="background:#0d9488">أ</div><div style="background:#0d9488">أ</div><div style="background:#f43f5e">ب</div><div style="background:#0d9488">أ</div></div>
+    <div class="p">اكتب نتيجتك في التعليقات 👇<br>وأرسل الفيديو لصديقك</div>
+    <div style="margin-top:50px;font-family:var(--font-num);font-weight:800;font-size:60px;color:#0d9488;direction:ltr">arabtides.com/fish</div>
+  </div>
+  <svg id="bwaves" viewBox="0 0 3240 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60c135-40 270-40 405 0s270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0v100H0z" fill="rgba(13,148,136,.10)"/>
+    <path id="bw2" d="M0 100c135-30 270-30 405 0s270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0v60H0z" fill="rgba(13,148,136,.16)"/>
+  </svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || out)((t - a) / (b - a)); };
+  var F = '../../public/fish/';
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line): question + answer × 5, then the end card
+  var DESIGN = [0, 4.5, 9.5, 14, 19, 23.5, 28.5, 33, 38, 42.5, 47.5, 53.5];
+  var D = DESIGN;
+
+  var R = [
+    { q: 'أيّهما تأكل؟', a: ['puffer', 'سمكة الأرنب', 'Rickard Zerpe · CC BY 2.0'], b: ['hamour', 'الهامور', 'Sahat Ratmuangkhwang · CC BY 3.0'], win: 'b',
+      fb: 'سمكة الأرنب سامّة', fs: 'سمّها قاتل، ولا يزول بالطبخ' },
+    { q: 'أيّهما سمكة؟', a: ['seahorse', 'حصان البحر', 'Nick Hobgood · CC BY-SA 3.0'], b: ['octopus', 'الأخطبوط', 'Beckmannjan · CC BY-SA 3.0'], win: 'a',
+      fb: 'الأخطبوط ليس سمكة', fs: 'هو من الرخويات، وحصان البحر سمكة فعلاً' },
+    { q: 'أيّهما يصعقك بالكهرباء؟', a: ['torpedo', 'الرعّاد', 'Philippe Guillaume · CC BY 2.0'], b: ['bluespotray', 'اللخمة المنقّطة', 'Jens Petersen · CC BY 2.5'], win: 'a',
+      fb: 'صعقة حتى 200 فولت', fs: 'واللخمة سلاحها شوكة سامّة في ذيلها' },
+    { q: 'أيّهما أكبر سمكة في العالم؟', a: ['hammerhead', 'أبو مطرقة', 'Josh Hallett · CC BY 2.0'], b: ['whaleshark', 'القرش الحوتي', 'Zac Wolf · CC BY-SA 2.5'], win: 'b',
+      fb: 'القرش الحوتي سمكة، لا حوت', fs: 'ومع حجمه، يأكل العوالق الصغيرة فقط' },
+    { q: 'أيّهما ممنوع صيده؟', a: ['napoleon', 'نابليون', 'R Vasconcellos · CC BY 4.0'], b: ['hamra', 'الحمرا', 'Ralf Roletschek · CC BY 3.0'], win: 'a',
+      fb: 'نابليون محميّ دولياً', fs: 'نادر ويتكاثر ببطء، ويُمنع صيده في بلدان كثيرة' },
+  ];
+
+  // every round's photos are built up front (two per card: blurred cover behind, whole photo contained in front)
+  ['A', 'B'].forEach(function (c) {
+    var card = $('#' + c), first = card.firstChild;
+    R.forEach(function (x, r) {
+      var f = (c === 'A' ? x.a : x.b)[0];
+      ['bg', 'fg'].forEach(function (cl) { var im = document.createElement('img'); im.src = F + f + '.webp'; im.className = cl; im.dataset.r = r; card.insertBefore(im, first); });
+    });
+  });
+  var built = -1;
+  function setRound(r) {
+    if (built === r) return; built = r;
+    var x = R[r];
+    document.querySelectorAll('.card img').forEach(function (im) { im.style.display = +im.dataset.r === r ? 'block' : 'none'; });
+    [['A', x.a], ['B', x.b]].forEach(function (p) {
+      var c = $('#' + p[0]);
+      c.querySelector('.nm').textContent = p[1][1];
+      c.querySelector('.cr').textContent = p[1][2];
+    });
+    $('#qt').textContent = x.q;
+    $('#round').textContent = (r + 1) + ' / 5';
+    $('#fact b').textContent = x.fb; $('#fact span').textContent = x.fs;
+  }
+
+  function drawAt(t) {
+    var s = 0; while (s < D.length - 2 && t >= D[s + 1]) s++;
+    var isEnd = s === D.length - 2, r = Math.min(4, Math.floor(s / 2)), isQ = !isEnd && s % 2 === 0;
+    setRound(r);
+    var a = D[s], b = D[s + 1], x = R[r];
+
+    // question: title and cards slide in, countdown in the second half
+    var inn = isQ ? seg(t, a, a + .4) : 1;
+    $('#qt').style.opacity = inn; $('#qt').style.transform = 'scale(' + (1.2 - .2 * inn) + ')';
+    $('#A').style.transform = 'translateX(' + (isQ ? 1100 * (1 - seg(t, a + .1, a + .5)) : 0) + 'px)';
+    $('#B').style.transform = 'translateX(' + (isQ ? -1100 * (1 - seg(t, a + .25, a + .65)) : 0) + 'px)';
+    var cdA = a + (b - a) * .35, cp = clamp((t - cdA) / (b - .1 - cdA));
+    $('#cd').style.opacity = isQ && t >= cdA ? 1 : 0;
+    $('#cd').textContent = String(3 - Math.min(2, Math.floor(cp * 3)));
+    $('#cd').style.transform = 'scale(' + (1.25 - .25 * out(((cp * 3) % 1) * 4)) + ')';
+    $('#vs').style.opacity = isQ && t < cdA ? 1 : 0;
+
+    // answer: winner gets ✓ and a name, loser gets ✗ then fades and the fact card takes its place
+    var winEl = $('#' + x.win.toUpperCase()), loseEl = $('#' + (x.win === 'a' ? 'B' : 'A'));
+    var rv = !isQ && !isEnd ? seg(t, a, a + .3) : 0, sw = !isQ && !isEnd ? seg(t, a + 1.4, a + 1.9) : 0;
+    [winEl, loseEl].forEach(function (el, k) {
+      var m = el.querySelector('.mark');
+      m.textContent = k ? '✗' : '✓'; m.style.background = k ? '#dc2626' : '#16a34a';
+      m.style.opacity = rv; m.style.transform = 'scale(' + (.4 + .6 * rv) + ')';
+      el.querySelector('.nm').style.opacity = rv;
+    });
+    winEl.style.boxShadow = '0 0 0 ' + (12 * rv) + 'px #16a34a';
+    loseEl.style.boxShadow = 'none';
+    loseEl.style.filter = 'grayscale(' + rv + ') brightness(' + (1 - .4 * rv) + ')';
+    winEl.style.filter = 'none';
+    loseEl.style.opacity = 1 - sw;
+    $('#fact').style.top = loseEl.style.top || (x.win === 'a' ? '960px' : '400px');
+    $('#fact').style.opacity = sw; $('#fact').style.transform = 'scale(' + (.85 + .15 * sw) + ')';
+    if (isQ || isEnd) { $('#A').style.opacity = 1; $('#B').style.opacity = 1; }
+
+    var e = isEnd ? seg(t, a, a + .5) : 0; $('#end').style.opacity = e;
+    document.querySelectorAll('#end .row div').forEach(function (d, k) { var q = isEnd ? seg(t, a + .6 + k * .2, a + .9 + k * .2) : 0; d.style.opacity = q; d.style.transform = 'translateY(' + (60 * (1 - q)) + 'px)'; });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+
+<script>
+  // brand waves drift with the timeline
+  (function () { var r = window.renderAt, w = document.getElementById('bwaves'), w2 = document.getElementById('bw2');
+    window.renderAt = function (t) { r(t); if (w) { w.style.transform = 'translateX(' + ((t * 50) % 810) + 'px)'; w2.style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)'; } };
+    window.renderAt(+(new URLSearchParams(location.search).get('t') || 0)); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Calendar out story</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 62, 1080×1920 video Story (23 Nov 2026): the 2027 calendar is out. Five beats: out now, what's inside, Arab
+     ports and ports around the world, launch price 4.99$ until 6 Dec (then 6.99$), how to order (link, port, pay, PDF at
+     once). Facts from src/lib/calendar.ts and /calendar/thanks; no port count (the owner's rule). A link sticker stays for
+     the whole Story, so #zone (y 1330–1660) is kept empty in every scene; ?zone shows it. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.75), transparent 70%), linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%); }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 420px; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .t { color: #0d9488; }
+  #brandbar { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 12px;
+              padding: 8px 24px 8px 10px; border-radius: 40px; background: rgba(255,255,255,.95); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 30px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 46px; height: 46px; } #brandbar b { color: #0d9488; }
+  .head { left: 40px; right: 40px; top: 260px; text-align: center; font-size: 80px; line-height: 1.25; }
+  .pill { display: inline-block; padding: 14px 34px; border-radius: 999px; background: #fff; color: #0b2540; font-size: 46px; box-shadow: 0 14px 34px rgba(11,37,64,.2); white-space: nowrap; }
+  .pill.n { background: #0b2540; color: #fff; } .pill.n .t { color: #5eead4; }
+  .pg { position: absolute; border-radius: 16px; box-shadow: 0 36px 70px rgba(11,37,64,.45); background: #fff center / cover; }
+  .pname { position: absolute; left: 0; right: 0; height: 26%; top: 39.2%; background: #13394f; color: #fff; text-align: right; padding: 4px 22px 0; box-sizing: border-box; font-size: 42px; line-height: 1.25; }
+  .pname small { display: block; font-size: 16px; font-weight: 600; color: #cbd5e1; margin-top: 4px; }
+  /* 1 out now */
+  #out { position: absolute; left: 50%; top: 1080px; z-index: 3; white-space: nowrap; padding: 12px 44px; border-radius: 28px; border: 7px solid #fff;
+         background: #0d9488; color: #fff; font-size: 96px; line-height: 1.25; box-shadow: 0 26px 60px rgba(13,148,136,.55); opacity: 0; }
+  #cov1 { width: 380px; height: 538px; left: 350px; top: 560px; opacity: 0; }
+  /* 2 inside */
+  #month { width: 380px; height: 537px; left: 350px; top: 505px; opacity: 0; }
+  .chip { position: absolute; opacity: 0; }
+  /* 3 worldwide */
+  #map { position: absolute; left: -60px; top: 470px; width: 1200px; opacity: 0; }
+  #ports { position: absolute; left: 50px; right: 50px; top: 520px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 16px; }
+  .pt { display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px 10px 14px; border-radius: 999px; background: #fff; font-size: 38px; font-weight: 800;
+        box-shadow: 0 10px 26px rgba(11,37,64,.18); opacity: 0; font-family: 'Noto Kufi Arabic'; }
+  .pt img { width: 52px; height: 38px; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
+  .pt.w { background: #0b2540; color: #fff; }
+  #leg { left: 0; right: 0; top: 1190px; text-align: center; font-size: 38px; color: #334155; }
+  #leg span { display: inline-block; margin: 0 16px; } #leg i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; vertical-align: -3px; margin-inline-end: 10px; }
+  /* 4 price */
+  #price { left: 0; right: 0; top: 470px; text-align: center; }
+  #price .now { display: block; font-family: var(--font-num); font-weight: 900; font-size: 260px; line-height: 1; color: #0d9488; direction: ltr; }
+  #price .was { display: inline-block; margin-top: 18px; font-family: var(--font-num); font-weight: 800; font-size: 80px; color: #94a3b8; direction: ltr; position: relative; }
+  #price .was::after { content: ''; position: absolute; left: -10px; right: -10px; top: 52%; height: 8px; background: #e11d48; border-radius: 4px; transform: scaleX(var(--s, 0)); transform-origin: right; }
+  #until { left: 0; right: 0; top: 900px; text-align: center; }
+  #once { left: 0; right: 0; top: 1040px; text-align: center; font-size: 40px; color: #334155; }
+  /* 5 order */
+  .step { position: absolute; left: 90px; right: 90px; height: 170px; border-radius: 34px; background: #fff; box-shadow: 0 18px 44px rgba(11,37,64,.2);
+          display: flex; align-items: center; gap: 30px; padding: 0 36px; box-sizing: border-box; opacity: 0; font-size: 54px; }
+  .step b { flex: none; width: 104px; height: 104px; border-radius: 50%; background: #0d9488; color: #fff; font-family: var(--font-num); font-weight: 900; font-size: 60px; line-height: 104px; text-align: center; }
+  .step small { display: block; font-size: 32px; color: #64748b; font-weight: 700; }
+  #st1 { top: 440px; } #st2 { top: 640px; } #st3 { top: 840px; }
+  #arrow { left: 0; right: 0; top: 1060px; text-align: center; }
+  #arrow svg { width: 150px; height: 230px; }
+  #zone { position: absolute; left: 90px; right: 90px; top: 1330px; height: 330px; border: 6px dashed #e11d48; border-radius: 30px; display: none; z-index: 20; }
+  .showzone #zone { display: block; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.8); font-size: 22px; font-family: var(--font-num); direction: ltr; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sea" viewBox="0 0 1080 420"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="h1" class="el head d">تقويم الصيد<br>والمد والجزر <span class="t k">2027</span></div>
+  <div id="cov1" class="pg"><div class="pname d">ميناؤك<small>كل أيام السنة، يوماً بيوم</small></div></div>
+  <div id="out" class="d">صدر الآن</div>
+
+  <div id="h2" class="el head d">سنة كاملة<br><span class="t">يوماً بيوم</span></div>
+  <div id="month" class="pg"></div>
+  <div id="c1" class="chip d" style="top:1075px;right:70px"><span class="pill">🌊 المد والجزر</span></div>
+  <div id="c2" class="chip d" style="top:1075px;left:70px"><span class="pill">🌙 القمر</span></div>
+  <div id="c3" class="chip d" style="top:1190px;left:0;right:0;text-align:center"><span class="pill n">أفضل أيام <span class="t">الصيد</span></span></div>
+
+  <div id="h3" class="el head d">للعالم العربي<br><span class="t">وحول العالم</span></div>
+  <img id="map" src="../../public/map/land.svg" alt="">
+  <div id="ports"></div>
+  <div id="leg" class="el d"><span><i style="background:#fff;box-shadow:0 0 0 2px #cbd5e1"></i>موانئ عربية</span><span><i style="background:#0b2540"></i>حول العالم</span></div>
+
+  <div id="h4" class="el head d">سعر الإطلاق</div>
+  <div id="price" class="el"><span class="now">4.99$</span><span class="was">6.99$</span></div>
+  <div id="until" class="el d"><span class="pill n">حتى <span class="t k">6</span> ديسمبر</span></div>
+  <div id="once" class="el d">دفعة واحدة · بلا اشتراك · ملف <span class="k">PDF</span></div>
+
+  <div id="h5" class="el head d">كيف تطلبه؟</div>
+  <div id="st1" class="step d"><b>1</b><div>اضغط الرابط<small>تحت هذا السهم</small></div></div>
+  <div id="st2" class="step d"><b>2</b><div>اختر ميناءك<small>بالعربية أو بالإنجليزية</small></div></div>
+  <div id="st3" class="step d"><b>3</b><div>ادفع وحمّل فوراً<small>تقويمك يصلك بعد الدفع مباشرة</small></div></div>
+  <div id="arrow" class="el"><svg viewBox="0 0 150 230"><path d="M75 10 V190 M20 140 L75 200 L130 140" stroke="#e11d48" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+
+  <div id="zone"></div>
+  <div id="credit">arabtides.com/calendar</div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 3.2, 9.0, 13.2, 19.2, 25.6];
+  var REAL = DESIGN.slice();
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function pop(e, lt, a, dy, extra) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')' + (extra || '');
+  }
+  function slam(e, lt, a, pre) {
+    var p = clamp((lt - a) / 0.28);
+    e.style.opacity = lt < a ? 0 : Math.min(1, p * 2);
+    e.style.transform = (pre || '') + ' scale(' + (2.3 - 1.3 * back(p)).toFixed(3) + ') rotate(-6deg)';
+  }
+
+  $('#cov1').style.backgroundImage = 'url(../../public/calendar/cover.webp)';
+  $('#month').style.backgroundImage = 'url(../../public/calendar/month.webp)';
+  // ports that have a 2027 calendar: Arab ports first (white), then places around the world (navy); no counts
+  var PORTS = [['الدار البيضاء', 'ma'], ['جدة', 'sa'], ['دبي', 'ae'], ['مدينة الكويت', 'kw'], ['مسقط', 'om'], ['الإسكندرية', 'eg'], ['تونس', 'tn'],
+    ['مرسيليا', 'fr', 1], ['برشلونة', 'es', 1], ['لشبونة', 'pt', 1], ['إسطنبول', 'tr', 1], ['ماليه', 'mv', 1], ['زنجبار', 'tz', 1], ['بوكيت', 'th', 1], ['بالي', 'id', 1], ['نيويورك', 'us', 1], ['سيدني', 'au', 1]];
+  $('#ports').innerHTML = PORTS.map(function (p) { return '<span class="pt' + (p[2] ? ' w' : '') + '"><img src="../../public/flags/' + p[1] + '.svg" alt="">' + p[0] + '</span>'; }).join('');
+  var pts = document.querySelectorAll('.pt');
+
+  function seaAt(t) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 420'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp)).toFixed(1); return '<path d="' + p + ' L1080 420Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    $('#sea').innerHTML = w(200, 20, 130, 1.1, '#38bdf8', .35) + w(250, 16, 100, -1.4, '#0ea5e9', .35) + w(310, 12, 80, 0.9, '#0b2540', .9);
+  }
+
+  var ALL = ['#h1', '#cov1', '#out', '#h2', '#month', '#c1', '#c2', '#c3', '#h3', '#map', '#leg', '#h4', '#price', '#until', '#once', '#h5', '#st1', '#st2', '#st3', '#arrow'];
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var lt = t - REAL[i];
+    ALL.forEach(function (s) { $(s).style.opacity = 0; });
+    pts.forEach(function (e) { e.style.opacity = 0; });
+    seaAt(t);
+    $('#flash').style.opacity = lt < 0.16 && i > 0 ? 0.3 * (1 - lt / 0.16) : 0;
+    if (i === 0) { // out now: title on frame 0, the cover rises, «صدر الآن» is stamped on it
+      var h = $('#h1'); h.style.opacity = 1; h.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      pop($('#cov1'), lt, 0.05, 200, ' rotate(' + (3 * Math.sin(t * 1.3)) + 'deg)');
+      slam($('#out'), lt, 0.55, 'translateX(-50%)');
+    } else if (i === 1) { // what's inside
+      pop($('#h2'), lt, 0);
+      pop($('#month'), lt, 0.15, 160, ' rotate(' + (-3 + 1.5 * Math.sin(t)) + 'deg)');
+      pop($('#c1'), lt, 2.5); pop($('#c2'), lt, 3.7); pop($('#c3'), lt, 4.7);
+    } else if (i === 2) { // Arab ports, then around the world
+      pop($('#h3'), lt, 0);
+      $('#map').style.opacity = 0.16 * clamp(lt / 0.6);
+      pts.forEach(function (e, j) { var a = j < 7 ? 0.3 + j * 0.12 : 2.3 + (j - 7) * 0.12; pop(e, lt, a, 30); });
+      pop($('#leg'), lt, 3.7, 20);
+    } else if (i === 3) { // launch price
+      pop($('#h4'), lt, 0);
+      slam($('#price'), lt, 1.4, '');
+      $('#price').style.transform = $('#price').style.transform.replace('rotate(-6deg)', 'rotate(0deg)');
+      $('#price .was').style.setProperty('--s', eout((lt - 2.8) / 0.4));
+      pop($('#until'), lt, 4.5); pop($('#once'), lt, 5.3, 20);
+      if (lt > 4.9) $('#until').style.transform = 'scale(' + (1 + 0.03 * Math.sin((lt - 4.9) * 5)) + ')';
+    } else { // how to order, arrow to the link sticker
+      pop($('#h5'), lt, 0);
+      pop($('#st1'), lt, 0.3, 60); pop($('#st2'), lt, 1.8, 60); pop($('#st3'), lt, 3.1, 60);
+      var a = $('#arrow'); a.style.opacity = clamp((lt - 0.5) / 0.3); a.style.transform = 'translateY(' + (22 * Math.abs(Math.sin(t * 4))) + 'px)';
+    }
+  }
+
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { drawAt(t); };
+  if (q.has('zone')) document.body.classList.add('showzone');
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

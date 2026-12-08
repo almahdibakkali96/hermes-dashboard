@@ -1,0 +1,77 @@
+/* Reel kit v2 (27 Nov 2026): the shared look for footage Reels. First used by video-73-octopus-vanish.
+   Layout for 1080x1920, keeping Instagram's UI clear: top bar 0–200, bottom caption/UI from ~1600, buttons at x>960.
+   Brand: ArabTides logo pill, navy #0b2540, teal #0d9488, light sky blue; night scenes use the navy variant. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800;900&display=block');
+html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+.d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+.k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+.el { position: absolute; opacity: 0; will-change: transform, opacity; }
+.t { color: #0d9488; }
+
+/* backdrop: the scene's own footage, small, blurred and scaled up (cheap), under a light-blue frost */
+#rk-bd { position: absolute; left: 0; top: 0; width: 270px; height: 480px; overflow: hidden; transform: scale(4.02); transform-origin: 0 0; }
+#rk-bd img { position: absolute; inset: -20px; width: 310px; height: 520px; object-fit: cover; filter: blur(9px) saturate(1.4); }
+#rk-frost { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(240,249,255,.88) 0%, rgba(224,242,254,.7) 40%, rgba(186,230,253,.62) 75%, rgba(224,242,254,.9) 100%); }
+#rk-night { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgba(11,37,64,.93) 0%, rgba(11,37,64,.78) 45%, rgba(18,54,92,.86) 100%); }
+body.dark .rk-head { color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.45); } body.dark .rk-head .t { color: #5eead4; }
+
+/* brand */
+#rk-brand { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 12px;
+            padding: 8px 26px 8px 10px; border-radius: 40px; background: rgba(255,255,255,.96); box-shadow: 0 10px 30px rgba(11,37,64,.22);
+            direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 30px; color: #0b2540; white-space: nowrap; }
+#rk-brand img { width: 46px; height: 46px; } #rk-brand b { color: #0d9488; }
+#rk-prog { position: absolute; left: 0; top: 0; height: 8px; width: 0; z-index: 12; background: linear-gradient(90deg, #5eead4, #0d9488); box-shadow: 0 0 12px rgba(13,148,136,.7); }
+
+/* headline above the panel */
+/* block, not flex: flex would turn each word run and <br> into separate items */
+.rk-head { left: 40px; right: 40px; top: 236px; display: block; text-align: center;
+           color: #0b2540; font-size: 76px; line-height: 1.22; text-shadow: 0 2px 24px rgba(255,255,255,.7); }
+
+/* the panel: near full width, native-resolution frames (1032x880) */
+.rk-panel { position: absolute; left: 24px; top: 450px; width: 1032px; height: 880px; border-radius: 44px; overflow: hidden; background: #0b2540;
+            box-shadow: 0 40px 90px rgba(11,37,64,.45), 0 0 0 3px rgba(255,255,255,.55); opacity: 0; will-change: transform, opacity; }
+.rk-panel img.f { position: absolute; left: 0; top: 0; width: 1032px; height: 880px; transform-origin: 50% 50%; filter: contrast(1.08) saturate(1.18) brightness(1.03); }
+/* RTL: an absolute <img> without `left` lines up from the right edge; always pin left/top and move it with transforms */
+.rk-panel img.p { position: absolute; left: 0; top: 0; transform-origin: 0 0; filter: contrast(1.06) saturate(1.12); }
+.rk-panel .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 45%, transparent 55%, rgba(11,37,64,.55) 100%); }
+.rk-panel svg.ov { position: absolute; left: 0; top: 0; width: 1032px; height: 880px; pointer-events: none; }
+
+/* glass callout on the panel (position with left/top in panel px; the leader line is drawn in the overlay svg) */
+.rk-call { position: absolute; z-index: 3; padding: 12px 30px; border-radius: 999px; background: rgba(255,255,255,.9); color: #0b2540; font-size: 46px;
+           box-shadow: 0 14px 34px rgba(0,0,0,.35); white-space: nowrap; opacity: 0; } /* no backdrop-filter: it stalls headless Chrome renders */
+.rk-call.n { background: rgba(11,37,64,.9); color: #fff; } .rk-call.n .t { color: #5eead4; }
+.rk-call.red { background: #e11d48; color: #fff; }
+
+/* stamp below the panel */
+.rk-stamp { left: 50%; top: 1352px; white-space: nowrap; padding: 10px 42px; border-radius: 26px; background: #e11d48; color: #fff; font-size: 58px;
+            border: 6px solid #fff; box-shadow: 0 20px 50px rgba(225,29,72,.45); z-index: 6; }
+
+/* word-by-word subtitles */
+#rk-sub { position: absolute; left: 60px; right: 60px; top: 1360px; height: 200px; z-index: 8; display: flex; align-items: center; justify-content: center; }
+#rk-sub .line { text-align: center; font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 56px; line-height: 1.55; color: #0b2540; }
+#rk-sub .w { display: inline-block; padding: 0 10px; border-radius: 16px; margin: 0 1px; transition: none; }
+#rk-sub .w.done { color: #0b2540; } #rk-sub .w.next { color: rgba(11,37,64,.38); }
+#rk-sub .w.now { background: #0d9488; color: #fff; box-shadow: 0 10px 24px rgba(13,148,136,.45); }
+body.dark #rk-sub .w.done { color: #fff; } body.dark #rk-sub .w.next { color: rgba(255,255,255,.4); }
+body.dark #rk-sub .w.now { background: #5eead4; color: #0b2540; }
+body.cover #rk-sub { display: none; }
+
+/* transition wipe (RTL: sweeps right to left) */
+#rk-wipe { position: absolute; inset: 0; z-index: 11; pointer-events: none; overflow: hidden; }
+#rk-wipe i { position: absolute; top: -200px; height: 2320px; width: 900px; transform: skewX(-14deg); display: block; }
+#rk-wipe i.a { background: #0d9488; } #rk-wipe i.b { background: #0b2540; }
+
+#rk-grain { position: absolute; inset: -128px; z-index: 10; pointer-events: none; opacity: .07; mix-blend-mode: overlay; background: url(noise.png); }
+#rk-credit { position: absolute; left: 30px; right: 30px; bottom: 26px; text-align: center; z-index: 9; color: rgba(11,37,64,.7); font-size: 22px; font-family: var(--font-num); direction: ltr; }
+body.dark #rk-credit { color: rgba(255,255,255,.75); }
+
+/* end card */
+.rk-end { left: 90px; right: 90px; top: 470px; height: 530px; border-radius: 44px; overflow: hidden; background: #0b2540 center / cover;
+          box-shadow: 0 40px 90px rgba(11,37,64,.45), 0 0 0 6px #fff; }
+.rk-share { left: 50%; top: 1035px; margin-left: -80px; width: 160px; height: 160px; border-radius: 50%; background: #0d9488; border: 7px solid #fff; box-sizing: border-box;
+            box-shadow: 0 20px 50px rgba(13,148,136,.5); }
+.rk-share svg { position: absolute; inset: 0; margin: auto; width: 86px; height: 86px; }
+.rk-url { left: 0; right: 0; top: 1222px; text-align: center; }
+.rk-url span { display: inline-block; padding: 14px 40px; border-radius: 999px; background: #fff; color: #0d9488; font-size: 46px; font-family: var(--font-num); font-weight: 800;
+               direction: ltr; box-shadow: 0 14px 34px rgba(11,37,64,.2); }

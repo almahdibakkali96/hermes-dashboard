@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — وصلك الدليل؟</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Story 1080×1920 for buyers: the PDF was emailed; where to look, and how to reach us. Text stays in y 300–1600. */
+  .slide.story { width: 1080px; height: 1920px; padding: 290px 100px 330px; }
+  .story .foot { bottom: 330px; inset-inline: 110px; display: none; }
+  .story .waves { bottom: 0; height: 260px; }
+  .story h2 { font-size: 92px; }
+  .story .lead { font-size: 46px; margin-top: 24px; }
+  .mail { display: flex; align-items: center; gap: 30px; margin-top: 40px; }
+  .mail svg { flex: none; width: 190px; height: 150px; }
+  .mail p { font-size: 44px; line-height: 1.5; font-weight: 700; color: #e2e8f0; }
+  .steps { display: flex; flex-direction: column; gap: 22px; margin-top: 40px; }
+  .step { display: flex; gap: 28px; align-items: center; padding: 26px 34px; border-radius: 30px; background: rgba(255,255,255,.07); border: 2px solid rgba(255,255,255,.14); }
+  .step .n { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--lagoon); color: var(--navy);
+             font-family: var(--font-num); font-weight: 800; font-size: 48px; }
+  .step b { display: block; font-size: 46px; line-height: 1.35; }
+  .step small { display: block; font-size: 34px; color: #94a3b8; margin-top: 4px; font-family: var(--font-num); direction: ltr; text-align: right; }
+  .step.last { background: rgba(253,230,138,.12); border-color: var(--sand); }
+  .step.last .n { background: var(--sand); }
+  .step.last b { font-size: 42px; }
+  .step.last b span { color: var(--sand); }
+  .reply { margin-top: auto; margin-bottom: 10px; text-align: center; font-size: 44px; font-weight: 700; color: var(--sand); }
+</style>
+</head>
+<body>
+
+<section class="slide story dark">
+  <span class="eyebrow">لكل من اشترى الدليل 📘</span>
+  <h2 style="margin-top:40px">أرسلنا الدليل<br><span class="accent-dark">إلى بريدك</span> ✅</h2>
+  <div class="mail">
+    <svg viewBox="0 0 190 150" aria-hidden="true">
+      <rect x="6" y="20" width="178" height="124" rx="18" fill="#fde68a"/>
+      <path d="M10 30 L95 95 L180 30" fill="none" stroke="#0b2540" stroke-width="10" stroke-linejoin="round"/>
+      <rect x="112" y="0" width="74" height="54" rx="10" fill="#f43f5e"/>
+      <text x="149" y="40" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#fff">PDF</text>
+    </svg>
+    <p>لم تجد الرسالة في البريد الوارد؟<br>ابحث بهذا الترتيب:</p>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><div><b>📂 تبويب «العروض الترويجية»</b><small>Promotions</small></div></div>
+    <div class="step"><span class="n">2</span><div><b>🚫 مجلد «الرسائل غير المرغوب فيها»</b><small>Spam</small></div></div>
+    <div class="step last"><span class="n">3</span><div><b>💬 لم تجدها بعد؟ راسلنا، أو <span>ردّ على هذه القصة</span>، ونرسل لك الملف فوراً.</b></div></div>
+  </div>
+  <div class="reply">اكتب لنا هنا 👇</div>
+</section>
+
+<script src="slides.js"></script>
+</body>
+</html>

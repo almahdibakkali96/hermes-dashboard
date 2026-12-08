@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Video 58: The new ArabTides</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Site update Reel: worldwide (224 places, 94 countries), 100 new Arab ports (163 Arab), live draggable map, port pages, 2027 calendar waitlist.
+     Real phone screenshots of www.arabtides.com taken on 18 Nov 2026 by tools/site-shots.mjs (video/video-58-site-v2/shots.json). */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #dff1fa; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; perspective: 1800px;
+           background: radial-gradient(ellipse 80% 60% at 50% 40%, #f4fbff 0%, #d7eefa 55%, #b9e0f5 100%); }
+  #dots { position: absolute; inset: -200px; z-index: 0; opacity: .55;
+          background-image: radial-gradient(circle, rgba(11,37,64,.16) 2.2px, transparent 2.6px); background-size: 44px 44px; }
+  #waves { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; z-index: 0; }
+  #phone { position: absolute; left: 290px; top: 360px; width: 500px; height: 1083px; z-index: 2; border-radius: 64px; background: #0b1220;
+           box-shadow: 0 60px 120px rgba(11,37,64,.38), 0 20px 40px rgba(11,37,64,.25), inset 0 0 0 5px #2b3446; transform-style: preserve-3d; }
+  #scr { position: absolute; inset: 14px; border-radius: 52px; overflow: hidden; background: #fff; }
+  .shot { position: absolute; left: 0; top: 0; width: 472px; background-repeat: no-repeat; background-size: 472px auto; height: 100%; width: 100%; opacity: 0; }
+  #notch { position: absolute; top: 26px; left: 50%; width: 120px; height: 30px; margin-left: -60px; border-radius: 20px; background: #0b1220; z-index: 3; }
+  #glare { position: absolute; inset: 14px; border-radius: 52px; z-index: 3; pointer-events: none;
+           background: linear-gradient(120deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 35%, rgba(255,255,255,0) 100%); }
+  #foreign { position: absolute; left: 20px; right: 20px; top: 300px; padding: 30px; border-radius: 30px; background: #f1f3f5; z-index: 2; opacity: 0;
+             font-family: Inter, Arial, sans-serif; direction: ltr; text-align: left; color: #333; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+  #foreign .a { font-size: 26px; color: #888; font-weight: 600; } #foreign .b { font-size: 54px; font-weight: 800; margin-top: 8px; } #foreign .c { font-size: 30px; color: #666; margin-top: 6px; }
+  #xmark { position: absolute; left: 50%; top: 360px; width: 300px; height: 300px; margin-left: -150px; z-index: 4; opacity: 0; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .el { position: absolute; z-index: 6; opacity: 0; will-change: transform, opacity; }
+  .safe { left: 90px; width: 900px; text-align: center; }
+  .head { font-size: 66px; line-height: 1.2; color: #0b2540; white-space: nowrap; }
+  .head .t { color: #0d9488; } .head .c { color: #e11d48; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 34px; border-radius: 999px; font-size: 44px;
+          background: #0b2540; color: #fff; box-shadow: 0 18px 40px rgba(11,37,64,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; }
+  .chip { position: absolute; z-index: 6; opacity: 0; display: inline-flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 22px; background: #fff;
+          color: #0b2540; font-size: 40px; box-shadow: 0 22px 46px rgba(11,37,64,.3); white-space: nowrap; }
+  .chip small { font-family: var(--font-num); font-size: 30px; font-weight: 800; color: #0d9488; direction: ltr; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
+  .big { font-size: 150px; line-height: 1; color: #0b2540; text-shadow: 0 12px 40px rgba(11,37,64,.2); }
+  .big .t { color: #0d9488; }
+  #sub { position: absolute; left: 90px; width: 900px; top: 1330px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 44px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #sub .k { color: #fde68a; font-weight: 800; }
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(11,37,64,.18);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+  #flash { position: absolute; inset: 0; z-index: 9; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dots"></div>
+  <svg id="waves" viewBox="0 0 1080 560" preserveAspectRatio="none">
+    <path id="w1" fill="rgba(13,148,136,.16)"/><path id="w2" fill="rgba(11,37,64,.12)"/><path id="w3" fill="rgba(13,148,136,.22)"/>
+  </svg>
+  <div id="phone">
+    <div id="scr">
+      <div class="shot" id="sh"></div><div class="shot" id="sh2"></div>
+      <div id="foreign"><div class="a">TIDE TIMES · FORECAST</div><div class="b">High 1:46 PM</div><div class="c">5.05 ft · Low 7:43 AM · 2.2 ft</div></div>
+    </div>
+    <div id="notch"></div><div id="glare"></div>
+    <svg id="xmark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(225,29,72,.12)" stroke="#e11d48" stroke-width="6"/>
+      <path id="xp" d="M30 30 L70 70 M70 30 L30 70" stroke="#e11d48" stroke-width="9" stroke-linecap="round" fill="none"/></svg>
+  </div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+  <div id="sub"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  // Scene starts (s), sized by the voiceover (eleven_v3 + ar, x1.15, FIRST_LEAD 0.15)
+  var DESIGN = [0, 3.596, 9.341, 17.17, 28.551, 36.518, 43.162, 55.025, 61.332];
+  var VOICE = [3.0, 4.95, 7.03, 10.58, 7.17, 5.84, 11.06, 4.61];
+  var LEAD = VOICE.map(function (_, i) { return i === 0 ? 0.15 : i === VOICE.length - 1 ? 0.45 : 0.35; });
+  var SUBS = [
+    null,
+    ['عرب تايدز صار عالمياً:', '<span class="k">94</span> دولة… وبالعربية.'],
+    ['من إسطنبول إلى بالي ونيويورك:', 'المدّ، والقمر، وأفضل وقت للصيد،', 'بتوقيت المكان.'],
+    ['وأضفنا <span class="k">100</span> ميناء وشاطئ عربي جديد:', 'من المضيق والحمّامات،', 'إلى شرم الشيخ وينبع وخورفكّان…', 'أكثر من <span class="k">160</span> ميناءً عربياً.'],
+    ['والخريطة حيّة:', 'اسحبها وكبّرها،', 'وكلّ نقطة تقول لك:', 'الماء يرتفع الآن، أو ينخفض.'],
+    ['وفي صفحة ميناءك:', 'منحنى اليوم، وأيّام الأسبوع،', 'وأفضل أيّام الشهر.'],
+    ['والسنة كلّها؟', 'تقويم <span class="k">2027</span> لميناءك.', 'إن كنت مهتماً،', 'اكتب في التعليقات: <span class="k">2027</span>،', 'ونرسله لك حين يصدر.'],
+    ['أرسلها لصاحبك المسافر…', 'قبل أن يفتح تطبيقاً أجنبياً.']
+  ];
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  var eio = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+
+  var stage = $('#stage'), all = [];
+  function E(html, cls, css) { var e = document.createElement('div'); e.className = (cls && cls.indexOf('chip') === 0 ? '' : 'el ') + (cls || ''); e.innerHTML = html; if (css) e.style.cssText += css; stage.appendChild(e); all.push(e); return e; }
+  function pop(e, lt, a, b) {
+    var i = eout((lt - a) / 0.45), o = b === undefined ? 1 : 1 - sm(b, b + 0.3, lt);
+    e.style.opacity = lt < a ? 0 : i * o;
+    e.style.transform = 'translateY(' + ((1 - i) * 36) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.5)) + ')';
+  }
+  // chips fly in from depth (z) and keep floating
+  function fly(e, lt, a, b, t) {
+    var i = eout((lt - a) / 0.6), o = b === undefined ? 1 : 1 - sm(b, b + 0.3, lt), f = Math.sin((t || lt) * 2 + a * 3) * 8;
+    e.style.opacity = lt < a ? 0 : i * o;
+    e.style.transform = 'translateY(' + ((1 - i) * 80 + f) + 'px) scale(' + (0.6 + 0.4 * back((lt - a) / 0.6)) + ')';
+  }
+  // headline cards
+  var h0a = E('<div class="d head">في السفر…</div>', 'safe', 'top:232px;');
+  var h0b = E('<span class="pill d">لا تفتح تطبيق مدّ <span class="t">أجنبياً</span></span>', 'safe', 'top:1250px;');
+  var h1 = E('<div class="d head">صار <span class="t">عالمياً</span>… بالعربية</div>', 'safe', 'top:232px;');
+  var c1a = E('<span class="d">مكاناً حول العالم</span><small>224</small>', 'chip', 'left:90px;top:560px;');
+  var c1b = E('<span class="d">دولة</span><small>94</small>', 'chip', 'right:90px;top:760px;');
+  var h2 = E('<div class="d head">بتوقيت <span class="t">المكان</span></div>', 'safe', 'top:232px;');
+  var c2 = [E('<span class="d">إسطنبول</span><small>15:43</small>', 'chip', 'left:90px;top:640px;'),
+            E('<span class="d">بالي</span><small>03:47</small>', 'chip', 'right:90px;top:820px;'),
+            E('<span class="d">نيويورك</span><small>13:46</small>', 'chip', 'left:90px;top:1000px;')];
+  var h3 = E('<div class="d head"><span class="k t">+100</span> ميناء وشاطئ جديد</div>', 'safe', 'top:232px;');
+  var c3 = [['المضيق', 'المغرب'], ['الحمّامات', 'تونس'], ['شرم الشيخ', 'مصر'], ['ينبع', 'السعودية'], ['خورفكّان', 'الإمارات']].map(function (n, j) {
+    return E('<span class="d">' + n[0] + '</span><span class="d" style="font-size:28px;color:#64748b">' + n[1] + '</span>', 'chip', (j % 2 ? 'right' : 'left') + ':90px;top:' + (600 + j * 115) + 'px;'); });
+  var h3c = E('<span class="pill d"><span class="k t">163</span> ميناءً عربياً</span>', 'safe', 'top:1180px;');
+  var h4 = E('<div class="d head">الخريطة <span class="t">حيّة</span></div>', 'safe', 'top:232px;');
+  var c4a = E('<span class="dot" style="background:#0d9488"></span><span class="d">يرتفع الآن</span>', 'chip', 'left:90px;top:760px;');
+  var c4b = E('<span class="dot" style="background:#e11d48"></span><span class="d">ينخفض الآن</span>', 'chip', 'right:90px;top:940px;');
+  var c4c = E('<span class="d">اسحب وكبّر</span>', 'chip', 'left:90px;top:1110px;');
+  var h5 = E('<div class="d head">صفحة <span class="t">ميناءك</span></div>', 'safe', 'top:232px;');
+  var c5 = [E('<span class="d">منحنى اليوم</span>', 'chip', 'left:90px;top:640px;'), E('<span class="d">أيّام الأسبوع</span><small>7</small>', 'chip', 'right:90px;top:820px;'),
+            E('<span class="d">أفضل أيّام الشهر</span>', 'chip', 'left:90px;top:1000px;')];
+  var h6 = E('<div class="d head">والسنة <span class="t">كلّها</span>؟</div>', 'safe', 'top:232px;');
+  var h6b = E('<span class="pill d">اكتب <span class="k t">2027</span> في التعليقات</span>', 'safe', 'top:1180px;');
+  var c6 = E('<span class="d">تقويم</span><small>2027</small>', 'chip', 'right:90px;top:700px;');
+  var h7 = E('<div class="d head">أرسلها لصاحبك <span class="t">المسافر</span></div>', 'safe', 'top:232px;font-size:60px;');
+  var h7b = E('<span class="pill d">قبل أن يفتح تطبيقاً <span class="t">أجنبياً</span></span>', 'safe', 'top:1180px;');
+  var h7c = E('<span class="pill w d"><span class="t k">arabtides.com</span></span>', 'safe', 'top:1060px;');
+
+  var subEl = $('#sub'), REAL = DESIGN.slice();
+  function subAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i]; if (!ch) { subEl.style.opacity = 0; return; }
+    var s0 = REAL[i] + LEAD[i], dur = VOICE[i], len = ch.map(function (c) { return c.replace(/<[^>]+>/g, '').length; });
+    var tot = len.reduce(function (a, b) { return a + b; }, 0), x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    subEl.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    subEl.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.3) ? 1 : 0;
+  }
+
+  // screenshots: 1075 px wide at DPR 2.5 (430 css px); shown 472 px wide, so 1 css px = 1.0977 px here
+  var SH = { home: 2330, 'map-arab': 2330, 'map-world': 2330, 'world-list': 2330, casablanca: 2330, 'casablanca-full': 15000, mdiq: 2330,
+             istanbul: 2330, bali: 2330, 'new-york': 2330, calendar: 2330, 'calendar-full': 14810 };
+  var K = 472 / 1075, loaded = {};
+  Object.keys(SH).forEach(function (n) { var im = new Image(); im.src = '../video/video-58-site-v2/site/' + n + '.png'; loaded[n] = im; });
+  // show shot n on layer el; y = source px scrolled; z = zoom about (cx, cy) in screen px
+  function shot(el, n, o, y, z, cx, cy) {
+    el = $(el); z = z || 1; cx = cx === undefined ? 236 : cx; cy = cy === undefined ? 400 : cy;
+    el.style.opacity = o; el.style.backgroundImage = 'url(../video/video-58-site-v2/site/' + n + '.png)';
+    el.style.backgroundSize = (472 * z) + 'px auto';
+    el.style.backgroundPosition = (cx - cx * z) + 'px ' + (cy - (cy + (y || 0) * K) * z) + 'px';
+  }
+  function phone(rx, ry, rz, s, dx, dy) {
+    rx *= 0.6; ry *= 0.35;
+    $('#phone').style.transform = 'translate(' + (dx || 0) + 'px,' + (dy || 0) + 'px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) rotateZ(' + (rz || 0) + 'deg) scale(' + s + ')';
+    $('#glare').style.backgroundPosition = (ry * 4) + 'px 0';
+  }
+  function waves(t) {
+    function path(a, f, ph, base) { var d = 'M0 560 L0 ' + base; for (var x = 0; x <= 1080; x += 20) d += ' L' + x + ' ' + (base + Math.sin(x / 1080 * Math.PI * 2 * f + t * ph) * a).toFixed(1); return d + ' L1080 560 Z'; }
+    $('#w1').setAttribute('d', path(26, 1.3, 0.9, 300)); $('#w2').setAttribute('d', path(20, 1.8, -1.2, 370)); $('#w3').setAttribute('d', path(16, 2.4, 1.6, 440));
+    $('#dots').style.transform = 'translate(' + (Math.sin(t * 0.2) * 40) + 'px,' + (-t * 6 % 44) + 'px)';
+  }
+
+  var S = [];
+  S[0] = function (lt, L, p) { // abroad... don't open a foreign tide app
+    phone(lerp(30, 6, eout(lt / 0.9)), lerp(-30, -10, eout(lt / 0.9)), 0, lerp(0.85, 1, eout(lt / 0.9)), 0, lerp(200, 0, eout(lt / 0.9)));
+    h0a.style.opacity = 1; h0a.style.transform = 'scale(' + (0.85 + 0.15 * back(lt / 0.4)) + ')';
+    shot('#sh', 'new-york', 1, 0); $('#sh').style.filter = 'blur(6px) grayscale(1)';
+    $('#foreign').style.opacity = 1;
+    var x = $('#xmark'); x.style.opacity = sm(0.9, 1.1, lt); x.style.transform = 'scale(' + (0.6 + 0.4 * back((lt - 0.9) / 0.5)) + ')';
+    var xp = $('#xp'), Lx = 114; xp.style.strokeDasharray = Lx; xp.style.strokeDashoffset = Lx * (1 - eout(sm(1.0, 1.6, lt)));
+    pop(h0b, lt, 1.3);
+  };
+  S[1] = function (lt, L, p) { // 94 countries, in Arabic: the world map
+    phone(lerp(8, 4, p), lerp(14, 6, eio(p)), 0, 1, 0, 0);
+    shot('#sh', 'map-world', 1, lerp(0, 140, eio(p)), lerp(1, 1.25, eio(p)), 236, 520);
+    pop(h1, lt, 0.1); fly(c1a, lt, 0.9); fly(c1b, lt, 1.8);
+  };
+  S[2] = function (lt, L, p) { // Istanbul, Bali, New York pages
+    var seg = [0, 2.2, 4.6, L], names = ['istanbul', 'bali', 'new-york'], k = lt < seg[1] ? 0 : lt < seg[2] ? 1 : 2, ll = lt - seg[k];
+    var turn = 1 - eout(ll / 0.5);
+    phone(6, lerp(-10, 10, eio(p)) + turn * (k ? 60 : 0), 0, 1, 0, 0);
+    shot('#sh', names[k], 1, lerp(0, 60, clamp(ll / 2.2)));
+    pop(h2, lt, 0.1); c2.forEach(function (c, j) { fly(c, lt, seg[j] + 0.3); });
+  };
+  S[3] = function (lt, L, p) { // +100 new Arab ports: M'diq, Martil, Cabo Negro; 163 Arab ports
+    var m = sm(L - 3.4, L - 2.8, lt);
+    phone(lerp(6, 10, p), lerp(-12, 8, eio(p)), 0, 1, 0, 0);
+    shot('#sh', 'mdiq', 1 - m, lerp(0, 120, clamp(lt / (L - 3.4))));
+    shot('#sh2', 'map-arab', m, 60, lerp(1.25, 1.05, eio(sm(L - 3.4, L, lt))), 236, 520);
+    h3.style.opacity = lt < 0.05 ? 0 : 1; h3.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.5)) + ')';
+    c3.forEach(function (c, j) { fly(c, lt, 2.2 + j * 0.75, L - 3.2); });
+    pop(h3c, lt, L - 2.9);
+  };
+  S[4] = function (lt, L, p) { // the live map: drag and zoom; each dot rising or falling now
+    phone(lerp(10, 4, p), lerp(10, -8, eio(p)), 0, 1, 0, 0);
+    var z = lerp(1, 1.8, eio(sm(0.6, 3.2, lt))), cx = lerp(236, 150, eio(sm(3.4, 6.0, lt))), cy = lerp(520, 470, eio(sm(3.4, 6.0, lt)));
+    shot('#sh', 'map-arab', 1, 60, z, cx, cy);
+    pop(h4, lt, 0.1); fly(c4c, lt, 1.0); fly(c4a, lt, 3.4); fly(c4b, lt, 4.2);
+  };
+  S[5] = function (lt, L, p) { // port page: today's curve, the week, best days of the month
+    phone(lerp(6, 4, p), lerp(-10, 8, eio(p)), 0, 1, 0, 0);
+    var y = lt < 2.4 ? lerp(0, 2600, eio(sm(0.3, 1.8, lt))) : lerp(2600, 8050, eio(sm(3.0, 4.4, lt)));
+    shot('#sh', 'casablanca-full', 1, y);
+    pop(h5, lt, 0.1); fly(c5[0], lt, 1.2); fly(c5[1], lt, 2.2); fly(c5[2], lt, 4.0);
+  };
+  S[6] = function (lt, L, p) { // the whole year? the 2027 calendar; waitlist open
+    phone(lerp(8, 4, p), lerp(12, -6, eio(p)), 0, 1, 0, 0);
+    shot('#sh', 'calendar-full', 1, lerp(0, 260, eio(sm(2.5, 5.0, lt))));
+    pop(h6, lt, 0.1); fly(c6, lt, 1.0); pop(h6b, lt, 6.0);
+  };
+  S[7] = function (lt, L, p) { // share with the friend who travels; loop to "foreign app"
+    phone(lerp(4, 10, p), lerp(-6, -16, p), 0, lerp(1, 0.96, p), 0, 0);
+    shot('#sh', 'home', 1, 0);
+    pop(h7, lt, 0.1); pop(h7c, lt, 0.9); pop(h7b, lt, 1.7);
+  };
+
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], p = clamp(lt / L);
+    all.forEach(function (e) { e.style.opacity = 0; });
+    ['#sh', '#sh2'].forEach(function (s) { $(s).style.opacity = 0; $(s).style.filter = ''; });
+    $('#foreign').style.opacity = 0; $('#xmark').style.opacity = 0;
+    $('#flash').style.opacity = lt < 0.2 && i > 0 ? 0.5 * (1 - lt / 0.2) : 0;
+    waves(t); S[i](lt, L, p); subAt(t);
+    return Promise.all(Object.keys(loaded).map(function (n) { var im = loaded[n]; return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); }));
+  }
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { return drawAt(t); };
+  var q = new URLSearchParams(location.search);
+  if (q.has('cover')) document.body.className = 'cover';
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

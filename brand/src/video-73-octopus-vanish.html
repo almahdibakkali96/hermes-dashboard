@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Octopus vanish</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="kit/reel-kit.css">
+<style>
+  /* Video 73 (26–27 Nov 2026), PLAYBOOK format C (a mystery in 30 s), no product; the first Reel on the Reel kit v2
+     (kit/reel-kit.css + kit/reel-kit.js: native-resolution 1032x880 panel over a frosted backdrop of its own footage,
+     word-by-word subtitles, wipe transitions, progress bar, grain, marine snow, glass callouts).
+     Why does the octopus vanish before your eyes? Its skin holds thousands of small colour sacs (chromatophores) it opens
+     and closes in under a second, and it raises bumps (papillae) to match the rock. The mystery: its eyes have one kind
+     of light receptor, so it is thought to be colour-blind; how it matches colours is not settled. Angler tip: at low
+     tide look in holes among the rocks; a pile of shells at the door (a midden) means it is inside.
+     Real Commons media (credits in video/video-73-octopus-vanish/footage/raw/credits.json and img/credits.json):
+     Red Sea Octopus vulgaris footage (Kora27), eye close-ups (Ericsfr), octopus on pebbles in Tenerife (Diego Delso),
+     a two-spot octopus in its den (Kate Hildenbrand); end card from the fish guide (Beckmannjan).
+     The first, card-style version is kept in video/video-73-octopus-vanish/v1-page.html.bak. */
+  #swatch { left: 36px; top: 36px; z-index: 3; display: flex; gap: 14px; padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,.88);
+            box-shadow: 0 10px 26px rgba(0,0,0,.3); opacity: 0; position: absolute; }
+  #swatch i { width: 52px; height: 52px; border-radius: 50%; display: block; border: 4px solid #fff; box-shadow: 0 0 0 2px rgba(11,37,64,.25); }
+  #shells { position: absolute; left: 40px; right: 40px; bottom: 36px; height: 150px; border-radius: 34px; background: rgba(255,255,255,.93); z-index: 3;
+            box-shadow: 0 18px 44px rgba(0,0,0,.35); display: flex; align-items: center; gap: 26px; padding: 0 30px; box-sizing: border-box;
+            font-size: 46px; color: #0b2540; line-height: 1.3; opacity: 0; }
+  #shells svg { flex: none; width: 120px; height: 120px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="rk-bd"></div><div id="rk-frost"></div><div id="rk-night"></div>
+  <div id="rk-prog"></div>
+  <div id="rk-brand"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <!-- 0 hook -->
+  <div id="h0" class="el rk-head d">لماذا يختفي <span class="t">الأخطبوط</span><br>أمام عينيك؟</div>
+  <div id="p0" class="rk-panel"><img class="f" id="f0" alt=""><div class="vig"></div><svg class="ov" id="o0" viewBox="0 0 1032 880"></svg>
+    <div id="c0" class="rk-call d" style="left:60px; top:90px">هل <span class="t">رأيته</span>؟</div></div>
+
+  <!-- 1 skin -->
+  <div id="h1" class="el rk-head d">في جلده<br><span class="t">آلاف الألوان</span></div>
+  <div id="p1" class="rk-panel"><img class="f" id="f1" alt=""><img class="p" id="peb" src="../video/video-73-octopus-vanish/img/den1.w.jpg" alt="">
+    <div class="vig"></div><svg class="ov" id="o1" viewBox="0 0 1032 880"></svg>
+    <div id="swatch"><i style="background:#b91c1c"></i><i style="background:#8b5e3c"></i><i style="background:#7c9a5a"></i></div>
+    <div id="c1a" class="rk-call n d" style="left:50%; top:740px">يغيّر لونه في <span class="t">أقل من ثانية</span></div>
+    <div id="c1b" class="rk-call n d" style="left:50%; top:740px">بلون الصخر <span class="t">وشكله</span></div></div>
+
+  <!-- 2 eye (night) -->
+  <div id="h2" class="el rk-head d">لكن عينه<br><span class="t">لا تميّز الألوان!</span></div>
+  <div id="p2" class="rk-panel"><img class="f" id="f2" alt=""><div class="vig"></div><svg class="ov" id="o2" viewBox="0 0 1032 880"></svg></div>
+  <div id="st2" class="el rk-stamp d" style="top:1196px">لغز لم يُحسم بعد</div>
+
+  <!-- 3 tip -->
+  <div id="h3" class="el rk-head d">ابحث عنه<br><span class="t">وقت الجزر</span></div>
+  <div id="p3" class="rk-panel"><img class="p" id="den" src="../video/video-73-octopus-vanish/img/den2.w.jpg" alt=""><div class="vig"></div>
+    <svg class="ov" id="o3" viewBox="0 0 1032 880"></svg>
+    <div id="c3" class="rk-call n d" style="left:300px; top:60px">في الجحور <span class="t">بين الصخور</span></div>
+    <div id="shells" class="d"><svg viewBox="0 0 100 100">
+      <path d="M30 78 C16 66 18 40 34 30 C50 20 66 30 66 46 C66 58 54 64 46 58" fill="#fde68a" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M58 86 L72 50 L88 86 Z" fill="#fecdd3" stroke="#be123c" stroke-width="4" stroke-linejoin="round"/><path d="M66 86 L72 62 M78 86 L72 62" stroke="#be123c" stroke-width="3"/>
+      <ellipse cx="34" cy="88" rx="22" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/></svg>
+      <div>كومة أصداف عند الباب<br><span class="t">يعني أنه في الداخل</span></div></div></div>
+
+  <!-- 4 ask -->
+  <div id="h4" class="el rk-head d">أرسلها لصاحبك<br>الذي يصطاد <span class="t">الأخطبوط</span></div>
+  <div id="end" class="el rk-end" style="background-image:url(../../public/fish/octopus.webp)"></div>
+  <div id="share" class="el rk-share"><svg viewBox="0 0 100 100"><path d="M56 22 L86 48 L56 74 V60 C36 60 22 66 12 82 C14 58 28 40 56 36 Z" fill="#fff"/></svg></div>
+  <div id="url" class="el rk-url"><span>arabtides.com/fish/octopus</span></div>
+
+  <div id="rk-sub"></div>
+  <div id="rk-wipe"></div>
+  <div id="rk-grain"></div>
+  <div id="rk-credit"></div>
+</div>
+<script src="kit/reel-kit.js"></script>
+<script>
+  var DESIGN = [0, 3.26, 12.13, 19.48, 28.08, 32.58]; // FIT=1 voiceover.mjs rewrites this line to the voice
+  var $ = RK.$, IMG = '../video/video-73-octopus-vanish/img/';
+  ReelKit({
+    design: DESIGN,
+    subs: [
+      ['لماذا يختفي الأخطبوط أمام عينيك؟'],
+      ['في جلده آلاف الأكياس', 'الصغيرة من اللون،', 'يفتحها ويغلقها في أقل من ثانية…', 'فيصير بلون الصخر وشكله.'],
+      ['والغريب أن عينه لا تميّز الألوان!', 'فكيف يطابقها؟', 'لم يُحسم الأمر بعد.'],
+      ['وإذا بحثت عنه وقت الجزر،', 'فانظر في الجحور بين الصخور:', 'كومة أصداف عند الباب', 'تعني أنه في الداخل.'],
+      ['أرسلها لصاحبك', 'الذي يصطاد الأخطبوط.'],
+    ],
+    frames: { base: '../video/video-73-octopus-vanish/footage/frames/', counts: { phide: 150, pskin: 280, peye: 240 } },
+    dark: function (i) { return i === 2; },
+    scene: function (i, c) {
+      var lt = c.lt, v = c.v, V = c.V, L = c.L;
+      if (i === 0) {
+        // frame 0: the question and the reef at once; a ring finds the hidden octopus
+        var h = $('#h0'); h.style.opacity = 1; h.style.transform = 'scale(' + (0.8 + 0.2 * RK.back(lt / 0.35)) + ')';
+        var p = $('#p0'); p.style.opacity = 1; p.style.transform = 'translateY(' + ((1 - RK.eout(lt / 0.3)) * 60).toFixed(1) + 'px)';
+        $('#f0').style.transform = 'scale(' + (1.0 + 0.06 * lt / L) + ')';
+        c.wait.push(c.frame($('#f0'), 'phide', lt / 5).then(c.backdrop));
+        var pr = (lt - 1.0) / 0.6;
+        $('#o0').innerHTML = RK.snow(c.t) + RK.ring(516, 464, 190, 150, pr, null, pr > 1 ? 0.03 * Math.sin(lt * 8) : 0) + RK.leader(330, 210, 360, 330, (lt - 1.5) / 0.3);
+        RK.pop($('#c0'), lt, 1.5, 20);
+      } else if (i === 1) {
+        // the colour change on the reef (red, mottled, green: the swatches light up), then the one on pebbles
+        RK.pop($('#h1'), lt, 0.05);
+        RK.panelIn($('#p1'), lt);
+        var cut = V * 0.68, before = v < cut;
+        $('#f1').style.opacity = before ? 1 : 0; $('#peb').style.opacity = before ? 0 : 1;
+        if (before) {
+          $('#f1').style.transform = 'scale(' + (1.0 + 0.05 * lt / (cut + 0.35)) + ')';
+          c.wait.push(c.frame($('#f1'), 'pskin', lt / (cut + 0.35)).then(c.backdrop));
+          var sw = $('#swatch'); sw.style.opacity = RK.clamp((lt - 0.4) / 0.3);
+          [0.05, 0.4, 0.75].forEach(function (a, j) {
+            var on = RK.clamp((lt / (cut + 0.35) - a) / 0.1), d = sw.children[j];
+            d.style.transform = 'scale(' + (0.7 + 0.3 * on + 0.15 * Math.max(0, 1 - Math.abs(lt / (cut + 0.35) - a - 0.1) * 8)) + ')';
+            d.style.opacity = 0.35 + 0.65 * on;
+          });
+          RK.pop($('#c1a'), v, V * 0.3, 30, 'translateX(-50%)');
+        } else {
+          var q = RK.eout((v - cut) / (L - cut));
+          RK.place($('#peb'), 1032, 0, -76, 1.14 - 0.1 * q, 516, 440);
+          c.wait.push(c.backdrop(IMG + 'den1.w.jpg'));
+          RK.pop($('#c1b'), v, cut + 0.1, 30, 'translateX(-50%)');
+        }
+        $('#o1').innerHTML = RK.snow(c.t);
+      } else if (i === 2) {
+        RK.pop($('#h2'), lt, 0.05);
+        RK.panelIn($('#p2'), lt);
+        $('#f2').style.transform = 'scale(' + (1.04 + 0.08 * lt / L) + ')';
+        c.wait.push(c.frame($('#f2'), 'peye', lt / L).then(c.backdrop));
+        $('#o2').innerHTML = RK.snow(c.t);
+        RK.slam($('#st2'), v, V * 0.62, 'translateX(-50%)', -3);
+      } else if (i === 3) {
+        RK.pop($('#h3'), lt, 0.05);
+        RK.panelIn($('#p3'), lt);
+        // den2.w.jpg 1500x1124 at height 880 (width 1174): the octopus under the ledge at ~(526, 420)
+        RK.place($('#den'), 1174, -71, 0, 1 + 0.07 * lt / L, 526, 420);
+        c.wait.push(c.backdrop(IMG + 'den2.w.jpg'));
+        var pr3 = (v - V * 0.12) / 0.6;
+        $('#o3').innerHTML = RK.snow(c.t) + RK.ring(526, 420, 270, 165, pr3) + RK.leader(640, 270, 700, 150, (v - V * 0.25) / 0.3);
+        RK.pop($('#c3'), v, V * 0.3, 20);
+        RK.pop($('#shells'), v, V * 0.55, 60);
+      } else {
+        RK.pop($('#h4'), lt, 0.05);
+        c.wait.push(c.backdrop('../../public/fish/octopus.webp'));
+        RK.pop($('#end'), lt, 0.15, 120, 'rotate(' + (-2 * RK.eout((lt - 0.2) / 0.6)).toFixed(2) + 'deg)');
+        RK.pop($('#share'), lt, 0.7, 40);
+        if (lt > 1.3) $('#share').style.transform = 'scale(' + (1 + 0.06 * Math.sin((lt - 1.3) * 6)) + ')';
+        RK.pop($('#url'), lt, 1.0, 30);
+      }
+    },
+    credit: function (i, c) {
+      return i === 0 ? 'Footage: Kora27 · CC BY-SA 4.0 · Wikimedia Commons'
+        : i === 1 ? (c.v < c.V * 0.68 ? 'Footage: Kora27 · CC BY-SA 4.0 · Wikimedia Commons' : 'Photo: Diego Delso · CC BY-SA 4.0 · Wikimedia Commons')
+        : i === 2 ? 'Footage: Ericsfr · CC BY-SA 4.0 · Wikimedia Commons'
+        : i === 3 ? 'Photo: Kate Hildenbrand · CC BY 4.0 · Wikimedia Commons'
+        : 'Photo: Beckmannjan · CC BY-SA 3.0 · Wikimedia Commons';
+    }
+  });
+</script>
+</body>
+</html>

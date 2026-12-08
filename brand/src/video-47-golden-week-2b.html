@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو ساعاتك الذهبية 2، الجزء 2</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel. Frames are rendered by calling window.renderAt(seconds).
+     Reels safe area: keep text inside x 90–930, y 230–1480.
+     Series ep. 2, part 2 (part 1 = video 26: Kuwait, Dubai, Dammam, Alexandria, Casablanca). Sunday 8 Nov 2026, a day
+     before the new moon: 62 of 63 Arab ports rate 5/5 (Jeddah 4/5). Eight cities, west to east. Data: brand/forecast-data.mjs 2026-11-08 (same
+     ratings as the port pages), local time, Node 22 tz data. Map: dotted, sampled from video-28 map.js (rebuilt by brand/arab-map.mjs
+     with Morocco and its Sahara, Somalia with its north). */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: radial-gradient(800px 500px at 50% 30%, rgba(253, 230, 138, .10), transparent 65%),
+                linear-gradient(180deg, #06162a 0%, #0b2540 50%, #0f3d5c 78%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  /* left/top 0: in RTL an unanchored absolute box starts at the right edge */
+  .fish, .star, .bubble, .pin, .ring, .tag { left: 0; top: 0; }
+  .fish { position: absolute; width: 150px; height: 75px; margin: -37px 0 0 -75px; will-change: transform; }
+  .star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .bubble { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); }
+  #sea { position: absolute; left: 0; top: 1500px; width: 1080px; height: 420px; background: linear-gradient(180deg, #0d4a63, #0e5a66); border-top: 4px solid rgba(94,234,212,.5); }
+  #waves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 220px; }
+
+  #s1 .part { margin-top: 270px; font-size: 44px; font-weight: 800; color: #06162a; background: var(--sand); padding: 10px 34px; border-radius: 999px; }
+  #s1 .q { margin-top: 40px; font-size: 112px; line-height: 1.2; }
+  #s1 .a { margin-top: 34px; font-size: 64px; color: var(--sand); font-weight: 700; }
+  #s1 .dt { margin-top: 22px; font-size: 48px; color: #cbd5e1; }
+
+  /* The map panel: whole Arab world in scene 2, then it flies to each city above the city card */
+  /* Dotted map, no borders: land is sampled on a dot grid that sticks to the map; edges fade out instead of a frame */
+  #mapbox { position: absolute; left: 70px; top: 240px; width: 940px; height: 400px; overflow: hidden; opacity: 0;
+    -webkit-mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 70%, transparent 100%);
+    background: radial-gradient(ellipse 46% 50% at 50% 50%, rgba(45,212,191,.13), transparent 100%); }
+  #map { position: absolute; inset: 0; }
+  #pins { position: absolute; inset: 0; }
+  .pin { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(6,22,42,.55), 0 0 16px 4px rgba(253,230,138,.55); }
+  .pin.r5 { background: var(--sand); } .pin.r4 { background: #fff; }
+  .ring { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 5px solid var(--sand); opacity: 0; }
+  .tag { position: absolute; white-space: nowrap; font-size: 40px; font-weight: 800; padding: 4px 20px; border-radius: 16px; background: rgba(6,22,42,.85); border: 2px solid var(--sand); opacity: 0; }
+
+  #s2 .big { margin-top: 690px; font-family: var(--font-num); font-weight: 800; font-size: 200px; line-height: 1; color: var(--sand); direction: ltr; }
+  #s2 .big small { font-size: 90px; color: #cbd5e1; }
+  #s2 .l1 { margin-top: 10px; font-size: 58px; font-weight: 700; }
+  #s2 .l2 { margin-top: 26px; font-size: 40px; color: #cbd5e1; }
+  #s2 .l2 i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; vertical-align: -3px; margin-inline: 8px 6px; font-style: normal; }
+
+  .city { position: absolute; left: 70px; top: 670px; width: 940px; padding: 36px 40px 34px; border-radius: 44px;
+    background: rgba(6,22,42,.78); border: 3px solid rgba(255,255,255,.16); }
+  .city .top { display: flex; align-items: center; gap: 26px; }
+  .city .top img { width: 110px; height: 82px; border-radius: 12px; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+  .city .nm { font-size: 76px; line-height: 1.1; white-space: nowrap; }
+  .city .dy { margin-inline-start: auto; white-space: nowrap; font-size: 42px; color: var(--sand); font-weight: 700; }
+  .city .fact { margin-top: 14px; font-size: 38px; color: #5eead4; font-weight: 700; text-align: start; }
+  .city svg { width: 860px; height: 330px; margin-top: 18px; direction: ltr; overflow: visible; }
+  .city .m { margin-top: 12px; font-size: 50px; font-weight: 700; line-height: 1.45; }
+  .city .m .k { color: var(--lagoon); }
+  .legend { display: flex; justify-content: center; gap: 34px; margin-top: 14px; font-size: 32px; color: #cbd5e1; }
+  .legend i { display: inline-block; width: 30px; height: 30px; border-radius: 8px; vertical-align: -5px; margin-inline-end: 10px; }
+
+  .h { margin-top: 300px; font-size: 88px; line-height: 1.2; }
+  .fac { display: flex; justify-content: center; gap: 22px; margin-top: 50px; }
+  .fac div { width: 190px; padding: 22px 0; border-radius: 28px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.18); font-size: 36px; font-weight: 700; }
+  .fac span { display: block; font-size: 76px; margin-bottom: 6px; }
+  .ask { margin-top: 60px; display: flex; flex-direction: column; gap: 22px; align-items: center; }
+  .ask div { font-size: 54px; font-weight: 700; padding: 18px 46px; border-radius: 999px; background: rgba(253,230,138,.16); border: 3px solid var(--sand); }
+
+  #s12 { justify-content: flex-start; padding-top: 290px; }
+  #s12 .p0 { font-size: 70px; }
+  #s12 img { width: 200px; height: 200px; margin-top: 40px; }
+  #s12 .p { font-size: 60px; margin-top: 30px; }
+  #s12 .url { font-family: var(--font-num); font-weight: 800; font-size: 100px; color: var(--lagoon); margin-top: 10px; direction: ltr; }
+  #s12 .path { margin-top: 30px; font-size: 44px; color: #cbd5e1; padding: 16px 36px; border-radius: 24px; background: rgba(255,255,255,.08); }
+  #s12 .cm { margin-top: 36px; font-size: 56px; font-weight: 700; color: var(--sand); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="stars"></div>
+  <div id="sea"></div>
+  <div class="layer" id="bubbles"></div>
+
+  <div id="mapbox">
+    <canvas id="map" width="940" height="400"></canvas>
+    <div id="pins"></div>
+  </div>
+
+  <div class="scene" id="s1">
+    <div class="part">الجزء <span class="k">2</span></div>
+    <div class="d q">الأحد ممتاز…<br>لكن في أي ساعة؟</div>
+    <div class="a">من قابس إلى مسقط</div>
+    <div class="dt">الأحد <span class="k">8</span> نوفمبر · قبل المحاق بيوم</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="big"><span class="n">62</span><small>/63</small></div>
+    <div class="l1">ميناءً عربياً بتقييم <span class="k">5/5</span></div>
+    <div class="l2"><i style="background:var(--sand)"></i>ممتاز <span class="k">5/5</span> <i style="background:#fff"></i>جيد <span class="k">4/5</span></div>
+  </div>
+
+  <div class="scene" id="s3"></div>
+  <div class="scene" id="s4"></div>
+  <div class="scene" id="s5"></div>
+  <div class="scene" id="s6"></div>
+  <div class="scene" id="s7"></div>
+  <div class="scene" id="s8"></div>
+  <div class="scene" id="s9"></div>
+  <div class="scene" id="s10"></div>
+
+  <div class="scene" id="s11">
+    <div class="d h">القمر عامل واحد</div>
+    <div class="fac">
+      <div><span>🌊</span>المد</div>
+      <div><span>🌬️</span>الطقس</div>
+      <div><span>〰️</span>التيارات</div>
+    </div>
+    <div class="ask"><div>🔖 احفظ الفيديو</div><div>📤 أرسله لصديقك الصياد</div></div>
+  </div>
+
+  <div class="scene" id="s12">
+    <div class="d p0">ميناؤك ليس هنا؟</div>
+    <img src="../logo/arabtides-mark.svg" alt="">
+    <div class="p">ساعاته كل يوم</div>
+    <div class="url">arabtides.com</div>
+    <div class="path">صفحة ميناءك ← 🎣 أوقات الصيد</div>
+    <div class="cm">اكتب اسم ميناءك 👇</div>
+  </div>
+
+  <div class="layer" id="fishLayer"></div>
+
+  <svg id="waves" viewBox="0 0 3240 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90c135-45 270-45 405 0s270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0v130H0z" fill="rgba(45,212,191,.10)"/>
+    <path id="w2" d="M0 140c135-36 270-36 405 0s270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0v80H0z" fill="rgba(45,212,191,.16)"/>
+  </svg>
+</div>
+
+<script src="../video/video-28-new-ports-2/map.js"></script>
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var seed = 23, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 4, 9.5, 15, 20.5, 25.5, 30.5, 36, 41, 46, 51, 56, 61];
+  var D = DESIGN;
+
+  // Sunday 8 Nov ratings (forecast-data.mjs): every Arab port 5/5 except Jeddah 4/5
+  var M = window.MAP, CW = 940, CH = 400;
+  // Land mask in map units (red = Arab world, blue = other land), extended 15° south of the map for Somalia and Comoros
+  var PAD = 600, mask = document.createElement('canvas'); mask.width = M.w; mask.height = M.h + PAD;
+  var mc = mask.getContext('2d');
+  mc.fillStyle = '#00f'; mc.fill(new Path2D(M.other)); mc.fillStyle = '#f00'; mc.fill(new Path2D(M.arab));
+  var MD = mc.getImageData(0, 0, mask.width, mask.height).data;
+  var land = function (x, y) {
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= mask.width || y >= mask.height) return 0;
+    var i = (y * mask.width + x) * 4; return MD[i] > 128 ? 2 : MD[i + 2] > 128 ? 1 : 0;
+  };
+  // Dots about 14 px apart on screen at any zoom: grids in powers of two of BASE map units; the finer grid fades in as the camera zooms in
+  var ctx = $('#map').getContext('2d'), BASE = 2, GAP = 14, R = 4.2;
+  // Coast dots (land next to sea) are brighter so the shape reads; dots twinkle slowly; the city in focus lights the dots around it
+  var INLAND_C = [0, [148, 186, 214, .22], [45, 212, 191, .78]], COAST_C = [0, [170, 205, 230, .4], [94, 234, 212, 1]];
+  function drawMap(vx, vy, VW, t, fx, fy, fo) {
+    var sc = CW / VW, lf = Math.log2(GAP / sc / BASE), k = Math.floor(lf), fr = lf - k, f = BASE * Math.pow(2, k);
+    ctx.clearRect(0, 0, CW, CH);
+    for (var i = Math.floor(vx / f); i * f <= vx + CW / sc; i++) for (var j = Math.floor(vy / f); j * f <= vy + CH / sc; j++) {
+      var X = i * f, Y = j * f, c = land(X, Y);
+      if (!c) continue;
+      var coarse = !(i & 1) && !(j & 1), r = coarse ? R : R * (1 - fr);
+      if (r < .4) continue;
+      var g = coarse ? 2 * f : f, coast = !land(X + g, Y) || !land(X - g, Y) || !land(X, Y + g) || !land(X, Y - g);
+      var col = (coast ? COAST_C : INLAND_C)[c], a = col[3] * (.8 + .2 * Math.sin(i * .9 + j * 1.7 + t * 1.6));
+      var x = (X - vx) * sc, y = (Y - vy) * sc, rr = r, cr = col[0], cg = col[1], cb = col[2];
+      if (fo > 0 && c === 2) {
+        var d = Math.hypot(x - fx, y - fy), h = fo * Math.max(0, 1 - d / 150);
+        cr += (253 - cr) * h; cg += (230 - cg) * h; cb += (138 - cb) * h; a += (1 - a) * h; rr = r * (1 + .25 * h);
+      }
+      ctx.fillStyle = 'rgba(' + (cr | 0) + ',' + (cg | 0) + ',' + (cb | 0) + ',' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.fill();
+    }
+  }
+  var px = function (lon) { return (lon - M.L0) * M.K * M.C; }, py = function (lat) { return (M.B1 - lat) * M.K; };
+  var byId = {};
+  M.ports.forEach(function (p, i) {
+    byId[p.id] = p; p.rating = p.id === 'jeddah' ? 4 : 5;
+    p.el = document.createElement('div'); p.el.className = 'pin r' + p.rating; $('#pins').appendChild(p.el);
+    p.at = .3 + (p.lon + 17) / 77 * 2.6;   // pins light up west to east in scene 2
+  });
+
+  // City scenes. blocks: [start h, end h, 'a' major | 'i' minor]; marks: ['h' high tide | 's' sunrise/sunset, hour, label]
+  var CITIES = [
+    { el: '#s3', id: 'gabes', view: [10.1, 33.9, 13], flag: 'tn', name: 'قابس',
+      fact: 'أكبر مدّ وجزر في البحر المتوسط: <span class="k">1.6</span> م',
+      blocks: [[4.5, 5.5, 'i'], [10, 12, 'a'], [15.5, 16.5, 'i'], [22, 24, 'a']],
+      marks: [['h', 2.77, '02:46'], ['h', 15.02, '15:01'], ['s', 17.35, '17:21']],
+      m: 'مدّ عالٍ <span class="k">15:01</span><br>ثم فترة صغرى <span class="k">15:30–16:30</span>' },
+    { el: '#s4', id: 'benghazi', view: [20.1, 32.1, 11], flag: 'ly', name: 'بنغازي',
+      fact: 'مدّ صغير (<span class="k">13</span> سم)، فالقمر والشمس أهم',
+      blocks: [[5.5, 6.5, 'i'], [10, 12, 'a'], [15.5, 16.5, 'i'], [22, 24, 'a']],
+      marks: [['h', 2.92, '02:55'], ['h', 15.02, '15:01'], ['s', 17.73, '17:44']],
+      m: 'مدّ عالٍ <span class="k">15:01</span><br>ثم فترة صغرى <span class="k">15:30–16:30</span>' },
+    { el: '#s5', id: 'beirut', view: [35.5, 33.9, 11], flag: 'lb', name: 'بيروت',
+      fact: 'المدّان العاليان في الفترتين الكبريين',
+      blocks: [[4.5, 5.5, 'i'], [9, 11, 'a'], [14.5, 15.5, 'i'], [21, 23, 'a']],
+      marks: [['h', 9.47, '09:28'], ['s', 16.67, '16:40'], ['h', 21.42, '21:25']],
+      m: 'مدّ عالٍ <span class="k">09:28</span> و<span class="k">21:25</span><br>داخل الفترتين الكبريين' },
+    { el: '#s6', id: 'aqaba', view: [35, 29.5, 11], flag: 'jo', name: 'العقبة',
+      fact: 'ثلاثة في ساعة واحدة',
+      blocks: [[5.5, 6.5, 'i'], [10, 12, 'a'], [15.5, 16.5, 'i'], [22, 24, 'a']],
+      marks: [['h', 6.45, '06:27'], ['s', 6.97, '06:58'], ['h', 18.5, '18:30']],
+      m: 'فترة صغرى + مدّ عالٍ <span class="k">06:27</span><br>+ الشروق <span class="k">06:58</span>' },
+    { el: '#s7', id: 'umm-qasr', view: [48.2, 30, 11], flag: 'iq', name: 'أم قصر',
+      fact: 'فرق بين المد والجزر: <span class="k">2.8</span> م',
+      blocks: [[4.5, 5.5, 'i'], [9, 11, 'a'], [15.5, 16.5, 'i'], [21, 23, 'a']],
+      marks: [['h', 11.1, '11:06'], ['s', 16.93, '16:56'], ['h', 22.5, '22:30']],
+      m: 'فترة كبرى <span class="k">21:00–23:00</span><br>ومدّ عالٍ <span class="k">22:30</span> في قلبها' },
+    { el: '#s8', id: 'manama', view: [50.6, 26.1, 9], flag: 'bh', name: 'المنامة',
+      fact: 'المدّ العالي مع الغروب',
+      blocks: [[3.5, 4.5, 'i'], [9, 11, 'a'], [15.5, 16.5, 'i'], [21, 23, 'a']],
+      marks: [['h', 4.2, '04:12'], ['h', 16.73, '16:44'], ['s', 16.85, '16:51']],
+      m: 'فترة صغرى <span class="k">15:30–16:30</span><br>ثم مدّ عالٍ <span class="k">16:44</span> والغروب <span class="k">16:51</span>' },
+    { el: '#s9', id: 'doha', view: [51.4, 25.3, 11], flag: 'qa', name: 'الدوحة',
+      fact: 'المدّ العالي ثم الغروب',
+      blocks: [[3.5, 4.5, 'i'], [9, 11, 'a'], [14.5, 15.5, 'i'], [21, 23, 'a']],
+      marks: [['h', 4.83, '04:50'], ['h', 15.4, '15:24'], ['s', 16.82, '16:49']],
+      m: 'فترة صغرى + مدّ عالٍ <span class="k">15:24</span><br>ثم الغروب <span class="k">16:49</span>' },
+    { el: '#s10', id: 'muscat', view: [58, 23.4, 11], flag: 'om', name: 'مسقط',
+      fact: 'فرق بين المد والجزر: <span class="k">2.3</span> م',
+      blocks: [[4.5, 5.5, 'i'], [9, 11, 'a'], [15.5, 16.5, 'i'], [21, 23, 'a']],
+      marks: [['h', 8.05, '08:03'], ['s', 17.38, '17:23'], ['h', 21.75, '21:45']],
+      m: 'فترة كبرى <span class="k">21:00–23:00</span><br>ومدّ عالٍ <span class="k">21:45</span>' }
+  ];
+  var W = 860, HX = W / 24;
+  CITIES.forEach(function (c) {
+    var svg = '<rect x="0" y="120" width="' + W + '" height="90" rx="20" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)" stroke-width="3"/>';
+    c.blocks.forEach(function (b) {
+      svg += '<rect class="blk" data-w="' + ((b[1] - b[0]) * HX) + '" x="' + (b[0] * HX) + '" y="130" height="70" rx="12" width="0" fill="' + (b[2] == 'a' ? '#2dd4bf' : '#fde68a') + '"/>';
+    });
+    c.marks.forEach(function (k, n) {
+      // Marks less than 3 h apart push their icon and label apart
+      var x = k[1] * HX, col = k[0] == 'h' ? '#5eead4' : '#fdba74', icon = k[0] == 'h' ? '🌊' : (k[1] < 12 ? '🌄' : '🌅');
+      var prev = c.marks[n - 1], next = c.marks[n + 1], dx = 0;
+      if (next && next[1] - k[1] < 3) dx = -48; else if (prev && k[1] - prev[1] < 3) dx = 48;
+      svg += '<g class="mk" opacity="0"><line x1="' + x + '" x2="' + x + '" y1="78" y2="222" stroke="' + col + '" stroke-width="6" stroke-linecap="round"/>' +
+        '<text x="' + (x + dx) + '" y="54" text-anchor="middle" font-size="40">' + icon + '</text>' +
+        '<text x="' + Math.min(Math.max(x + dx, 50), W - 50) + '" y="268" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="' + col + '">' + k[2] + '</text></g>';
+    });
+    svg += '<g font-family="Inter" font-size="28" font-weight="600" fill="#94a3b8" text-anchor="middle"><text x="0" y="320">00</text><text x="' + 6 * HX + '" y="320">06</text><text x="' + 12 * HX + '" y="320">12</text><text x="' + 18 * HX + '" y="320">18</text><text x="' + W + '" y="320">24</text></g>';
+    $(c.el).innerHTML = '<div class="city"><div class="top"><img src="../../public/flags/' + c.flag + '.svg" alt=""><span class="d nm">' + c.name + '</span><span class="dy">الأحد <span class="k">8</span> · 🐟 <span class="k">5/5</span></span></div>' +
+      '<div class="fact">' + c.fact + '</div>' +
+      '<svg viewBox="0 0 ' + W + ' 330">' + svg + '</svg>' +
+      '<div class="legend"><span><i style="background:#2dd4bf"></i>فترة كبرى</span><span><i style="background:#fde68a"></i>فترة صغرى</span><span>🌊 مدّ عالٍ</span></div>' +
+      '<div class="m">' + c.m + '</div></div>';
+    c.blks = [].slice.call(document.querySelectorAll(c.el + ' .blk'));
+    c.mks = [].slice.call(document.querySelectorAll(c.el + ' .mk'));
+    c.card = $(c.el + ' .city'); c.line = $(c.el + ' .m');
+    c.port = byId[c.id];
+    c.ring = document.createElement('div'); c.ring.className = 'ring'; $('#pins').appendChild(c.ring);
+    c.tag = document.createElement('div'); c.tag.className = 'tag'; c.tag.textContent = c.name; $('#pins').appendChild(c.tag);
+  });
+
+  // Map views: centre lon, lat and width in degrees
+  var ALL = [20, 23, 84];
+  // Fly between views: centre eased, width geometric with a zoom-out in the middle so the hop reads as travel
+  function fly(A, B, p) {
+    var w = Math.exp(lerp(Math.log(A[2]), Math.log(B[2]), p)) * (1 + 1.4 * Math.sin(Math.PI * p));
+    return [lerp(A[0], B[0], p), lerp(A[1], B[1], p), w];
+  }
+
+  // --- Fish: a body, a wagging tail, a fin and an eye; faces left in its own coordinates
+  var COLORS = [['#2dd4bf', '#14b8a6'], ['#fde68a', '#f5c94a'], ['#5eead4', '#0d9488'], ['#fca5a5', '#f87171'], ['#93c5fd', '#60a5fa']];
+  var fish = [];
+  for (var i = 0; i < 7; i++) {
+    var co = COLORS[i % COLORS.length], el = document.createElement('div');
+    el.className = 'fish';
+    el.innerHTML = '<svg viewBox="0 0 150 75" width="150" height="75">' +
+      '<path class="tail" d="M108 37 L146 12 L138 37 L146 62 Z" fill="' + co[1] + '"/>' +
+      '<path d="M58 14 Q72 -2 88 16 Z" fill="' + co[1] + '"/>' +
+      '<ellipse cx="62" cy="37" rx="54" ry="25" fill="' + co[0] + '"/>' +
+      '<path d="M70 40 Q82 50 92 42" fill="none" stroke="' + co[1] + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="31" r="6.5" fill="#0b2540"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>';
+    $('#fishLayer').appendChild(el);
+    fish.push({ el: el, tail: el.querySelector('.tail'), ph: rnd() * 6.28, sc: .6 + rnd() * .35 });
+  }
+  function putFish(f, x, y, dir, t, w, o) {
+    var bob = Math.sin(t * 2.2 + f.ph) * 8;
+    f.el.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px) scale(' + (dir > 0 ? -f.sc : f.sc) + ',' + f.sc + ')';
+    f.el.style.opacity = o;
+    f.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * w + f.ph) * 14) + ' 108 37)');
+  }
+
+  var stars = [], bubbles = [];
+  for (var j = 0; j < 60; j++) { var s = document.createElement('div'); s.className = 'star'; $('#stars').appendChild(s); var r = .5 + rnd(); s.style.transform = 'translate(' + (rnd() * 1080) + 'px,' + (rnd() * 1450) + 'px) scale(' + r + ')'; stars.push({ el: s, ph: rnd() * 6.28, sp: 1 + rnd() * 2 }); }
+  for (var b = 0; b < 12; b++) { var e = document.createElement('div'); e.className = 'bubble'; var sz = 10 + rnd() * 20; e.style.width = e.style.height = sz + 'px'; $('#bubbles').appendChild(e); bubbles.push({ el: e, x: 60 + rnd() * 960, y0: rnd() * 380, v: 40 + rnd() * 50 }); }
+
+  function drawAt(t) {
+    $('#waves').style.transform = 'translateX(' + ((t * 50) % 810) + 'px)';
+    $('#w2').style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)';
+    bubbles.forEach(function (q) { var y = 1530 + ((q.y0 - t * q.v) % 380 + 380) % 380; q.el.style.transform = 'translate(' + (q.x + Math.sin(t * 1.5 + q.y0) * 12) + 'px,' + y + 'px)'; q.el.style.opacity = .45; });
+    stars.forEach(function (q) { q.el.style.opacity = .35 + .45 * (.5 + .5 * Math.sin(t * q.sp + q.ph)); });
+
+    var sv = [1 - seg(t, D[1] - .4, D[1])];
+    for (var n = 1; n < 11; n++) sv.push(vis(t, D[n], D[n + 1]));
+    sv.push(seg(t, D[11], D[11] + .5, out));
+    sv.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+
+    // Scene 1: hook is up at frame 1, then the line and the date slide in
+    show($('#s1 .q'), 1, 0); show($('#s1 .part'), 1, 0);
+    show($('#s1 .a'), seg(t, .6, 1.1), 30 * (1 - seg(t, .6, 1.2, out)));
+    show($('#s1 .dt'), seg(t, 1.2, 1.7), 30 * (1 - seg(t, 1.2, 1.8, out)));
+
+    // Scene 2: the count climbs while the pins light up west to east
+    var cnt = seg(t, D[1] + .3, D[1] + 2.9, function (x) { return clamp(x); });
+    $('#s2 .n').textContent = Math.round(62 * cnt);
+    show($('#s2 .l1'), seg(t, D[1] + 2.6, D[1] + 3), 0);
+    show($('#s2 .l2'), seg(t, D[1] + 3.2, D[1] + 3.6), 0);
+
+    // Map panel: in from scene 2, out before scene 11
+    $('#mapbox').style.opacity = Math.min(seg(t, D[1], D[1] + .5, out), 1 - seg(t, D[10] - .4, D[10]));
+    var cam = ALL, ci = -1;
+    for (var k = 0; k < CITIES.length; k++) if (t >= D[2 + k]) ci = k;
+    if (ci >= 0) cam = fly(ci ? CITIES[ci - 1].view : ALL, CITIES[ci].view, seg(t, D[2 + ci], D[2 + ci] + 1.4));
+    var VW = cam[2] * M.K * M.C, VH = VW * CH / CW, vx = px(cam[0]) - VW / 2, vy = py(cam[1]) - VH / 2;
+    var where = function (p) { return [(px(p.lon) - vx) / VW * CW, (py(p.lat) - vy) / VH * CH]; };
+    var fxy = ci >= 0 ? where(CITIES[ci].port) : [0, 0], fo = ci >= 0 ? vis(t, D[2 + ci] + 1, D[3 + ci], .5) : 0;
+    drawMap(vx, vy, VW, t, fxy[0], fxy[1], fo);
+    M.ports.forEach(function (p) {
+      var xy = where(p), on = seg(t, D[1] + p.at, D[1] + p.at + .25, out);
+      p.el.style.transform = 'translate(' + xy[0] + 'px,' + xy[1] + 'px) scale(' + (.4 + .6 * on) + ')';
+      p.el.style.opacity = on;
+    });
+    CITIES.forEach(function (c, n) {
+      var a = D[2 + n], xy = where(c.port), o = vis(t, a + 1.2, D[3 + n], .3);
+      c.ring.style.opacity = o * (1 - ((t * .9) % 1));
+      c.ring.style.transform = 'translate(' + xy[0] + 'px,' + xy[1] + 'px) scale(' + (.5 + (t * .9) % 1) + ')';
+      c.tag.style.opacity = o;
+      c.tag.style.transform = 'translate(' + xy[0] + 'px,' + (xy[1] - 34) + 'px) translate(-50%,-100%)';
+
+      // City card: rises, periods fill the day bar, then tide/sun markers, then the match line
+      c.card.style.transform = 'translateY(' + (60 * (1 - seg(t, a, a + .6, out))) + 'px)';
+      c.blks.forEach(function (r, k) { r.setAttribute('width', r.dataset.w * seg(t, a + .7 + k * .15, a + 1.1 + k * .15, out)); });
+      c.mks.forEach(function (g, k) { g.setAttribute('opacity', seg(t, a + 1.6 + k * .3, a + 1.9 + k * .3)); });
+      show(c.line, seg(t, a + 2.3, a + 2.7), 20 * (1 - seg(t, a + 2.3, a + 2.8, out)));
+    });
+
+    // Scene 11: factors, then the two asks
+    document.querySelectorAll('#s11 .fac div').forEach(function (el, k) { show(el, seg(t, D[10] + .6 + k * .3, D[10] + 1 + k * .3), 30 * (1 - seg(t, D[10] + .6 + k * .3, D[10] + 1.1 + k * .3, out))); });
+    document.querySelectorAll('#s11 .ask div').forEach(function (el, k) { var a = D[10] + 2.4 + k * .8; el.style.opacity = seg(t, a, a + .4); el.style.transform = 'scale(' + (.85 + .15 * seg(t, a, a + .5, out)) + ')'; });
+
+    // Scene 12: end card
+    show($('#s12 .p0'), seg(t, D[11], D[11] + .5), 0);
+    $('#s12 img').style.transform = 'scale(' + (.6 + .4 * seg(t, D[11] + .3, D[11] + 1.1, out)) + ')';
+    show($('#s12 .p'), seg(t, D[11] + .8, D[11] + 1.2), 20 * (1 - seg(t, D[11] + .8, D[11] + 1.3, out)));
+    show($('#s12 .url'), seg(t, D[11] + 1.1, D[11] + 1.5), 20 * (1 - seg(t, D[11] + 1.1, D[11] + 1.6, out)));
+    show($('#s12 .path'), seg(t, D[11] + 1.6, D[11] + 2), 0);
+    show($('#s12 .cm'), seg(t, D[11] + 2.6, D[11] + 3), 20 * (1 - seg(t, D[11] + 2.6, D[11] + 3.1, out)));
+
+    // Fish: lazy lanes in the sea under the cards
+    fish.forEach(function (f, i) {
+      var dir = i % 2 ? 1 : -1, sp = 45 + i * 9;
+      var lane = t * sp + i * 230, x = dir > 0 ? (lane % 1260) - 90 : 1170 - (lane % 1260);
+      putFish(f, x, 1590 + (i % 4) * 60, dir, t, 8, clamp(t / .5));
+    });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

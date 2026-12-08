@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Squid light</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="kit/reel-kit.css">
+<style>
+  /* Video 76 (4 Dec 2026), Reel kit v2, PLAYBOOK format C ending on the 2027 calendar (asked by the user).
+     What are the green lights in the Arabian Sea? Fishing boats photographed from the Space Station (NASA iss074e0044675,
+     25 Dec 2025: green lights "designed to attract squid, shrimp, sardines, and mackerel"). Why squid come to light is
+     not settled. Many light fishers prefer dark nights because moonlight competes with the lamps (effort follows the dark
+     phases off Türkiye; results on catches differ, so the video promises no bigger catch). The calendar shows the moon of
+     every night: the Dubai January page from public/calendar (current heights).
+     Squid: Sepioteuthis lessoniana, Monterey Bay Aquarium (Fastily, CC BY-SA 4.0); moon: A. Borba (CC BY-SA 4.0). */
+  #page { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #p4 { background: #fff; }
+  #y27 { left: 50%; top: 1256px; white-space: nowrap; padding: 8px 44px; border-radius: 28px; border: 6px solid #fff; background: #0d9488; color: #fff; font-size: 54px; box-shadow: 0 20px 50px rgba(13,148,136,.45); z-index: 6; }
+  #url { left: 0; right: 0; top: 1548px; text-align: center; z-index: 8; }
+  #url span { display: inline-block; padding: 10px 36px; border-radius: 999px; background: #fff; color: #0d9488; font-size: 42px; font-family: var(--font-num); font-weight: 800; direction: ltr; box-shadow: 0 14px 34px rgba(11,37,64,.2); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="rk-bd"></div><div id="rk-frost"></div><div id="rk-night"></div>
+  <div id="rk-prog"></div>
+  <div id="rk-brand"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <!-- 0 hook -->
+  <div id="h0" class="el rk-head d">ما هذه <span class="t">الأضواء الخضراء</span><br>في بحر العرب؟</div>
+  <div id="p0" class="rk-panel"><img class="p" id="sea1" src="../video/video-76-squid-light/img/sea1.w.jpg" alt=""><div class="vig"></div><svg class="ov" id="o0" viewBox="0 0 1032 880"></svg></div>
+
+  <!-- 1 boats -->
+  <div id="h1" class="el rk-head d">قوارب صيد<br><span class="t">تُرى من الفضاء!</span></div>
+  <div id="p1" class="rk-panel"><img class="p" id="dark" src="../video/video-76-squid-light/img/dark.w.jpg" alt=""><div class="vig"></div><svg class="ov" id="o1" viewBox="0 0 1032 880"></svg>
+    <div id="c1a" class="rk-call d" style="left:70px; top:120px">أضواء <span class="t">القوارب</span></div>
+    <div id="c1b" class="rk-call n d" style="left:50%; top:750px">تجذب <span class="t">الحبار والسردين</span></div></div>
+
+  <!-- 2 squid -->
+  <div id="h2" class="el rk-head d">لماذا يقترب<br><span class="t">الحبار من الضوء؟</span></div>
+  <div id="p2" class="rk-panel"><img class="f" id="f2" alt=""><div class="vig"></div><svg class="ov" id="o2" viewBox="0 0 1032 880"></svg>
+    <div id="c2" class="rk-call d" style="left:50%; top:700px">ربما يتبع <span class="t">السمك الصغير</span></div></div>
+  <div id="st2" class="el rk-stamp d" style="top:1268px; font-size:50px; padding:4px 36px">لغز لم يُحسم بعد</div>
+
+  <!-- 3 moon -->
+  <div id="h3" class="el rk-head d">لكن في ليلة البدر<br><span class="t">ينافسها القمر</span></div>
+  <div id="p3" class="rk-panel"><img class="p" id="moon" src="../video/video-76-squid-light/img/moon.full.jpg" alt=""><img class="p" id="dark3" src="../video/video-76-squid-light/img/sea2.w.jpg" alt=""><div class="vig"></div><svg class="ov" id="o3" viewBox="0 0 1032 880"></svg>
+    <div id="c3a" class="rk-call d" style="left:50%; top:740px">🌕 ليلة <span class="t">مضيئة</span></div>
+    <div id="c3b" class="rk-call n d" style="left:50%; top:740px">🌑 ليلة <span class="t">مظلمة</span></div></div>
+
+  <!-- 4 calendar -->
+  <div id="h4" class="el rk-head d">قمر كل ليلة<br>في <span class="t">تقويم <span class="k">2027</span></span></div>
+  <div id="p4" class="rk-panel"><img id="page" src="../video/video-76-squid-light/img/month.webp" alt=""><svg class="ov" id="o4" viewBox="0 0 1032 880"></svg></div>
+  <div id="y27" class="el d">لمينائك أنت</div>
+  <div id="url" class="el"><span>arabtides.com/calendar</span></div>
+
+  <div id="rk-sub"></div>
+  <div id="rk-wipe"></div>
+  <div id="rk-grain"></div>
+  <div id="rk-credit"></div>
+</div>
+<script src="kit/reel-kit.js"></script>
+<script>
+  var DESIGN = [0, 3.1, 11.06, 19.18, 26.12, 34.08]; // FIT=1 voiceover.mjs rewrites this line to the voice
+  var $ = RK.$, IMG = '../video/video-76-squid-light/img/';
+  ReelKit({
+    design: DESIGN,
+    subs: [
+      ['ما هذه الأضواء الخضراء في بحر العرب؟'],
+      ['إنها قوارب صيد، تُرى من الفضاء!', 'تضيء البحر ليلاً', 'لتجذب الحبار والسردين.'],
+      ['لماذا يقترب الحبار؟', 'ربما لأن الضوء يجمع', 'السمك الصغير الذي يأكله…', 'ولم يُحسم الأمر بعد.'],
+      ['وفي ليلة البدر ينافسها القمر،', 'فيفضّل كثير من الصيادين', 'الليالي المظلمة.'],
+      ['قمر كل ليلة', 'في تقويم 2027 لمينائك.', 'الرابط في البايو.'],
+    ],
+    frames: { base: '../video/video-76-squid-light/footage/frames/', counts: { psquid: 198 } },
+    dark: function (i) { return i < 4; },
+    scene: function (i, c) {
+      var lt = c.lt, v = c.v, V = c.V, L = c.L;
+      if (i === 0) {
+        var h = $('#h0'); h.style.opacity = 1; h.style.transform = 'scale(' + (0.8 + 0.2 * RK.back(lt / 0.35)) + ')';
+        var p = $('#p0'); p.style.opacity = 1; p.style.transform = 'translateY(' + ((1 - RK.eout(lt / 0.3)) * 60).toFixed(1) + 'px)';
+        RK.place($('#sea1'), 1032, 0, 0, 1.0 + 0.28 * RK.einout(lt / L), 560, 350);
+        c.wait.push(c.backdrop(IMG + 'sea1.w.jpg'));
+      } else if (i === 1) {
+        RK.pop($('#h1'), lt, 0.05); RK.panelIn($('#p1'), lt);
+        RK.place($('#dark'), 1032, 0, 0, 1.0 + 0.25 * lt / L, 380, 580);
+        c.wait.push(c.backdrop(IMG + 'dark.w.jpg'));
+        $('#o1').innerHTML = RK.leader(390, 600, 300, 215, (v - V * 0.22) / 0.4);
+        RK.pop($('#c1a'), v, V * 0.26, 20); RK.pop($('#c1b'), v, V * 0.68, 30, 'translateX(-50%)');
+      } else if (i === 2) {
+        RK.pop($('#h2'), lt, 0.05); RK.panelIn($('#p2'), lt);
+        $('#f2').style.transform = 'scale(' + (1.0 + 0.05 * lt / L) + ')';
+        c.wait.push(c.frame($('#f2'), 'psquid', lt / L).then(c.backdrop));
+        $('#o2').innerHTML = RK.snow(c.t);
+        RK.pop($('#c2'), v, V * 0.4, 20, 'translateX(-50%)');
+        RK.slam($('#st2'), v, V * 0.78, 'translateX(-50%)', -3);
+      } else if (i === 3) {
+        RK.pop($('#h3'), lt, 0.05); RK.panelIn($('#p3'), lt);
+        var cut = V * 0.46, a = v < cut;
+        $('#moon').style.opacity = a ? 1 : 0; $('#dark3').style.opacity = a ? 0 : 1;
+        // moon.full.jpg 3:2 at height 880 (width 1316): the moon at ~(533, 176)
+        RK.place($('#moon'), 1316, -17, 0, 1.0 + 0.1 * lt / (cut + 0.35), 516, 176);
+        RK.place($('#dark3'), 1032, 0, 0, 1.0 + 0.15 * (v - cut) / (L - cut), 400, 560);
+        c.wait.push(c.backdrop(IMG + (a ? 'moon.full.jpg' : 'sea2.w.jpg')));
+        if (a) RK.pop($('#c3a'), v, 0.5, 30, 'translateX(-50%)'); else RK.pop($('#c3b'), v, cut + 0.15, 30, 'translateX(-50%)');
+      } else {
+        RK.pop($('#h4'), lt, 0.05); RK.panelIn($('#p4'), lt);
+        // month.webp 1100x1556 at width 1032 (k = .938): pan from the title to the moon column (x 833), then ring the dark nights (6–9 Jan)
+        var q = RK.einout((lt - 0.8) / 1.4), s = 1 + 0.55 * q, k = 1032 / 1100, oy = 450 * k, ox = 833 * k;
+        // keep the ringed moons in view: their panel position goes from (ox, oy) to (600, 400)
+        var tx = -(ox * s - (ox + (600 - ox) * q)), ty = -(oy * s - (oy + (400 - oy) * q)); tx = Math.min(0, Math.max(1032 - 1032 * s, tx));
+        var pg = $('#page'); pg.style.width = '1032px'; pg.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+        c.wait.push(c.backdrop('../video/video-76-squid-light/footage/frames/psquid/f150.jpg'));
+        var rp = (lt - 2.2) / 0.6, rx = ox * s + tx, ry = oy * s + ty - 12 * s;
+        $('#o4').innerHTML = rp < 1 ? RK.ring(rx, ry, 40 * s, 92 * s, rp, '#f43f5e') : '<ellipse cx="' + rx + '" cy="' + ry + '" rx="' + 40 * s + '" ry="' + 92 * s + '" fill="none" stroke="#f43f5e" stroke-width="9"/>';
+        RK.slam($('#y27'), v, V * 0.5, 'translateX(-50%)', -3);
+        RK.pop($('#url'), v, V * 0.75, 30);
+      }
+    },
+    credit: function (i, c) {
+      return i < 2 || (i === 3 && c.v >= c.V * 0.46) ? 'Photo: NASA' : i === 2 ? 'Footage: Fastily · CC BY-SA 4.0 · Wikimedia Commons'
+        : i === 3 ? 'Photo: Alfredo J G A Borba · CC BY-SA 4.0 · Wikimedia Commons' : '';
+    }
+  });
+</script>
+</body>
+</html>

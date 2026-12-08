@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — ما رأيك في الدليل؟</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Story 1080×1920 for buyers: asks what they think of the guide. The empty .sticker box is where the
+     question box sticker goes. Text stays in y 290–1600. */
+  .slide.story { width: 1080px; height: 1920px; padding: 290px 100px 330px; }
+  .story .foot { display: none; }
+  .story .waves { bottom: 0; height: 260px; }
+  .story h2 { font-size: 100px; }
+  .story .lead { font-size: 46px; margin-top: 24px; }
+  .book { position: absolute; left: 110px; top: 300px; width: 230px; height: 326px; border-radius: 10px; rotate: -8deg;
+          box-shadow: 0 24px 50px rgba(0,0,0,.5); object-fit: cover; }
+  .hints { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .hints span { padding: 14px 28px; border-radius: 999px; font-size: 36px; font-weight: 600; color: #e2e8f0;
+                background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.16); }
+  .sticker { margin-top: auto; height: 400px; }
+  .arrow { text-align: center; font-size: 40px; font-weight: 700; color: var(--sand); margin-top: 60px; }
+</style>
+</head>
+<body>
+
+<section class="slide story dark">
+  <span class="eyebrow">لكل من قرأ الدليل 📘</span>
+  <img class="book" src="../../public/guide/cover.jpg" alt="">
+  <h2 style="margin-top:50px">ما رأيك<br>في <span class="accent-dark">الدليل؟</span></h2>
+  <p class="lead">رأيك يساعدنا نحسّنه،<br>ويساعد صيادين آخرين<br>قبل أن يشتروه.</p>
+  <div class="hints">
+    <span>🎣 ما أكثر شيء أفادك؟</span>
+    <span>📅 هل جرّبت يوماً من التقويم؟</span>
+    <span>✍️ ماذا نضيف في النسخة القادمة؟</span>
+  </div>
+  <div class="arrow">اكتب رأيك هنا 👇</div>
+  <div class="sticker"></div>
+</section>
+
+<script src="slides.js"></script>
+</body>
+</html>

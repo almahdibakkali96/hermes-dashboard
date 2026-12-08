@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Video 59: The biggest tides in the world (long form, 16:9)</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700;800&display=block');
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #020814; margin: 0; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #020814; }
+  #bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 40%, #0a2340 0, #020814 70%); }
+  #ft, #gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #ft { z-index: 1; } #gl { z-index: 2; }
+  #svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 3; direction: ltr; }
+  #ov { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  #vig { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+         background: radial-gradient(ellipse 80% 75% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,4,12,.5) 100%),
+                     linear-gradient(to bottom, rgba(1,6,16,.45) 0, rgba(1,6,16,0) 170px, rgba(1,6,16,0) 800px, rgba(1,6,16,.7) 1080px); }
+  #grain { position: absolute; inset: -64px; z-index: 7; pointer-events: none; opacity: .06; mix-blend-mode: overlay; }
+  #black { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: #020814; opacity: 0; }
+
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .el { position: absolute; opacity: 0; white-space: nowrap; will-change: transform, opacity; }
+  .center { left: 50%; transform: translateX(-50%); }
+  .lbl { transform: translate(-50%, -100%); }
+
+  #brandbar { position: absolute; left: 44px; top: 36px; z-index: 9; display: flex; align-items: center; gap: 10px; direction: ltr;
+              padding: 7px 20px 7px 8px; border-radius: 30px; background: rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(0,0,0,.3);
+              font-family: var(--font-num); font-weight: 800; font-size: 26px; color: #0b2540; }
+  #brandbar img { width: 40px; height: 40px; } #brandbar b { color: #0d9488; }
+
+  /* chapter bar (top right, RTL) */
+  #chap { position: absolute; right: 44px; top: 40px; z-index: 9; display: flex; gap: 8px; direction: rtl; }
+  #chap div { position: relative; padding: 6px 16px; border-radius: 10px; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 19px;
+              color: rgba(255,255,255,.55); background: rgba(2,10,22,.55); overflow: hidden; border: 1px solid rgba(255,255,255,.12); }
+  #chap div.on { color: #fff; border-color: rgba(45,212,191,.8); }
+  #chap div i { position: absolute; right: 0; bottom: 0; height: 3px; background: #2dd4bf; }
+  #prog { position: absolute; left: 0; bottom: 0; height: 5px; z-index: 9; background: linear-gradient(90deg, #2dd4bf, #fde68a); }
+
+  .t-xl { font-size: 128px; line-height: 1.15; color: #fff; text-shadow: 0 8px 34px rgba(0,0,0,.6); }
+  .t-l  { font-size: 76px; line-height: 1.2; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.6); }
+  .t-m  { font-size: 54px; line-height: 1.25; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.7); }
+  .sand { color: #fde68a; } .lagoon { color: #2dd4bf; } .coral { color: #fb7185; } .mist { color: #9fb3c8; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 12px 30px; border-radius: 999px; font-size: 40px; font-weight: 700;
+          background: rgba(13,148,136,.92); color: #fff; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+  .pill.dark { background: rgba(6,20,38,.8); border: 2px solid rgba(45,212,191,.55); }
+  .pill.sandp { background: #fde68a; color: #0b2540; }
+  .tag { display: inline-block; padding: 6px 18px; border-radius: 12px; font-size: 30px; font-weight: 700; color: #fff; font-family: 'Noto Kufi Arabic';
+         background: rgba(6,20,38,.82); border: 2px solid rgba(255,255,255,.2); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .tag.teal { border-color: #2dd4bf; } .tag.gold { border-color: #fde68a; color: #fde68a; } .tag.coral { border-color: #fb7185; color: #fecdd3; }
+  .tag .k { font-weight: 800; }
+  .card { padding: 26px 40px; border-radius: 26px; background: rgba(4,16,32,.78); border: 2px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .credit { position: absolute; left: 44px; bottom: 22px; z-index: 9; direction: ltr; font-family: var(--font-num); font-size: 17px; font-weight: 600;
+            color: rgba(255,255,255,.7); text-shadow: 0 1px 4px rgba(0,0,0,.9); opacity: 0; white-space: nowrap; }
+
+  #sub { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); z-index: 9; max-width: 1500px; text-align: center;
+         font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.45; color: #fff; opacity: 0;
+         padding: 8px 28px; border-radius: 18px; background: rgba(2,10,22,.62); white-space: nowrap; }
+  #sub .k { font-weight: 800; color: #fde68a; }
+
+  /* bar chart rows */
+  .rows { direction: rtl; }
+  .row { display: flex; align-items: center; gap: 18px; height: 62px; margin: 6px 0; font-family: 'Noto Kufi Arabic'; font-weight: 700; color: #fff; }
+  .row .rk { width: 52px; text-align: center; font-size: 28px; color: #9fb3c8; }
+  .row img { height: 34px; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  .row .nm { width: 270px; font-size: 32px; }
+  .row .bar { height: 40px; border-radius: 8px; background: linear-gradient(270deg, #2dd4bf, #0d9488); box-shadow: 0 0 20px rgba(45,212,191,.35); }
+  .row .v { font-size: 32px; font-weight: 800; color: #fde68a; min-width: 140px; }
+  .row.hl .nm { color: #fde68a; } .row.hl .bar { background: linear-gradient(270deg, #fde68a, #f59e0b); box-shadow: 0 0 26px rgba(253,230,138,.5); }
+  .row.dim { opacity: .45; }
+
+  .phone { position: absolute; width: 400px; height: 820px; border-radius: 52px; background: #0b1220; padding: 14px; box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 0 0 3px #334155; }
+  .phone div { width: 100%; height: 100%; border-radius: 40px; background-size: 100% auto; background-repeat: no-repeat; background-color: #0e2f4d; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <canvas id="ft" width="1920" height="1080"></canvas>
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <svg id="svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div id="ov"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="black"></div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+  <div id="chap"></div>
+  <div id="prog"></div>
+  <div id="sub"></div>
+  <div id="credit" class="credit"></div>
+</div>
+<script src="vendor/three-0.160.0.global.js"></script>
+<script src="../video/video-54-supermoon/tex.js"></script>
+<script src="../video/video-59-world-tides/data.js"></script>
+<script>
+(function () {
+  window.SIZE = [1920, 1080];
+  // Scene starts (s); voiceover.mjs stretches them to the voice
+  var DESIGN = [0,8.547,16.596,24.216,32.247,42.305,51.249,54.249,63.693,70.144,78.672,86.359,93.926,98.926,110.581,118.895,121.93,129.071,135.239,142.166,152.221,162.559,170.257,178.505,190.438,200.497,209.587,213.743,218.743,228.045,238.039,246.972,254.46,266.337,269.441,274.441,284.499,292.257,300.372,311.61,320.898,329.002,344.061,352.719,359.729,370.413,378.171,388.78,397.798,405.14,414.085,423.314,434.061,445.294];
+  var VOICE = [7.8,7.25,6.82,7.23,9.26,8.14,2.1,8.64,5.65,7.73,6.89,6.77,4.05,10.85,7.51,2.24,6.34,5.37,6.13,9.25,9.54,6.9,7.45,11.13,9.26,8.29,3.36,2.78,8.5,9.19,8.13,6.69,11.08,2.3,3.07,9.26,6.96,7.32,10.44,8.49,7.3,14.26,7.86,6.21,9.88,6.96,9.81,8.22,6.54,8.14,8.43,9.95,9.53];
+  var LEAD = VOICE.map(function (_, i) { return i === 0 ? 0.3 : i === VOICE.length - 1 ? 0.45 : 0.35; });
+  var K = function (s) { return '<span class="k">' + s + '</span>'; };
+  var SUBS = [
+    ['نفس الميناء، ونفس القوارب.', 'بين الصورتين ساعات قليلة…', 'والفرق كله: المدّ والجزر.'],
+    ['هنا، في كندا، ينحسر البحر', 'أكثر من ' + K(10) + ' أمتار،', 'فتنام القوارب على الطين،', 'وتنتظر عودة الماء.'],
+    ['وفي درنة، على ساحل ليبيا،', 'لا يتحرك البحر في السنة كلها', 'أكثر من ' + K(9) + ' سنتيمترات.'],
+    ['القمر نفسه، والشمس نفسها.', 'فلماذا يرتفع البحر هنا كالجبل،', 'ولا يكاد يتحرك هناك؟'],
+    ['في هذه الحلقة حسبنا المدّ والجزر', 'في ' + K(387) + ' ميناءً وشاطئاً حول العالم،', 'يوماً بيوم، لسنة كاملة.'],
+    ['وسنعرف أين يقع أكبر مدّ على الأرض، ولماذا،', 'وأين تقف موانئنا العربية،', 'وماذا يعني هذا لك وأنت على الصخور.'],
+    null,
+    ['هذه كل الأماكن.', 'وطول كل عمود: أكبر فرق بين المدّ والجزر', 'في يوم واحد، خلال ' + K(2026) + '.'],
+    ['انظر إلى شمال فرنسا وجنوب إنجلترا:', 'أعمدة لا مثيل لها في أي مكان آخر.'],
+    ['في المرتبة الأولى: سان مالو في فرنسا.', K('12.3') + ' م، يوم ' + K(21) + ' مارس.'],
+    ['ثم إنتشون في كوريا: ' + K('8.5') + ' م.', 'ثم كاليه ودوفر،', 'على ضفتي بحر المانش.'],
+    ['ثم داروين في أستراليا، وبرايتون،', 'وبريست، وشيربورغ،', 'وشيامن في الصين، ومدينة بنما.'],
+    [K(5) + ' من العشرة الأوائل على بحر المانش،', 'والسادس عند مدخله.'],
+    ['وهناك مكان ليس في جدولنا، يعرفه العالم كله:', 'خليج فندي في كندا.', 'هناك يُسجَّل أعلى مدّ معروف على الأرض:', 'نحو ' + K(16) + ' متراً.'],
+    [K(16) + ' متراً: ارتفاع عمارة من ' + K(5) + ' طوابق،', 'يملؤها البحر ويفرغها', 'مرتين كل يوم.'],
+    null,
+    ['نبدأ من القمر.', 'جاذبيته تشدّ ماء المحيط،', 'فتصنع انتفاخين على جانبي الأرض.'],
+    ['لكن في عرض المحيط، بعيداً عن الشواطئ،', 'هذا الانتفاخ صغير: أقل من متر.'],
+    ['فمن أين تأتي الـ' + K(12) + ' متراً؟', 'الجواب ليس في السماء.', 'الجواب في شكل الساحل.'],
+    ['السبب الأول: القُمع.', 'حين يدخل الماء خليجاً يضيق ويقل عمقه،', 'لا يجد مكاناً يذهب إليه… إلا إلى الأعلى.'],
+    ['وبحر المانش قمع كبير:', 'يدخله المحيط الأطلسي من الغرب، ويضيق نحو الشرق،', 'فيتكدّس الماء في الخليج بين بريتاني ونورماندي.'],
+    ['السبب الثاني أقوى: الرنين.', 'تخيّل حوضاً من الماء تهزّه.', 'لكل حوض إيقاع خاص به.'],
+    ['إذا هززته بإيقاعه نفسه،', 'تكبر الموجة مع كل هزّة،', 'مثل أرجوحة تدفعها في اللحظة المناسبة.'],
+    ['خليج فندي إيقاعه الطبيعي نحو ' + K(13) + ' ساعة.', 'والمدّ يأتي كل ' + K('12.5') + ' ساعة تقريباً.', 'الإيقاعان متقاربان، فيتضخّم المدّ.'],
+    ['وهذا خليج جبل سان ميشيل، قرب سان مالو،', 'من القمر الصناعي.', 'في كل صورة، يكشف البحر أو يغطي', 'كيلومترات من الرمل.'],
+    ['وعند الجزر الكبير، يمشي الناس', 'على قاع البحر إلى الجبل…', 'ومعهم دليل، لأن الماء يعود أسرع مما يظنون.'],
+    null,
+    ['هذا شهر مارس في سان مالو، يوماً بيوم.'],
+    ['في ' + K(21) + ' مارس: ' + K(12) + ' متراً.', 'وقبله بـ' + K(8) + ' أيام: ' + K('2.5') + ' م فقط.', 'والفرق هو القمر.'],
+    ['حين تصطف الشمس والقمر مع الأرض، في البدر والمحاق،', 'يجتمع شدّهما فيكبر المدّ.', 'وفي التربيع يتعاكسان، فيصغر.'],
+    ['ولماذا مارس؟ قرب الاعتدالين، في مارس وسبتمبر،', 'تكون الشمس فوق خط الاستواء،', 'فيكبر أثرها على المحيط.'],
+    ['لكن هذا ليس قانوناً لكل البحار.', 'في الخليج العربي وبحر عُمان،', 'أكبر مدّ في السنة يأتي في ديسمبر.'],
+    ['من ' + K(163) + ' ميناءً عربياً في حساباتنا،', K(54) + ' يبلغ فيها المدّ قمته', 'بين ' + K(22) + ' و' + K(28) + ' ديسمبر القادم.'],
+    null,
+    ['هذه موانئنا العربية، على المقياس نفسه.'],
+    ['في القمة: الكويت، ' + K('4.27') + ' م.', 'ثم أم قصر في العراق،', 'ثم موروني في جزر القمر.'],
+    ['الخليج العربي بحر ضحل طويل.', 'وفي أقصاه، عند الكويت وشط العرب،', 'يتكدّس الماء كما في القمع.'],
+    ['وعلى الأطلسي، الدار البيضاء وأكادير:', 'أكثر من ' + K(3) + ' أمتار.', 'ومسقط في عُمان: ' + K(3) + ' أمتار.'],
+    ['ثم البحر الأبيض المتوسط: بحر شبه مغلق،', 'بابه الوحيد إلى المحيط مضيق جبل طارق،', 'وعرضه ' + K(14) + ' كيلومتراً فقط.'],
+    ['لذلك المدّ فيه صغير:', 'الإسكندرية ' + K(31) + ' سم، والجزائر ' + K(21) + '،', 'ودرنة ' + K(9) + '.'],
+    ['إلا خليج قابس في تونس:', 'قاع ضحل واسع، يرفع المدّ إلى مترين.', 'استثناء في بحر هادئ.'],
+    ['والبحر الأحمر أغربها. في الشمال، السويس: ' + K('1.80') + ' م.', 'وفي الجنوب، جازان: ' + K('1.10') + ' م.', 'وفي الوسط: جدة ' + K(32) + ' سم، وبورتسودان ' + K(24) + '.'],
+    ['كأن البحر لوح يتأرجح حول وسطه:', 'يرتفع طرف حين ينخفض الآخر،', 'والوسط لا يكاد يتحرك.'],
+    ['الفصل الخامس: ماذا يعني هذا لك؟', 'أولاً: الماء لا يرتفع بسرعة واحدة.'],
+    ['قسّم المدّ إلى ' + K(12) + ' جزءاً.', 'في الساعة الأولى يرتفع جزء واحد،', 'ثم جزآن، ثم ثلاثة، ثم ثلاثة،', 'ثم جزآن، ثم جزء.'],
+    ['في سان مالو، هذا يعني ' + K(3) + ' أمتار', 'في الساعة الثالثة وحدها:', K(5) + ' سنتيمترات كل دقيقة.'],
+    ['وفي الكويت، في يوم كبير: أكثر من متر في ساعة.', 'وعلى مسطّح طيني منبسط،', 'يتقدم الماء عشرات الأمتار وأنت تغيّر الطُّعم.'],
+    ['لهذا تُغلق طرق كاملة مع المدّ.', 'هذه جزيرة ليندسفارن في إنجلترا:', 'طريقها يغرق مرتين كل يوم.'],
+    ['وفي بعض الأنهار، يدخل المدّ كجدار من الماء.', 'هذه موجة المدّ في نهر تشيانتانغ في الصين.'],
+    ['ثانياً: الماء الذي يتحرك يحمل الطعام.', 'في الساعات الوسطى من المدّ، حين يشتدّ التيار،', 'تنشط الأسماك غالباً.'],
+    ['وفي بحر مثل المتوسط، حيث المدّ سنتيمترات،', 'الريح والموج أهم من الجدول.', 'اعرف بحرك قبل أن تعرف الساعة.'],
+    ['كل هذه الأرقام من موقعنا، عرب تايدز:', K(163) + ' ميناءً عربياً،', 'وأكثر من ' + K(200) + ' مكان حول العالم، يوماً بيوم.'],
+    ['اكتب في التعليقات اسم ميناءك،', 'وكم يرتفع البحر عندكم.', 'وإن كنت في الخليج، فاحفظ أواخر ديسمبر:', 'هناك أكبر مدّ في السنة.']
+  ];
+  var NASA = 'Earth: NASA Blue Marble (public domain) · tide model: EOT20 (CC BY 4.0) via arabtides.com';
+  var CR = {
+    0: 'Photos: Dylan Kereluk, CC BY 2.0, via Wikimedia Commons', 1: 'Photo: Dennis G. Jarvis, CC BY-SA 2.0, via Wikimedia Commons',
+    9: 'Photo: Tilly antoine, CC BY-SA 4.0, via Wikimedia Commons', 13: 'Photo: Shawn M. Kent, CC BY 4.0, via Wikimedia Commons',
+    16: 'Earth: NASA Blue Marble · Moon: NASA LRO (public domain). Not to scale', 17: 'Earth: NASA Blue Marble · Moon: NASA LRO (public domain). Not to scale',
+    18: 'Footage: Pansosh, CC0, via Wikimedia Commons',
+    24: 'Sentinel-2 imagery (contains modified Copernicus data) by Sentinel Hub, CC BY 2.0, via Wikimedia Commons',
+    25: 'Photo: Julien1978, CC BY-SA 3.0, via Wikimedia Commons', 47: 'Footage: Gregory Keenan, CC BY 3.0, via Wikimedia Commons',
+    48: 'Footage: Thomas Lombard, CC BY-SA 3.0, via Wikimedia Commons', 49: 'Footage: Judson McCranie, CC BY-SA 4.0, via Wikimedia Commons',
+    50: 'Footage: Joe Mabel, CC BY-SA 4.0, via Wikimedia Commons', 5: 'Footage: Joe Mabel, CC BY-SA 4.0, via Wikimedia Commons'
+  };
+  // scenes that use the globe get the NASA credit automatically
+  var CHAPTERS = [['الأرقام', 6], ['لماذا هنا؟', 15], ['ليس كلّ يوم مثل الآخر', 26], ['وأين نحن؟', 33], ['ماذا يعني لك؟', 43], ['', 51]];
+
+  var D = window.WT, $ = function (id) { return document.getElementById(id); };
+  var W = 1920, H = 1080;
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  var eio = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  var P = {}; D.all.forEach(function (p) { P[p.id] = p; });
+  var flag = function (c) { return '../../public/flags/' + c.toLowerCase() + '.svg'; };
+  var m = function (cm) { return (cm / 100).toFixed(cm >= 1000 ? 1 : 2); };
+
+  // ---------- overlay ----------
+  var ov = $('ov'), all = [];
+  function E(html, cls, css) { var e = document.createElement('div'); e.className = 'el ' + (cls || ''); e.innerHTML = html; if (css) e.style.cssText += css; ov.appendChild(e); all.push(e); return e; }
+  function show(e, o, tf) { e.style.opacity = o; if (tf !== undefined) e.style.transform = tf; }
+  function pop(e, lt, a, b, base) {
+    base = base === undefined ? (e.classList.contains('center') ? 'translateX(-50%)' : e.classList.contains('lbl') ? 'translate(-50%,-100%)' : '') : base;
+    var i = eout((lt - a) / 0.45), o = b === undefined ? 1 : 1 - sm(b, b + 0.3, lt);
+    show(e, lt < a ? 0 : i * o, base + ' translateY(' + ((1 - i) * 30) + 'px) scale(' + (0.93 + 0.07 * back((lt - a) / 0.5)) + ')');
+  }
+  var svg = $('svg');
+
+  // ---------- chapter bar ----------
+  var chapEls = CHAPTERS.slice(0, 5).map(function (c, i) { var d = document.createElement('div'); d.innerHTML = '<span class="k">' + (i + 1) + '</span> · ' + c[0] + '<i></i>'; $('chap').appendChild(d); return d; });
+  function chapAt(i, t) {
+    var vis = i >= 6 && i < 51; $('chap').style.opacity = vis ? 1 : 0;
+    chapEls.forEach(function (d, j) {
+      var a = REAL[CHAPTERS[j][1]], b = REAL[CHAPTERS[j + 1][1]];
+      d.className = t >= a && t < b ? 'on' : ''; d.querySelector('i').style.width = (clamp((t - a) / (b - a)) * 100) + '%';
+    });
+    $('prog').style.width = (t / DURATION * 100) + '%';
+  }
+
+  // ---------- subtitles ----------
+  var subEl = $('sub'), REAL = DESIGN.slice();
+  function subAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i]; if (!ch) { subEl.style.opacity = 0; return; }
+    var s0 = REAL[i] + LEAD[i], dur = VOICE[i];
+    var len = ch.map(function (c) { return c.replace(/<[^>]+>/g, '').length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var acc = 0, k = 0, x = (t - s0) / dur * tot;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    subEl.innerHTML = ch[k]; subEl.style.opacity = t >= s0 - 0.05 && t <= s0 + dur + 0.3 ? 1 : 0;
+  }
+
+  // ---------- grain ----------
+  (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d'), im = g.createImageData(256, 256);
+    for (var i = 0; i < im.data.length; i += 4) { var v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); $('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  })();
+
+  // ---------- footage and photos (2D canvas) ----------
+  var BASE = '../video/video-59-world-tides/';
+  var CLIPS = { flood: 239, rising: 240, lowtide: 240, waves: 240, bore: 240, msm: 150 };
+  var ft = $('ft'), fx = ft.getContext('2d'), cache = {};
+  function load(src) {
+    if (cache[src]) return cache[src];
+    cache[src] = new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = src; });
+    return cache[src];
+  }
+  function frameSrc(clip, p) { var n = CLIPS[clip]; var i = 1 + Math.min(n - 1, Math.floor(clamp(p) * (n - 1) + 0.5)); return BASE + 'frames/' + clip + '/f' + String(i).padStart(3, '0') + '.jpg'; }
+  function grade(tint) {
+    fx.globalCompositeOperation = 'soft-light'; fx.fillStyle = tint || 'rgba(20,90,140,.3)'; fx.fillRect(0, 0, W, H); fx.globalCompositeOperation = 'source-over';
+  }
+  // draw an image to cover the frame, Ken Burns: zoom z, pan (dx, dy) in px
+  function cover(im, z, dx, dy, filter) {
+    var s = Math.max(W / im.width, H / im.height) * (z || 1), w = im.width * s, h = im.height * s;
+    fx.filter = filter || 'contrast(1.06) saturate(.95) brightness(.92)';
+    fx.drawImage(im, (W - w) / 2 + (dx || 0), (H - h) / 2 + (dy || 0), w, h); fx.filter = 'none';
+  }
+  function footage(clip, p, o) {
+    o = o || {};
+    return load(frameSrc(clip, p)).then(function (im) {
+      fx.clearRect(0, 0, W, H); if (!im) return;
+      if (o.framed) { // blurred copy behind, sharp framed copy on top
+        cover(im, 1.2, 0, 0, 'blur(28px) brightness(.45) saturate(.8)');
+        var fw = o.framed, fh = fw * im.height / im.width, x = (W - fw) / 2 + (o.fx || 0), y = o.fy || 140;
+        fx.save(); fx.shadowColor = 'rgba(0,0,0,.6)'; fx.shadowBlur = 50; fx.fillStyle = '#000'; roundRect(x, y, fw, fh, 26); fx.fill(); fx.restore();
+        fx.save(); roundRect(x, y, fw, fh, 26); fx.clip(); fx.filter = o.filter || 'contrast(1.1) saturate(1.05)'; fx.drawImage(im, x, y, fw, fh); fx.restore();
+      } else { cover(im, o.zoom || 1.02, o.dx, o.dy, o.filter); }
+      grade(o.tint);
+    });
+  }
+  function photo(name, z, dx, dy, filter, tint) {
+    return load(BASE + 'img/' + name + '.jpg').then(function (im) { fx.clearRect(0, 0, W, H); if (im) { cover(im, z, dx, dy, filter); grade(tint || 'rgba(20,80,130,.18)'); } });
+  }
+  function roundRect(x, y, w, h, r) { fx.beginPath(); fx.moveTo(x + r, y); fx.arcTo(x + w, y, x + w, y + h, r); fx.arcTo(x + w, y + h, x, y + h, r); fx.arcTo(x, y + h, x, y, r); fx.arcTo(x, y, x + w, y, r); fx.closePath(); }
+
+  // ---------- three.js globe ----------
+  var T = THREE;
+  var renderer = new T.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  var scene = new T.Scene(), cam = new T.PerspectiveCamera(30, W / H, 0.5, 40000);
+  var RE = 100, HS = 34 / 1229; // spike height: Saint-Malo = 34 units
+  function ll(lat, lon, r) { var phi = (lon + 180) * Math.PI / 180, th = lat * Math.PI / 180; return new T.Vector3(-Math.cos(phi) * Math.cos(th) * r, Math.sin(th) * r, Math.sin(phi) * Math.cos(th) * r); }
+  function proj(v) { var p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, z: p.z }; }
+  function facing(v) { return v.clone().normalize().dot(cam.position.clone().sub(v).normalize()) > 0.08; }
+  // camera: looking at (lat, lon) from distance d (from the centre), tilt = degrees south of the target, look = how far toward the surface the aim point is (0 centre, 1 surface)
+  function camAt(c) {
+    var pos = ll(c.lat - (c.tilt || 0), c.lon, c.d), look = ll(c.lat, c.lon, RE * (c.look || 0));
+    cam.position.copy(pos); cam.up.set(0, 1, 0); cam.lookAt(look); cam.updateMatrixWorld();
+  }
+  function camMix(a, b, t) {
+    var dl = b.lon - a.lon; if (dl > 180) dl -= 360; if (dl < -180) dl += 360;
+    return { lat: lerp(a.lat, b.lat, t), lon: a.lon + dl * t, d: Math.exp(lerp(Math.log(a.d), Math.log(b.d), t)), tilt: lerp(a.tilt || 0, b.tilt || 0, t), look: lerp(a.look || 0, b.look || 0, t) };
+  }
+  var G = {};
+  function texFrom(src) { return new Promise(function (res) { var im = new Image(); im.onload = function () { var t = new T.Texture(im); t.colorSpace = T.NoColorSpace; t.anisotropy = 8; t.minFilter = T.LinearMipmapLinearFilter; t.needsUpdate = true; res(t); }; im.src = src; }); }
+  function glowSprite(color, size) {
+    var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d');
+    var gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, color); gr.addColorStop(0.25, color.replace('1)', '.5)')); gr.addColorStop(1, color.replace('1)', '0)'));
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    var s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), blending: T.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(size, size, 1); return s;
+  }
+  // colour by range (cm)
+  var RAMP = [[0, [0.35, 0.55, 0.75]], [60, [0.18, 0.83, 0.75]], [250, [0.99, 0.9, 0.54]], [600, [0.98, 0.45, 0.52]], [1300, [1, 0.3, 0.45]]];
+  function rampC(cm) {
+    for (var i = 0; i < RAMP.length - 1; i++) if (cm <= RAMP[i + 1][0]) { var t = (cm - RAMP[i][0]) / (RAMP[i + 1][0] - RAMP[i][0]); return RAMP[i][1].map(function (v, k) { return lerp(v, RAMP[i + 1][1][k], t); }); }
+    return RAMP[RAMP.length - 1][1];
+  }
+  function build(tx) {
+    var sg = new T.BufferGeometry(), pos = [];
+    for (var i = 0; i < 3000; i++) { var u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u); pos.push(r * Math.cos(a) * 9000, u * 9000, r * Math.sin(a) * 9000); }
+    sg.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    G.stars = new T.Points(sg, new T.PointsMaterial({ size: 1.8, sizeAttenuation: false, color: 0xaabbdd, transparent: true, opacity: .8, depthWrite: false })); scene.add(G.stars);
+    G.earthMat = new T.ShaderMaterial({
+      uniforms: { day: { value: tx.day }, night: { value: tx.night }, L: { value: new T.Vector3(0, 0, 1) }, sunMode: { value: 0 }, dim: { value: 1 } },
+      vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vW; void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+      fragmentShader: [
+        'uniform sampler2D day; uniform sampler2D night; uniform vec3 L; uniform float sunMode; uniform float dim;',
+        'varying vec2 vUv; varying vec3 vN; varying vec3 vW;',
+        'void main(){ vec3 n=normalize(vN); float d=dot(n,normalize(L));',
+        ' vec3 dc=pow(texture2D(day,vUv).rgb,vec3(2.2)); vec3 nc=pow(texture2D(night,vUv).rgb,vec3(2.2));',
+        ' vec3 soft = dc*(0.30+1.05*max(d,0.));',
+        ' float k=smoothstep(-0.1,0.2,d); vec3 sunlit = mix(dc*vec3(0.1,0.14,0.25)*0.5 + nc*vec3(1.,.75,.45)*1.4, dc*(0.06+1.3*max(d,0.)), k);',
+        ' vec3 col = mix(soft, sunlit, sunMode)*dim;',
+        ' vec3 v=normalize(cameraPosition-vW); float rim=pow(1.-max(dot(n,v),0.),2.4); col += vec3(0.2,0.5,1.0)*rim*0.8;',
+        ' col = col/(1.+col*0.3); gl_FragColor=vec4(pow(col,vec3(1./2.2)),1.); }'
+      ].join('\n')
+    });
+    G.earth = new T.Mesh(new T.SphereGeometry(RE, 192, 128), G.earthMat); scene.add(G.earth);
+    G.halo = new T.Mesh(new T.SphereGeometry(RE * 1.05, 96, 64), new T.ShaderMaterial({
+      transparent: true, depthWrite: false, side: T.BackSide, blending: T.AdditiveBlending,
+      vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+      fragmentShader: 'varying vec3 vN; varying vec3 vV; void main(){ float r=pow(max(0.,1.-abs(dot(vN,vV))),1.2); gl_FragColor=vec4(vec3(0.25,0.55,1.0)*r*0.6, r*0.6); }'
+    })); scene.add(G.halo);
+    // spikes: one instanced cylinder per place, base on the surface
+    var cg = new T.CylinderGeometry(0.42, 0.42, 1, 10, 1); cg.translate(0, 0.5, 0);
+    G.spk = new T.InstancedMesh(cg, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .95 }), D.all.length);
+    G.spk.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    var col = new T.Color(); D.all.forEach(function (p, i) { var c = rampC(p.max); G.spk.setColorAt(i, col.setRGB(c[0], c[1], c[2])); });
+    scene.add(G.spk);
+    var dg = new T.CircleGeometry(0.75, 16); G.dots = new T.InstancedMesh(dg, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .9, side: T.DoubleSide }), D.all.length);
+    D.all.forEach(function (p, i) { var c = rampC(p.max); G.dots.setColorAt(i, col.setRGB(c[0], c[1], c[2])); }); scene.add(G.dots);
+    // Moon + bulge for chapter 2
+    G.moon = new T.Mesh(new T.SphereGeometry(27, 128, 96), new T.MeshStandardMaterial({ map: tx.moon, roughness: 1, metalness: 0 })); scene.add(G.moon);
+    G.sunL = new T.DirectionalLight(0xffffff, 2.6); scene.add(G.sunL); scene.add(new T.AmbientLight(0x8899bb, 0.25));
+    G.bulge = new T.Mesh(new T.SphereGeometry(RE, 128, 96), new T.ShaderMaterial({
+      transparent: true, depthWrite: false, uniforms: { o: { value: 1 } },
+      vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+      fragmentShader: 'uniform float o; varying vec3 vN; varying vec3 vV; void main(){ float r=pow(1.-abs(dot(vN,vV)),2.0); gl_FragColor=vec4(vec3(0.2,0.8,1.0),(0.12+r*0.8)*o); }'
+    })); scene.add(G.bulge);
+    G.sun = glowSprite('rgba(255,236,170,1)', 160); scene.add(G.sun);
+    G.equator = new T.Mesh(new T.TorusGeometry(RE * 1.004, 0.35, 8, 256), new T.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: .9 })); G.equator.rotation.x = Math.PI / 2; scene.add(G.equator);
+  }
+  var up = new T.Vector3(0, 1, 0), q = new T.Quaternion(), mtx = new T.Matrix4(), sc = new T.Vector3();
+  // spike heights: h(p) in cm (or null to hide); grow 0..1
+  function spikes(hf, grow, col) {
+    D.all.forEach(function (p, i) {
+      var v = ll(p.lat, p.lon, RE * 1.001), n = v.clone().normalize(); q.setFromUnitVectors(up, n);
+      var cm = hf ? hf(p, i) : p.max, show = cm !== null && cm !== undefined;
+      var h = show ? Math.max(0.5, cm * HS) * grow : 0.0001;
+      mtx.compose(v, q, sc.set(show ? 1 : 0.0001, h, show ? 1 : 0.0001)); G.spk.setMatrixAt(i, mtx);
+      var dq = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), n);
+      mtx.compose(ll(p.lat, p.lon, RE * 1.002), dq, sc.set(show ? 1 : 0.0001, show ? 1 : 0.0001, 1)); G.dots.setMatrixAt(i, mtx);
+      if (col) { var c = col(p, i); G.spk.setColorAt(i, new T.Color(c[0], c[1], c[2])); G.dots.setColorAt(i, new T.Color(c[0], c[1], c[2])); }
+    });
+    G.spk.instanceMatrix.needsUpdate = true; G.dots.instanceMatrix.needsUpdate = true;
+    if (col) { G.spk.instanceColor.needsUpdate = true; G.dots.instanceColor.needsUpdate = true; }
+  }
+  var baseCol = function (p) { return rampC(p.max); };
+  function tip(id, cm) { var p = P[id]; return ll(p.lat, p.lon, RE + Math.max(0.5, (cm === undefined ? p.max : cm) * HS) + 1.2); }
+  function pin(e, id, lt, a, cm) { var v = tip(id, cm), s = proj(v); e.style.left = s.x + 'px'; e.style.top = s.y + 'px'; var f = facing(ll(P[id].lat, P[id].lon, RE)); pop(e, lt, a); if (!f) e.style.opacity = 0; }
+  function globe(o) {
+    o = o || {};
+    G.earth.visible = G.halo.visible = G.stars.visible = true; G.spk.visible = G.dots.visible = o.spikes !== false;
+    G.moon.visible = G.bulge.visible = G.sun.visible = G.equator.visible = false;
+    G.earthMat.uniforms.sunMode.value = o.sunMode || 0; G.earthMat.uniforms.dim.value = o.dim === undefined ? 1 : o.dim;
+    G.earth.scale.set(1, 1, 1);
+    // soft light from the camera side, a little above and to the left
+    var L = cam.position.clone().normalize().add(new T.Vector3(-0.3, 0.45, 0)); G.earthMat.uniforms.L.value.copy(L);
+  }
+  function renderGL() { G.stars.position.copy(cam.position); renderer.render(scene, cam); }
+
+  // ---------- scene elements ----------
+  // intro
+  var iDerna = E('<span class="tag teal" style="font-size:34px">درنة · ليبيا · <span class="k">9</span> سم</span>', 'lbl');
+  var gaugeT1 = E('<div style="text-align:center"><img src="' + flag('fr') + '" style="height:38px;border-radius:5px"><div class="d" style="font-size:44px;color:#fff">سان مالو</div></div>', 'lbl');
+  var gaugeT2 = E('<div style="text-align:center"><img src="' + flag('ly') + '" style="height:38px;border-radius:5px"><div class="d" style="font-size:44px;color:#fff">درنة</div></div>', 'lbl');
+  var gaugeV1 = E('<span class="tag gold" style="font-size:46px"><span class="k" id="gv1">0.00</span> م</span>', 'lbl');
+  var gaugeV2 = E('<span class="tag teal" style="font-size:46px"><span class="k">0.09</span> م</span>', 'lbl');
+  var gaugeQ = E('<div class="d t-m" style="text-align:center">نفس القمر<br><span class="sand">فلماذا؟</span></div>', 'center', 'top:330px;');
+  var gaugeNote = E('<span class="tag" style="font-size:24px">أكبر فرق بين المدّ والجزر في يوم واحد خلال <span class="k">2026</span> · المقياس نفسه</span>', 'center', 'top:930px;');
+  var cnt = E('<div style="text-align:center"><div class="k" id="cnt" style="font-size:150px;font-weight:800;color:#fff;text-shadow:0 0 40px rgba(45,212,191,.5)">0</div><div class="d" style="font-size:44px;color:#9fb3c8;margin-top:-10px">مكاناً · <span class="k">365</span> يوماً</div></div>', '', 'right:150px;top:330px;');
+  var title1 = E('<div style="text-align:center"><div class="d" style="font-size:40px;color:#2dd4bf;letter-spacing:0">حلقة خاصة</div><div class="d t-xl">أكبر مدّ <span class="sand">في العالم</span></div><div class="d" style="font-size:44px;color:#cbd5e1;margin-top:10px">وأين تقف موانئنا العربية</div></div>', 'center', 'top:250px;');
+  var titleCh = E('<div style="display:flex;gap:16px;direction:rtl">' + CHAPTERS.slice(0, 5).map(function (c, i) { return '<span class="tag" style="font-size:26px"><span class="k">' + (i + 1) + '</span> · ' + c[0] + '</span>'; }).join('') + '</div>', 'center', 'top:640px;');
+  // chapter cards
+  var chCard = E('<div style="text-align:center"><div class="d" id="chN" style="font-size:44px;color:#2dd4bf"></div><div class="d t-xl" id="chT"></div><div style="width:220px;height:5px;margin:22px auto 0;background:#fde68a;border-radius:3px"></div></div>', 'center', 'top:330px;');
+  // ch1
+  var legend = E('<div class="card" style="padding:14px 24px;font-family:\'Noto Kufi Arabic\';font-weight:700;font-size:24px;color:#fff;display:flex;gap:18px;align-items:center;direction:rtl">' +
+    [['أقل من 0.5 م', '#5a8cbf'], ['0.5 – 2.5 م', '#2dd4bf'], ['2.5 – 6 م', '#fde68a'], ['أكثر من 6 م', '#fb7185']].map(function (x) { return '<span style="display:flex;align-items:center;gap:8px"><i style="width:18px;height:18px;border-radius:50%;background:' + x[1] + '"></i>' + x[0].replace(/([\d.–]+)/g, '<span class="k">$1</span>') + '</span>'; }).join('') + '</div>', '', 'right:44px;top:110px;');
+  var L1 = {}; ['saint-malo', 'incheon', 'calais', 'dover', 'darwin', 'brighton', 'brest', 'cherbourg', 'xiamen', 'panama-city', 'kuwait-city', 'umm-qasr', 'moroni', 'casablanca', 'agadir', 'muscat', 'gabes', 'alexandria', 'algiers', 'derna', 'tobruk', 'suez', 'jazan', 'jeddah', 'port-sudan', 'massawa', 'aqaba', 'hurghada', 'dubai', 'doha', 'manama'].forEach(function (id) {
+    var p = P[id]; L1[id] = E('<span class="tag" style="font-size:26px">' + p.ar + ' <span class="k" style="color:#fde68a">' + m(p.max) + '</span> م</span>', 'lbl');
+  });
+  function bars(list, hl, scaleMax, top) {
+    var html = list.map(function (id, i) { var p = P[id]; return '<div class="row" data-i="' + i + '"><span class="rk k">' + (i + 1) + '</span><img src="' + flag(p.c) + '"><span class="nm">' + p.ar + '</span><span class="bar" data-w="' + (p.max / scaleMax * 820) + '"></span><span class="v k">' + m(p.max) + ' m</span></div>'; }).join('');
+    return E('<div class="rows card" style="padding:22px 34px">' + html + '</div>', '', 'right:150px;top:' + (top || 140) + 'px;');
+  }
+  var TOP10 = D.all.slice(0, 10).map(function (p) { return p.id; });
+  var top10 = bars(TOP10, 0, 1229, 120);
+  function barsAnim(box, lt, a, per, hl, dimOthers) {
+    box.style.opacity = sm(a - 0.3, a + 0.2, lt); box.style.transform = 'translateY(' + (1 - eout((lt - a + 0.3) / 0.6)) * 30 + 'px)';
+    [].forEach.call(box.querySelectorAll('.row'), function (r, i) {
+      var t0 = a + i * per, g = eout((lt - t0) / 0.7), b = r.querySelector('.bar');
+      b.style.width = (+b.dataset.w * g) + 'px'; r.style.opacity = lt < t0 ? 0.0 : (dimOthers && hl.indexOf(i) < 0 ? 0.45 : 1);
+      r.className = 'row' + (hl.indexOf(i) >= 0 ? ' hl' : '');
+    });
+  }
+  var smBig = E('<div style="text-align:center"><div class="d" style="font-size:40px;color:#fff"><img src="' + flag('fr') + '" style="height:40px;border-radius:5px;vertical-align:-6px;margin-inline-end:12px">سان مالو · المرتبة <span class="k">1</span></div><div class="k" style="font-size:230px;font-weight:800;color:#fde68a;line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.6)" id="smv">0.0</div><div class="d" style="font-size:44px;color:#fff">متراً · <span class="k">21</span> مارس <span class="k">2026</span></div></div>', 'center', 'top:190px;');
+  var CH6 = ['saint-malo', 'calais', 'dover', 'brighton', 'cherbourg', 'brest'];
+  var chan = E('<div class="card" style="padding:20px 30px;direction:rtl"><div class="d" style="font-size:34px;color:#fff;margin-bottom:10px"><span class="k sand">5</span> من العشرة الأوائل على بحر المانش</div>' + CH6.map(function (id, i) { var p = P[id]; return '<div class="d" style="font-size:30px;color:' + (i === 5 ? '#9fb3c8' : '#fff') + ';line-height:1.6"><img src="' + flag(p.c) + '" style="height:26px;border-radius:4px;vertical-align:-4px;margin-inline-end:10px">' + p.ar + ' · <span class="k" style="color:#fde68a">' + m(p.max) + '</span> م' + (i === 5 ? ' · عند المدخل' : '') + '</div>'; }).join('') + '</div>', '', 'right:110px;top:200px;');
+  var fundy = E('<div style="text-align:center"><div class="d" style="font-size:42px;color:#fff">خليج فندي · كندا</div><div class="d" style="font-size:36px;color:#cbd5e1">أعلى مدّ معروف على الأرض</div><div class="k" style="font-size:200px;font-weight:800;color:#fde68a;line-height:1.05">~16 m</div></div>', 'center', 'top:180px;');
+  var fundyNote = E('<span class="tag" style="font-size:24px">ليس في جدولنا: الرقم المعروف لخليج فندي (خليج ميناس)</span>', 'center', 'top:800px;');
+  // building
+  var bLbl = E('<div class="d t-m" style="text-align:center">عمارة من <span class="k sand">5</span> طوابق</div>', '', 'left:200px;top:200px;');
+  var bMarks = [['خليج فندي', 1600, 'gold'], ['سان مالو', 1229, 'coral'], ['الكويت', 427, 'teal'], ['درنة', 9, '']].map(function (x) { return E('<span class="tag ' + x[2] + '" style="font-size:28px">' + x[0] + ' <span class="k">' + (x[1] / 100).toFixed(x[1] >= 1000 ? 1 : 2) + '</span> م</span>', ''); });
+  // ch2
+  var bulgeT = E('<span class="d t-m">القمر <span class="lagoon">يشدّ</span> الماء</span>', 'center', 'top:110px;');
+  var bulgeNote = E('<span class="tag" style="font-size:24px">الانتفاخ مكبَّر جداً للتوضيح</span>', 'center', 'top:200px;');
+  var bulgeReal = E('<div class="card" style="text-align:center"><div class="d" style="font-size:36px;color:#cbd5e1">في عرض المحيط</div><div class="d" style="font-size:96px;color:#fff;line-height:1.2">أقل من <span class="sand">متر</span></div></div>', '', 'right:170px;top:380px;');
+  var shape = E('<div style="text-align:center"><div class="d t-l">الجواب ليس في السماء</div><div class="d t-l sand">الجواب في شكل الساحل</div></div>', 'center', 'top:300px;');
+  var funT = E('<span class="d t-m">السبب الأول: <span class="sand">القُمع</span></span>', 'center', 'top:110px;');
+  var funA = E('<span class="tag">واسع وعميق</span>', ''), funB = E('<span class="tag gold">ضيّق وضحل</span>', '');
+  var chArrow = E('<span class="tag teal" style="font-size:30px">المحيط الأطلسي ←</span>', 'lbl'), chBay = E('<span class="tag gold" style="font-size:30px">الخليج بين بريتاني ونورماندي</span>', 'lbl');
+  var resT = E('<span class="d t-m">السبب الثاني: <span class="sand">الرنين</span></span>', 'center', 'top:110px;');
+  var resA = E('<span class="tag" style="font-size:30px">هزّ عشوائي: موجة صغيرة</span>', 'center', 'top:820px;');
+  var resB = E('<span class="tag gold" style="font-size:30px">هزّ بإيقاع الحوض: الموجة تكبر</span>', 'center', 'top:820px;');
+  var rhyT = E('<span class="d t-m">خليج فندي: <span class="sand">إيقاعان متقاربان</span></span>', 'center', 'top:110px;');
+  var rhyA = E('<span class="tag teal" style="font-size:30px">المدّ · كل <span class="k">12.4</span> ساعة</span>', ''), rhyB = E('<span class="tag gold" style="font-size:30px">إيقاع الخليج · نحو <span class="k">13</span> ساعة</span>', '');
+  var msmT = E('<span class="tag" style="font-size:30px">خليج جبل سان ميشيل · من القمر الصناعي</span>', 'center', 'top:90px;');
+  var msmL = E('<span class="pill dark d" style="font-size:34px">كيلومترات من الرمل تنكشف وتغرق</span>', '', 'right:90px;top:760px;');
+  var walk = E('<span class="pill dark d" style="font-size:36px">على قاع البحر… مع دليل</span>', 'center', 'top:120px;');
+  // ch3
+  var monT = E('<span class="d t-m"><img src="' + flag('fr') + '" style="height:44px;border-radius:5px;vertical-align:-6px;margin-inline-end:14px">سان مالو · مارس <span class="k">2026</span></span>', 'center', 'top:100px;');
+  var monA = E('<span class="tag gold" style="font-size:32px"><span class="k">21</span> مارس · <span class="k">12.29</span> م</span>', 'lbl'), monB = E('<span class="tag teal" style="font-size:32px"><span class="k">13</span> مارس · <span class="k">2.50</span> م</span>', 'lbl');
+  var spT1 = E('<div style="text-align:center"><div class="d" style="font-size:44px;color:#fde68a">على خط واحد</div><div class="d" style="font-size:30px;color:#cbd5e1">البدر والمحاق · مدّ كبير</div></div>', '', 'right:200px;top:700px;');
+  var spT2 = E('<div style="text-align:center"><div class="d" style="font-size:44px;color:#2dd4bf">بزاوية قائمة</div><div class="d" style="font-size:30px;color:#cbd5e1">التربيع · مدّ صغير</div></div>', '', 'left:250px;top:700px;');
+  var eqT = E('<div style="text-align:center"><div class="d t-m">الاعتدال</div><div class="d" style="font-size:36px;color:#fde68a">الشمس فوق خط الاستواء</div><div class="d" style="font-size:30px;color:#cbd5e1;margin-top:6px">مارس · سبتمبر</div></div>', '', 'right:130px;top:380px;');
+  var decT = E('<div class="card" style="text-align:center;padding:18px 30px"><div class="d" style="font-size:34px;color:#fff">شهر أكبر مدّ في <span class="k">2026</span></div><div style="display:flex;gap:16px;justify-content:center;margin-top:10px;direction:rtl"><span class="tag gold" style="font-size:26px">ديسمبر</span><span class="tag" style="font-size:26px;opacity:.7">باقي الأشهر</span></div></div>', '', 'right:60px;top:120px;');
+  var decN = E('<div style="text-align:center"><div style="direction:ltr"><span class="k" id="decn" style="font-size:180px;font-weight:800;color:#fde68a;text-shadow:0 0 40px rgba(253,230,138,.4)">0</span><span class="k" style="font-size:80px;color:#9fb3c8"> / 163</span></div><div class="d" style="font-size:40px;color:#fff">ميناءً عربياً: أكبر مدّ في السنة</div></div>', '', 'right:140px;top:300px;');
+  var decDate = E('<div class="card" style="text-align:center;border-color:#fde68a"><div class="d" style="font-size:36px;color:#cbd5e1">القادم</div><div class="d" style="font-size:80px;color:#fff;line-height:1.2"><span class="k">22</span> – <span class="k">28</span> ديسمبر</div></div>', '', 'right:200px;top:640px;');
+  // ch4
+  var ARAB = D.all.filter(function (p) { return !p.world; });
+  var arabTop = bars(['kuwait-city', 'umm-qasr', 'moroni', 'salmiya', 'mutsamudu', 'failaka', 'casablanca'], 0, 1229, 160);
+  var arabScale = E('<span class="tag" style="font-size:24px">نفس مقياس سان مالو (<span class="k">12.3</span> م)</span>', '', 'right:150px;top:110px;');
+  var medBars = bars(['kuwait-city', 'gabes', 'beirut', 'tunis', 'alexandria', 'algiers', 'tobruk', 'derna'], 0, 427, 150);
+  var medScale = E('<span class="tag" style="font-size:24px">المقياس: الكويت = <span class="k">4.27</span> م</span>', '', 'right:150px;top:100px;');
+  var gib = E('<div style="text-align:center"><span class="tag gold" style="font-size:30px">مضيق جبل طارق · <span class="k">14</span> كم</span><div style="font-size:40px;color:#fde68a;line-height:1">▼</div></div>', 'lbl');
+  var medT = E('<span class="d t-m">بحر <span class="lagoon">شبه مغلق</span></span>', 'center', 'top:110px;');
+  var rsT = E('<span class="d t-m">البحر الأحمر: <span class="sand">لوح يتأرجح</span></span>', 'center', 'top:100px;');
+  var rsN = E('', 'lbl tag', 'font-size:28px'), rsS = E('', 'lbl tag', 'font-size:28px');
+  var rsMid = E('<span class="tag teal" style="font-size:26px">الوسط لا يكاد يتحرك</span>', 'lbl');
+  // ch5
+  var twT = E('<span class="d t-m">قاعدة <span class="sand">الأجزاء الاثني عشر</span></span>', 'center', 'top:100px;');
+  var twH = [1, 2, 3, 3, 2, 1].map(function (n, i) { return E('<div style="text-align:center"><div class="k" style="font-size:34px;font-weight:800;color:#fde68a">' + n + '/12</div><div class="d" style="font-size:22px;color:#cbd5e1">ساعة <span class="k">' + (i + 1) + '</span></div></div>', 'lbl'); });
+  var twSM = E('<div class="card" style="text-align:center;border-color:#fb7185"><div class="d" style="font-size:34px;color:#cbd5e1">سان مالو · الساعة الثالثة</div><div class="k" style="font-size:110px;font-weight:800;color:#fff;line-height:1.1">+3.07 m</div><div class="d" style="font-size:44px;color:#fb7185"><span class="k">5</span> سم كل دقيقة</div></div>', '', 'right:120px;top:150px;');
+  var mudT = E('<span class="d t-m"><img src="' + flag('kw') + '" style="height:44px;border-radius:5px;vertical-align:-6px;margin-inline-end:14px">الكويت · يوم كبير</span>', 'center', 'top:100px;');
+  var mudA = E('<span class="tag gold" style="font-size:30px">الماء <span class="k">+1.07</span> م في ساعة</span>', ''), mudB = E('<span class="tag coral" style="font-size:30px">حافة الماء تتقدّم <span class="k">~50</span> م</span>', '');
+  var mudNote = E('<span class="tag" style="font-size:22px">مثال: شاطئ ميله <span class="k">2%</span> · الرسم غير مقيس</span>', '', 'right:120px;top:880px;');
+  var lindT = E('<span class="tag" style="font-size:30px">جزيرة ليندسفارن · إنجلترا</span>', 'center', 'top:100px;');
+  var lindS = E('<span class="pill d" style="background:rgba(190,18,60,.9);font-size:38px">الطريق يغرق مرتين كل يوم</span>', '', 'right:120px;top:780px;');
+  var boreT = E('<span class="tag" style="font-size:30px">موجة المدّ · نهر تشيانتانغ · الصين</span>', 'center', 'top:66px;');
+  var foodT = E('<div class="d t-l" style="text-align:center">ماءٌ يتحرّك<br><span class="lagoon">= طعامٌ يتحرّك</span></div>', '', 'right:130px;top:230px;');
+  var foodC = E('<div class="card" style="padding:18px 28px"><div class="d" style="font-size:28px;color:#cbd5e1;margin-bottom:10px">قوة التيار في ساعات المدّ الست</div><div id="foodBars" style="display:flex;gap:12px;align-items:flex-end;height:150px;direction:rtl"></div></div>', '', 'right:130px;top:560px;');
+  $('foodBars') || 0;
+  var medW = E('<div style="text-align:center"><div class="d t-l">المدّ <span class="k">سنتيمترات</span>؟</div><div class="d t-l sand">الريح والموج أهم</div></div>', 'center', 'top:260px;');
+  // site + end
+  var phones = ['saint-malo', 'kuwait', 'derna'].map(function (n) { var e = E('<div class="phone"><div style="background-image:url(' + BASE + 'site/' + n + '.png)"></div></div>', '', 'position:absolute;'); return e; });
+  var url = E('<span class="pill d" style="font-size:52px;direction:ltr"><span class="k">arabtides.com</span></span>', 'center', 'top:872px;');
+  var urlN = E('<span class="tag" style="font-size:28px"><span class="k">163</span> ميناءً عربياً · <span class="k">224</span> مكاناً حول العالم</span>', 'center', 'top:38px;');
+  var endT = E('<div style="text-align:center"><div class="d t-l">اكتب اسم ميناءك</div><div class="d" style="font-size:48px;color:#cbd5e1">وكم يرتفع البحر عندكم؟</div></div>', '', 'right:130px;top:250px;');
+  var endD = E('<div class="card" style="text-align:center;border-color:#fde68a"><div class="d" style="font-size:34px;color:#cbd5e1">الخليج العربي</div><div class="d" style="font-size:54px;color:#fde68a">أكبر مدّ في السنة: أواخر ديسمبر</div></div>', '', 'right:130px;top:520px;');
+  var endSub = E('<div style="display:flex;gap:20px;direction:rtl"><span class="pill d">اشترك في القناة</span><span class="pill dark d">شارك الحلقة</span></div>', '', 'right:130px;top:760px;');
+
+  // ---------- SVG helpers ----------
+  function man(x, y, h, c) { // a person standing at (x, y = feet), height h px
+    c = c || '#e2e8f0'; var s = h / 175;
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')" fill="' + c + '" stroke="' + c + '" stroke-linecap="round"><circle cx="0" cy="-160" r="14"/><path d="M0 -144 L0 -80" stroke-width="22"/><path d="M-5 -80 L-10 0 M5 -80 L10 0" stroke-width="13"/><path d="M0 -130 L28 -96" stroke-width="10"/><path d="M26 -100 L70 -175" stroke-width="3"/></g>';
+  }
+  function wavePath(x0, x1, y, amp, k, ph, bottom) {
+    var d = 'M' + x0 + ' ' + bottom + ' L' + x0 + ' ' + (y + amp * Math.sin(ph));
+    for (var x = x0; x <= x1; x += 8) d += ' L' + x + ' ' + (y + amp * Math.sin(k * (x - x0) + ph)).toFixed(1);
+    return d + ' L' + x1 + ' ' + bottom + ' Z';
+  }
+  var DEFS = '<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".85"/><stop offset="1" stop-color="#0c4a6e" stop-opacity=".95"/></linearGradient>' +
+    '<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a16207"/><stop offset="1" stop-color="#422006"/></linearGradient>' +
+    '<radialGradient id="mg"><stop offset="0" stop-color="#fffbe8"/><stop offset=".7" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></radialGradient>' +
+    '<radialGradient id="sg"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>' +
+    '<marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2dd4bf"/></marker></defs>';
+
+  // ---------- scenes ----------
+  var S = [];
+  var CAM = {
+    world: { lat: 22, lon: 15, d: 420 }, worldW: { lat: 20, lon: -20, d: 440 }, asia: { lat: 25, lon: 100, d: 420 },
+    channel: { lat: 54, lon: -1.5, d: 260, tilt: 30, look: 0.8 }, europe: { lat: 53, lon: -2, d: 290, tilt: 24, look: 0.75 },
+    derna: { lat: 32.8, lon: 22.6, d: 165, tilt: 9, look: 0.9 }, arab: { lat: 24, lon: 28, d: 300, tilt: 6, look: 0.55 },
+    gulf: { lat: 27.5, lon: 50.5, d: 175, tilt: 10, look: 0.9 }, morocco: { lat: 30, lon: -2, d: 230, tilt: 8, look: 0.8 },
+    med: { lat: 36, lon: 14, d: 230, tilt: 10, look: 0.8 }, gabes: { lat: 34.2, lon: 10.4, d: 160, tilt: 8, look: 0.92 },
+    red: { lat: 21, lon: 38.5, d: 190, tilt: 6, look: 0.9 }, gulfOman: { lat: 24, lon: 52, d: 260, tilt: 8, look: 0.75 }
+  };
+  var spin = function (c, lt, rate) { return { lat: c.lat, lon: c.lon + lt * (rate || 2), d: c.d, tilt: c.tilt, look: c.look }; };
+
+  S[0] = function (lt, L, p) { // Fundy: tide in → tide out wipe
+    return Promise.all([load(BASE + 'img/fundy-in.jpg'), load(BASE + 'img/fundy-out.jpg')]).then(function (ims) {
+      fx.clearRect(0, 0, W, H); var z = lerp(1.04, 1.12, p), w = sm(1.6, 3.4, lt);
+      cover(ims[0], z, 0, 0); fx.save(); fx.beginPath(); fx.rect(W * (1 - w), 0, W * w, H); fx.clip(); cover(ims[1], z, 0, 0); fx.restore();
+      if (w > 0 && w < 1) { fx.fillStyle = '#fde68a'; fx.fillRect(W * (1 - w) - 3, 0, 6, H); }
+      grade();
+      pop(tIn, lt, 0.3, 1.8); pop(tOut, lt, 3.0);
+    });
+  };
+  var tIn = E('<span class="pill d">مدّ</span>', '', 'right:120px;top:120px;'), tOut = E('<span class="pill d sandp">جزر</span>', '', 'left:120px;top:120px;');
+  S[1] = function (lt, L, p) { return photo('halls-harbour', lerp(1.05, 1.18, eio(p)), lerp(0, -60, p), lerp(-30, 10, p)).then(function () { pop(hallsT, lt, 0.6); }); };
+  var hallsT = E('<span class="tag" style="font-size:30px">هولز هاربر · خليج فندي · كندا</span>', '', 'right:90px;top:110px;');
+  S[2] = function (lt, L, p) {
+    camAt(camMix(CAM.worldW, CAM.derna, eio(sm(0, L * 0.8, lt)))); globe(); spikes(function (q) { return q.id === 'derna' ? q.max : null; }, 1);
+    pin(iDerna, 'derna', lt, L * 0.6);
+  };
+  S[3] = function (lt, L, p) { // two gauges on one scale
+    var px = 52, base = 880, g1 = eio(sm(0.4, 3.6, lt)) * 1229, g2 = eio(sm(0.4, 1.2, lt)) * 9;
+    var cols = [[1180, g1], [740, g2]], s = DEFS;
+    cols.forEach(function (c) {
+      var x = c[0], h = c[1] / 100 * px;
+      s += '<rect x="' + (x - 90) + '" y="' + (base - 12.6 * px) + '" width="180" height="' + 12.6 * px + '" rx="16" fill="rgba(200,230,255,.06)" stroke="rgba(255,255,255,.35)" stroke-width="3"/>';
+      s += '<rect x="' + (x - 86) + '" y="' + (base - h) + '" width="172" height="' + Math.max(h, 1.5) + '" fill="url(#wg)"/>';
+      s += '<line x1="' + (x - 100) + '" x2="' + (x + 100) + '" y1="' + (base - h) + '" y2="' + (base - h) + '" stroke="#fde68a" stroke-width="3"/>';
+    });
+    for (var mm = 0; mm <= 12; mm += 2) s += '<text x="1300" y="' + (base - mm * px + 9) + '" fill="rgba(255,255,255,.5)" font-size="24" font-family="Inter" text-anchor="start">' + mm + ' m</text>';
+    s += man(940, base, 1.75 * px);
+    s += '<line x1="560" x2="1360" y1="' + base + '" y2="' + base + '" stroke="rgba(255,255,255,.4)" stroke-width="3"/>';
+    svg.innerHTML = s;
+    gaugeT1.style.left = '1180px'; gaugeT1.style.top = (base + 70) + 'px'; gaugeT2.style.left = '740px'; gaugeT2.style.top = (base + 70) + 'px';
+    pop(gaugeT1, lt, 0.2); pop(gaugeT2, lt, 0.2);
+    gaugeV1.style.left = '1180px'; gaugeV1.style.top = (base - g1 / 100 * px - 14) + 'px'; $('gv1').textContent = (g1 / 100).toFixed(2); pop(gaugeV1, lt, 0.4);
+    gaugeV2.style.left = '740px'; gaugeV2.style.top = (base - 30) + 'px'; pop(gaugeV2, lt, 1.0);
+    pop(gaugeQ, lt, 3.4); gaugeQ.style.left = '520px'; gaugeQ.style.top = '260px';
+  };
+  S[4] = function (lt, L, p) {
+    camAt(spin(CAM.world, lt, 3)); cam.setViewOffset(W, H, 260, 0, W, H); globe();
+    var n = Math.round(eout(sm(0.3, L * 0.7, lt)) * 387), k = 0;
+    spikes(function (q, i) { return i < n ? q.max : null; }, 1);
+    $('cnt').textContent = n; pop(cnt, lt, 0.2);
+  };
+  S[5] = function (lt, L, p) {
+    return footage('waves', p * 0.9, { filter: 'blur(2px) brightness(.45) saturate(.85)', tint: 'rgba(10,40,90,.45)' }).then(function () { pop(title1, lt, 0.2); pop(titleCh, lt, 1.2); });
+  };
+  function chapter(n, t, lt, L) {
+    camAt(spin({ lat: 15, lon: 20 + n * 60, d: 330 }, lt, 4)); globe({ dim: 0.45 }); spikes(null, 1);
+    $('chN').innerHTML = 'الفصل <span class="k">' + n + '</span>'; $('chT').innerHTML = t; pop(chCard, lt, 0.1);
+  }
+  S[6] = function (lt, L) { chapter(1, 'الأرقام', lt, L); };
+  S[7] = function (lt, L, p) {
+    camAt(spin(CAM.world, lt, 2.5)); globe();
+    spikes(function (q, i) { return q.max; }, eout(sm(0.3, 3.0, lt))); pop(legend, lt, 1.5);
+  };
+  S[8] = function (lt, L, p) {
+    camAt(camMix(spin(CAM.world, 6, 2.5), CAM.europe, eio(sm(0, L * 0.75, lt)))); globe(); spikes(null, 1); pop(legend, lt, 0, L * 0.5);
+    ['saint-malo', 'calais', 'dover', 'brest'].forEach(function (id, i) { pin(L1[id], id, lt, L * 0.7 + i * 0.2); });
+  };
+  S[9] = function (lt, L, p) {
+    return photo('stmalo-sillon', lerp(1.04, 1.14, p), lerp(20, -40, p), 0, 'contrast(1.05) brightness(.62) saturate(.9)', 'rgba(10,40,90,.35)').then(function () {
+      pop(smBig, lt, 0.3); $('smv').textContent = (eout(sm(0.5, 3.0, lt)) * 12.29).toFixed(2);
+    });
+  };
+  S[10] = function (lt, L, p) {
+    camAt(spin({ lat: 35, lon: 40, d: 470 }, lt, 3)); globe({ dim: 0.35 }); spikes(null, 1);
+    barsAnim(top10, lt, 0.2, 0.25, lt < 1.5 ? [0] : lt < 3.0 ? [1] : [2, 3], false);
+  };
+  S[11] = function (lt, L, p) {
+    camAt(spin({ lat: 35, lon: 40 + REAL_LEN(10) * 3, d: 470 }, lt, 3)); globe({ dim: 0.35 }); spikes(null, 1);
+    barsAnim(top10, lt, -20, 0, [4, 5, 6, 7, 8, 9].slice(0, 1 + Math.floor(lt / (L / 6))), false);
+  };
+  S[12] = function (lt, L, p) {
+    camAt(spin(CAM.channel, lt, 0.4)); cam.setViewOffset(W, H, 300, 0, W, H); globe(); spikes(function (q) { return q.world && q.lat > 47 && q.lat < 52 && q.lon > -6 && q.lon < 3 || TOP10.indexOf(q.id) >= 0 ? q.max : q.max; }, 1,
+      function (q) { return ['saint-malo', 'calais', 'dover', 'brighton', 'cherbourg', 'brest'].indexOf(q.id) >= 0 ? rampC(q.max) : [0.25, 0.35, 0.45]; });
+    pop(chan, lt, 0.3, undefined, '');
+  };
+  S[13] = function (lt, L, p) { return photo('burntcoat', lerp(1.05, 1.15, p), lerp(-30, 30, p), 0, 'contrast(1.05) brightness(.7)').then(function () { pop(fundy, lt, 0.5); pop(fundyNote, lt, 2.0); }); };
+  S[14] = function (lt, L, p) { // building and water
+    var px = 42, base = 900, x0 = 700, bw = 300, lvl = eio(sm(0.5, L * 0.6, lt)) * 16, s = DEFS;
+    s += '<rect x="0" y="0" width="1920" height="1080" fill="#061a30"/>';
+    s += '<rect x="' + x0 + '" y="' + (base - 16 * px) + '" width="' + bw + '" height="' + 16 * px + '" fill="#1e293b" stroke="#475569" stroke-width="3"/>';
+    for (var f = 0; f < 5; f++) for (var w = 0; w < 4; w++) s += '<rect x="' + (x0 + 26 + w * 70) + '" y="' + (base - (f + 1) * 3.2 * px + 30) + '" width="40" height="64" rx="4" fill="' + ((f + w) % 3 ? '#fde68a' : '#334155') + '" opacity=".8"/>';
+    s += '<rect x="300" y="' + (base - lvl * px) + '" width="1100" height="' + lvl * px + '" fill="url(#wg)" opacity=".75"/>';
+    s += '<path d="' + wavePath(300, 1400, base - lvl * px, 5, 0.03, lt * 3, base - lvl * px + 10) + '" fill="#67e8f9" opacity=".5"/>';
+    s += man(1080, base, 1.75 * px);
+    s += '<line x1="300" x2="1400" y1="' + base + '" y2="' + base + '" stroke="#94a3b8" stroke-width="3"/>';
+    [1600, 1229, 427, 9].forEach(function (cm, i) { var y = base - cm / 100 * px; s += '<line x1="1010" x2="1430" y1="' + y + '" y2="' + y + '" stroke="' + ['#fde68a', '#fb7185', '#2dd4bf', '#9fb3c8'][i] + '" stroke-width="3" stroke-dasharray="10 8"/>'; bMarks[i].style.left = '1450px'; bMarks[i].style.top = (y - 26) + 'px'; pop(bMarks[i], lt, 1.0 + i * 0.5, undefined, ''); });
+    svg.innerHTML = s; pop(bLbl, lt, 0.3, undefined, '');
+  };
+  S[15] = function (lt, L) { chapter(2, 'لماذا هنا؟', lt, L); };
+  function bulgeScene(lt, L, ex) {
+    G.earth.visible = G.halo.visible = G.stars.visible = G.moon.visible = G.bulge.visible = true; G.spk.visible = G.dots.visible = false; G.sun.visible = G.equator.visible = false;
+    G.earthMat.uniforms.sunMode.value = 1; G.earthMat.uniforms.dim.value = 1;
+    var md = new T.Vector3(1, 0, 0); G.moon.position.copy(md.clone().multiplyScalar(330)); G.moon.rotation.y = -Math.PI / 2;
+    G.earthMat.uniforms.L.value.set(0.2, 0.3, 1); G.sunL.position.set(200, 300, 1000);
+    G.bulge.scale.set(1 + ex, 1 - ex * 0.35, 1 - ex * 0.35); G.earth.rotation.y = lt * 0.05;
+    cam.position.set(150, 140, 560); cam.lookAt(new T.Vector3(150, 0, 0)); cam.updateMatrixWorld();
+  }
+  S[16] = function (lt, L, p) { bulgeScene(lt, L, 0.03 + 0.17 * eout(sm(0.6, 3, lt))); pop(bulgeT, lt, 0.2); pop(bulgeNote, lt, 1.5); };
+  S[17] = function (lt, L, p) { bulgeScene(lt + 6, L, lerp(0.2, 0.012, eio(sm(0.4, 2.4, lt)))); G.bulge.material.uniforms.o.value = 1; pop(bulgeReal, lt, 1.2); };
+  S[18] = function (lt, L, p) { return footage('lowtide', 0.2 + p * 0.6, { filter: 'brightness(.55) saturate(.9)' }).then(function () { pop(shape, lt, 0.3); }); };
+  S[19] = function (lt, L, p) { // funnel: top view + side view
+    var s = DEFS + '<rect width="1920" height="1080" fill="#04142a"/>', x0 = 300, x1 = 1620, cy = 430;
+    var wid = function (x) { var t = (x - x0) / (x1 - x0); return lerp(260, 40, Math.pow(t, 1.2)); };
+    var top = 'M' + x0 + ' ' + (cy - wid(x0)), bot = '';
+    for (var x = x0; x <= x1; x += 20) top += ' L' + x + ' ' + (cy - wid(x)).toFixed(1);
+    for (x = x1; x >= x0; x -= 20) top += ' L' + x + ' ' + (cy + wid(x)).toFixed(1);
+    s += '<path d="' + top + ' Z" fill="#0e4a6e" stroke="#7dd3fc" stroke-width="3"/>';
+    // crests moving right
+    for (var c = 0; c < 6; c++) { var cx = x0 + ((lt * 160 + c * 230) % (x1 - x0)), a = Math.sqrt(260 / wid(cx)); s += '<line x1="' + cx + '" x2="' + cx + '" y1="' + (cy - wid(cx) + 6) + '" y2="' + (cy + wid(cx) - 6) + '" stroke="#e0f2fe" stroke-width="' + (2 + a * 2.5) + '" opacity="' + clamp(0.3 + a * 0.25) + '"/>'; }
+    // side view: envelope grows with Green's law
+    var sy = 830, sd = 'M' + x0 + ' 1000';
+    for (x = x0; x <= x1; x += 6) { var amp = 22 * Math.sqrt(260 / wid(x)) * Math.pow(1 + 1.5 * (x - x0) / (x1 - x0), 0.25); sd += ' L' + x + ' ' + (sy - amp * Math.sin(0.018 * x - lt * 3)).toFixed(1); }
+    s += '<path d="' + sd + ' L' + x1 + ' 1000 Z" fill="url(#wg)"/>';
+    s += '<path d="M' + x0 + ' 1000 L' + x0 + ' 960 Q 1200 940 ' + x1 + ' 880 L' + x1 + ' 1000 Z" fill="url(#sand)"/>';
+    s += '<text x="' + (x0 + 10) + '" y="720" fill="#9fb3c8" font-size="26" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="start">منظر جانبي</text>';
+    svg.innerHTML = s;
+    funA.style.left = (x0 + 40) + 'px'; funA.style.top = (cy + 290) + 'px'; funB.style.left = (x1 - 240) + 'px'; funB.style.top = (cy + 80) + 'px';
+    pop(funT, lt, 0.2); pop(funA, lt, 0.8, undefined, ''); pop(funB, lt, 2.0, undefined, '');
+  };
+  S[20] = function (lt, L, p) {
+    camAt(spin({ lat: 48.2, lon: -3.0, d: 215, tilt: 16, look: 0.86 }, lt, 0.3)); globe(); spikes(function (q) { return q.world && q.lat > 47 && q.lat < 52 && q.lon > -6 && q.lon < 3 ? q.max : null; }, 1);
+    var a = proj(ll(49.6, -6.8, RE)), b = proj(ll(50.2, -1.5, RE)), c = proj(ll(48.9, -2.0, RE)), g = eout(sm(0.5, 2.5, lt));
+    var bx = lerp(a.x, b.x, g), by = lerp(a.y, b.y, g);
+    svg.innerHTML = DEFS + '<path d="M' + a.x + ' ' + a.y + ' Q ' + (a.x + b.x) / 2 + ' ' + (Math.min(a.y, b.y) - 40) + ' ' + bx + ' ' + by + '" fill="none" stroke="#2dd4bf" stroke-width="10" stroke-linecap="round" marker-end="url(#ar)" opacity="' + sm(0.4, 0.8, lt) + '"/>' +
+      '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + (60 + 10 * Math.sin(lt * 4)) + '" fill="none" stroke="#fde68a" stroke-width="5" opacity="' + sm(2.5, 3.0, lt) + '"/>';
+    chArrow.style.left = a.x + 'px'; chArrow.style.top = (a.y - 30) + 'px'; pop(chArrow, lt, 0.6);
+    chBay.style.left = c.x + 'px'; chBay.style.top = (c.y + 140) + 'px'; pop(chBay, lt, 2.8);
+  };
+  function basin(lt, A, period) {
+    var s = DEFS + '<rect width="1920" height="1080" fill="#04142a"/>', x0 = 460, x1 = 1460, yb = 760, yw = 560;
+    var tilt = A * Math.sin(2 * Math.PI * lt / period), d = 'M' + x0 + ' ' + yb;
+    for (var x = x0; x <= x1; x += 10) { var u = (x - x0) / (x1 - x0) - 0.5; d += ' L' + x + ' ' + (yw - tilt * Math.sin(Math.PI * u) * 2).toFixed(1); }
+    s += '<path d="' + d + ' L' + x1 + ' ' + yb + ' Z" fill="url(#wg)"/>';
+    s += '<path d="M' + (x0 - 14) + ' 380 L' + (x0 - 14) + ' ' + (yb + 14) + ' L' + (x1 + 14) + ' ' + (yb + 14) + ' L' + (x1 + 14) + ' 380" fill="none" stroke="#cbd5e1" stroke-width="12" stroke-linejoin="round"/>';
+    return s;
+  }
+  S[21] = function (lt, L, p) { // random shaking: small, messy
+    var A = 14 * Math.sin(lt * 5.3) + 9 * Math.sin(lt * 8.1), s = basin(lt, 0, 1);
+    s = basin(0, 0, 1); var x0 = 460, x1 = 1460, d = 'M' + x0 + ' 760';
+    for (var x = x0; x <= x1; x += 10) { var u = (x - x0) / (x1 - x0); d += ' L' + x + ' ' + (560 - A * Math.sin(Math.PI * (u - 0.5)) - 6 * Math.sin(u * 20 + lt * 9)).toFixed(1); }
+    s += '<path d="' + d + ' L' + x1 + ' 760 Z" fill="url(#wg)"/>';
+    var off = 18 * Math.sin(lt * 7);
+    s += '<path d="M' + (360 + off) + ' 560 l-70 0" stroke="#fb7185" stroke-width="10" marker-end="url(#ar)"/>';
+    svg.innerHTML = s; pop(resT, lt, 0.2); pop(resA, lt, 1.2);
+  };
+  S[22] = function (lt, L, p) { // resonant pushing: amplitude grows
+    var per = 1.6, A = lerp(10, 120, sm(0, L * 0.85, lt)), s = basin(lt, A, per);
+    var push = Math.max(0, Math.sin(2 * Math.PI * lt / per)); s += '<path d="M' + (300 - push * 40) + ' 560 l60 0" stroke="#fde68a" stroke-width="12" marker-end="url(#ar)" opacity="' + (0.3 + push * 0.7) + '"/>';
+    // swing on the right
+    var ang = A / 120 * 0.7 * Math.sin(2 * Math.PI * lt / per), sx = 1700, sy = 300, r = 220;
+    s += '<line x1="' + (sx - 80) + '" x2="' + (sx + 80) + '" y1="' + sy + '" y2="' + sy + '" stroke="#94a3b8" stroke-width="8"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + (sx + r * Math.sin(ang)) + '" y2="' + (sy + r * Math.cos(ang)) + '" stroke="#cbd5e1" stroke-width="4"/>' +
+      '<rect x="' + (sx + r * Math.sin(ang) - 30) + '" y="' + (sy + r * Math.cos(ang)) + '" width="60" height="12" rx="4" fill="#fde68a"/>';
+    svg.innerHTML = s; pop(resT, lt, 0); pop(resB, lt, 0.8);
+  };
+  S[23] = function (lt, L, p) { // two rhythms
+    var s = DEFS + '<rect width="1920" height="1080" fill="#04142a"/>', x0 = 260, x1 = 1660, hrs = 40, px = (x1 - x0) / hrs, g = sm(0.3, L * 0.7, lt);
+    for (var h = 0; h <= hrs; h += 6) s += '<line x1="' + (x0 + h * px) + '" x2="' + (x0 + h * px) + '" y1="300" y2="860" stroke="rgba(255,255,255,.08)"/><text x="' + (x0 + h * px) + '" y="900" fill="rgba(255,255,255,.5)" font-size="24" font-family="Inter" text-anchor="middle">' + h + ' h</text>';
+    [[12.42, 440, '#2dd4bf'], [13.3, 700, '#fde68a']].forEach(function (w) {
+      var d = ''; for (var t = 0; t <= hrs * g; t += 0.1) d += (t ? ' L' : 'M') + (x0 + t * px).toFixed(1) + ' ' + (w[1] - 90 * Math.cos(2 * Math.PI * t / w[0])).toFixed(1);
+      s += '<path d="' + d + '" fill="none" stroke="' + w[2] + '" stroke-width="6"/>';
+      for (var k = 0; k * w[0] <= hrs * g; k++) s += '<circle cx="' + (x0 + k * w[0] * px) + '" cy="' + (w[1] - 90) + '" r="10" fill="' + w[2] + '"/>';
+    });
+    svg.innerHTML = s;
+    rhyA.style.left = (x0) + 'px'; rhyA.style.top = '300px'; rhyB.style.left = x0 + 'px'; rhyB.style.top = '560px';
+    pop(rhyT, lt, 0.2); pop(rhyA, lt, 0.6, undefined, ''); pop(rhyB, lt, 1.6, undefined, '');
+  };
+  S[24] = function (lt, L, p) { return footage('msm', p, { framed: 800, fy: 130, fx: 240, filter: 'contrast(1.15) saturate(1.1) brightness(1.05)' }).then(function () { pop(msmT, lt, 0.2); pop(msmL, lt, 1.5, undefined, ''); }); };
+  S[25] = function (lt, L, p) { return photo('msm-low', lerp(1.04, 1.16, p), lerp(-20, 40, p), lerp(-20, 0, p)).then(function () { pop(walk, lt, 0.8); }); };
+  S[26] = function (lt, L) { chapter(3, 'ليس كلّ يوم مثل الآخر', lt, L); };
+  var PH = {}; [[0, 'new'], [7.38, 'q'], [14.77, 'full'], [22.15, 'q'], [29.53, 'new']].forEach(function (x) { var best = -1, bd = 9; D.smMonth.forEach(function (d, i) { var dd = Math.abs(d.age - x[0]); if (dd < bd) { bd = dd; best = i; } }); if (bd < 0.75) PH[best] = x[1]; });
+  function month(lt, L, hl) {
+    var s = DEFS + '<rect width="1920" height="1080" fill="#04142a"/>', mo = D.smMonth, x0 = 1700, bw = 44, base = 860, px = 0.42, g = eout(sm(0.2, 2.2, lt));
+    mo.forEach(function (d, i) {
+      var x = x0 - i * 48, h = d.r * px * g, big = d.d === '2026-03-21', small = d.d === '2026-03-13';
+      var c = hl && big ? '#fde68a' : hl && small ? '#2dd4bf' : 'rgba(125,211,252,' + (hl ? .45 : .85) + ')';
+      s += '<rect x="' + (x - bw) + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + c + '"/>';
+      if (i % 2 === 0 || big || small) s += '<text x="' + (x - bw / 2) + '" y="' + (base + 34) + '" fill="rgba(255,255,255,' + (big || small ? .95 : .5) + ')" font-size="22" font-family="Inter" text-anchor="middle">' + (+d.d.slice(8)) + (d.d.slice(5, 7) === '04' ? '/4' : '') + '</text>';
+      var ph = PH[i] || '';
+      if (ph) s += '<circle cx="' + (x - bw / 2) + '" cy="200" r="24" fill="' + (ph === 'full' ? 'url(#mg)' : ph === 'new' ? '#0f172a' : '#64748b') + '" stroke="#cbd5e1" stroke-width="2"/><text x="' + (x - bw / 2) + '" y="252" fill="#cbd5e1" font-size="22" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="middle">' + (ph === 'full' ? 'بدر' : ph === 'new' ? 'محاق' : 'تربيع') + '</text>';
+    });
+    svg.innerHTML = s;
+    var ib = mo.findIndex(function (d) { return d.d === '2026-03-21'; }), isml = mo.findIndex(function (d) { return d.d === '2026-03-13'; });
+    monA.style.left = (x0 - ib * 48 - bw / 2) + 'px'; monA.style.top = (base - mo[ib].r * px * g - 14) + 'px';
+    monB.style.left = (x0 - isml * 48 - bw / 2) + 'px'; monB.style.top = (base - mo[isml].r * px * g - 14) + 'px';
+  }
+  S[27] = function (lt, L, p) { month(lt, L, false); pop(monT, lt, 0.1); };
+  S[28] = function (lt, L, p) { month(9, L, true); pop(monT, lt, -1); pop(monA, lt, 0.3); pop(monB, lt, 1.8); };
+  S[29] = function (lt, L, p) { // spring vs neap diagrams
+    var s = DEFS + '<rect width="1920" height="1080" fill="#04142a"/>', g = sm(0.3, 1.2, lt), r = 95;
+    function panel(cx, aligned, o) {
+      var t = '<g opacity="' + o + '"><circle cx="' + (cx + 330) + '" cy="440" r="60" fill="url(#sg)"/>';
+      var ex = aligned ? 1.55 : 1.18, ang = aligned ? 0 : 90;
+      t += '<ellipse cx="' + cx + '" cy="440" rx="' + r * ex + '" ry="' + r / Math.sqrt(ex) + '" fill="rgba(34,211,238,.35)" stroke="#22d3ee" stroke-width="3" transform="rotate(' + ang + ' ' + cx + ' 440)"/>';
+      t += '<circle cx="' + cx + '" cy="440" r="' + r * 0.8 + '" fill="#1d4ed8"/><circle cx="' + cx + '" cy="440" r="' + r * 0.8 + '" fill="none" stroke="#93c5fd" stroke-width="2"/>';
+      var mx = aligned ? cx - 230 : cx, my = aligned ? 440 : 440 - 200;
+      t += '<circle cx="' + mx + '" cy="' + my + '" r="26" fill="url(#mg)"/></g>';
+      return t;
+    }
+    s += panel(1350, true, g) + panel(560, false, sm(1.8, 2.6, lt));
+    svg.innerHTML = s; pop(spT1, lt, 0.6, undefined, ''); pop(spT2, lt, 2.2, undefined, '');
+  };
+  S[30] = function (lt, L, p) { // equinox: sun over the equator
+    camAt({ lat: 12, lon: 10 + lt * 3, d: 400 }); globe({ sunMode: 1, spikes: false });
+    var sunDir = ll(0, 10 + 70 + lt * 3, 1).normalize(); G.earthMat.uniforms.L.value.copy(sunDir);
+    G.sun.visible = true; G.sun.position.copy(sunDir.clone().multiplyScalar(900)); G.equator.visible = true;
+    pop(eqT, lt, 0.5, undefined, '');
+  };
+  S[31] = function (lt, L, p) { // month of the peak, Gulf in December
+    camAt(camMix({ lat: 22, lon: 20, d: 420 }, CAM.gulfOman, eio(sm(0, L * 0.8, lt)))); globe();
+    spikes(null, 1, function (q) { var dec = q.at.slice(5, 7) === '12'; return dec ? [0.99, 0.9, 0.54] : [0.3, 0.38, 0.5]; });
+    pop(decT, lt, 0.6, undefined, '');
+  };
+  S[32] = function (lt, L, p) {
+    camAt(spin(CAM.gulfOman, lt, 0.4)); globe({ dim: 0.6 });
+    spikes(function (q) { return q.world ? null : q.max; }, 1, function (q) { return q.at >= '2026-12-22' && q.at <= '2026-12-28' ? [0.99, 0.9, 0.54] : [0.3, 0.38, 0.5]; });
+    $('decn').textContent = Math.round(eout(sm(0.4, 2.0, lt)) * 54); pop(decN, lt, 0.2, undefined, ''); pop(decDate, lt, 2.4, undefined, '');
+  };
+  S[33] = function (lt, L) { chapter(4, 'وأين نحن؟', lt, L); };
+  S[34] = function (lt, L, p) {
+    camAt(camMix(CAM.world, CAM.arab, eio(sm(0, L * 0.8, lt)))); globe();
+    spikes(null, 1, function (q) { return q.world ? [0.22, 0.28, 0.36] : rampC(q.max); });
+  };
+  S[35] = function (lt, L, p) { camAt(spin(CAM.arab, lt, 0.5)); globe({ dim: 0.35 }); spikes(null, 1, function (q) { return q.world ? [0.22, 0.28, 0.36] : rampC(q.max); }); pop(arabScale, lt, 0.2, undefined, ''); barsAnim(arabTop, lt, 0.3, 0.35, [0], false); };
+  S[36] = function (lt, L, p) { camAt(spin(CAM.gulf, lt, 0.3)); globe(); spikes(function (q) { return q.world ? null : q.max; }, 1); ['kuwait-city', 'umm-qasr', 'manama', 'doha', 'dubai'].forEach(function (id, i) { pin(L1[id], id, lt, 0.4 + i * 0.35); }); };
+  S[37] = function (lt, L, p) {
+    var t = eio(sm(0, L * 0.45, lt)), t2 = eio(sm(L * 0.55, L * 0.95, lt));
+    camAt(t2 > 0 ? camMix(CAM.morocco, { lat: 23.5, lon: 58.5, d: 200, tilt: 8, look: 0.85 }, t2) : camMix(CAM.arab, CAM.morocco, t)); globe(); spikes(function (q) { return q.world ? null : q.max; }, 1);
+    pin(L1['casablanca'], 'casablanca', lt, 0.8); pin(L1['agadir'], 'agadir', lt, 1.2); pin(L1['muscat'], 'muscat', lt, L * 0.8);
+  };
+  S[38] = function (lt, L, p) {
+    camAt(camMix({ lat: 23.5, lon: 58.5, d: 260 }, { lat: 37, lon: 4, d: 260, tilt: 10, look: 0.8 }, eio(sm(0, L * 0.6, lt)))); globe(); spikes(null, 1);
+    var v = proj(ll(35.95, -5.6, RE)); gib.style.left = v.x + 'px'; gib.style.top = v.y + 'px'; pop(gib, lt, L * 0.6); pop(medT, lt, L * 0.4);
+  };
+  S[39] = function (lt, L, p) { camAt(spin(CAM.med, lt, 0.4)); globe({ dim: 0.35 }); spikes(null, 1); pop(medScale, lt, 0.2, undefined, ''); barsAnim(medBars, lt, 0.3, 0.3, lt > 2.5 ? [4, 5, 7] : [0], false); };
+  S[40] = function (lt, L, p) { camAt(spin(CAM.gabes, lt, 0.2)); globe(); spikes(function (q) { return q.world ? null : q.max; }, 1); pin(L1['gabes'], 'gabes', lt, 0.6); };
+  var RS = D.all.filter(function (q) { return q.lon > 32 && q.lon < 44 && q.lat > 12.5 && q.lat < 30.5 && !(q.lon < 33.5 && q.lat > 28.2); });
+  S[41] = function (lt, L, p) {
+    camAt(spin(CAM.red, lt, 0.2)); globe(); spikes(function (q) { return RS.indexOf(q) >= 0 || ['suez'].indexOf(q.id) >= 0 ? q.max : null; }, eout(sm(0.2, 1.5, lt)));
+    pin(L1['suez'], 'suez', lt, 0.8); pin(L1['jazan'], 'jazan', lt, 2.6); pin(L1['jeddah'], 'jeddah', lt, 4.0); pin(L1['port-sudan'], 'port-sudan', lt, 4.4);
+  };
+  S[42] = function (lt, L, p) { // the real M2 seesaw, sped up: one cycle every 4 s
+    camAt(spin(CAM.red, lt + 8, 0.2)); globe();
+    var w = 2 * Math.PI * lt / 4;
+    spikes(function (q) { return RS.indexOf(q) >= 0 ? q.m2[0] * (1 + Math.cos(w - q.m2[1] * Math.PI / 180)) * 9 : null; }, 1,
+      function (q) { var v = Math.cos(w - q.m2[1] * Math.PI / 180) * q.m2[0] / 30; return v > 0 ? [lerp(0.4, 0.99, clamp(v)), lerp(0.6, 0.9, clamp(v)), 0.6] : [0.3, lerp(0.6, 0.85, clamp(-v)), lerp(0.7, 0.95, clamp(-v))]; });
+    pop(rsT, lt, 0.2); var cN = Math.cos(w - 116 * Math.PI / 180);
+    rsN.innerHTML = cN > 0 ? 'الشمال: <span class="sand">يرتفع ▲</span>' : 'الشمال: <span class="lagoon">ينخفض ▼</span>';
+    rsS.innerHTML = cN > 0 ? 'الجنوب: <span class="lagoon">ينخفض ▼</span>' : 'الجنوب: <span class="sand">يرتفع ▲</span>';
+    var vn = proj(ll(27.3, 34.0, RE + 2)), vs = proj(ll(15.2, 41.0, RE + 2)); rsN.style.left = vn.x + 'px'; rsN.style.top = (vn.y - 60) + 'px'; rsS.style.left = vs.x + 'px'; rsS.style.top = (vs.y + 80) + 'px'; pop(rsN, lt, 0.8); pop(rsS, lt, 0.8);
+    var v = proj(ll(19.9, 38.6, RE + 2)); rsMid.style.left = v.x + 'px'; rsMid.style.top = v.y + 'px'; pop(rsMid, lt, 2.0);
+  };
+  S[43] = function (lt, L) { chapter(5, 'ماذا يعني لك؟', lt, L); };
+  function twelfths(lt, L, hlHour) {
+    var s = DEFS + '<rect width="1920" height="1080" fill="#04142a"/>', base = 860, top = 300, x0 = 260, x1 = 1000;
+    var cum = [0, 1, 3, 6, 9, 11, 12], hr = clamp(lt / (L * 0.8)) * 6, k = Math.floor(hr), f = hr - k;
+    var lvl = k >= 6 ? 12 : cum[k] + (cum[k + 1] - cum[k]) * f, y = base - (base - top) * lvl / 12;
+    s += '<rect x="' + x1 + '" y="' + (top - 40) + '" width="70" height="' + (base - top + 40) + '" fill="#475569"/>';
+    for (var i = 0; i <= 12; i++) s += '<line x1="' + (x1 - 14) + '" x2="' + x1 + '" y1="' + (base - (base - top) * i / 12) + '" y2="' + (base - (base - top) * i / 12) + '" stroke="#e2e8f0" stroke-width="' + (i % 3 ? 2 : 4) + '"/>';
+    s += '<path d="' + wavePath(x0, x1, y, 5, 0.03, lt * 3, base) + '" fill="url(#wg)"/>';
+    s += '<g transform="translate(' + (x0 + 300) + ',' + (y - 6) + ')"><path d="M-110 0 L110 0 L80 40 L-80 40 Z" fill="#e2e8f0"/><rect x="-20" y="-60" width="8" height="60" fill="#cbd5e1"/><path d="M-12 -60 L50 -12 L-12 -12 Z" fill="#fde68a"/></g>';
+    s += '<line x1="' + x0 + '" x2="' + (x1 + 70) + '" y1="' + base + '" y2="' + base + '" stroke="#94a3b8" stroke-width="3"/>';
+    // hour bars
+    [1, 2, 3, 3, 2, 1].forEach(function (n, j) {
+      var bx = 1800 - j * 125, g = clamp(hr - j), h = n * 110 * g, on = hlHour !== undefined ? j === hlHour || j === 3 && hlHour === 2 : j === k;
+      s += '<rect x="' + (bx - 80) + '" y="' + (base - h) + '" width="80" height="' + h + '" rx="8" fill="' + (on ? '#fde68a' : '#2dd4bf') + '" opacity="' + (on ? 1 : .7) + '"/>';
+      twH[j].style.left = (bx - 40) + 'px'; twH[j].style.top = (base + 92) + 'px';
+    });
+    svg.innerHTML = s;
+  }
+  S[44] = function (lt, L, p) { twelfths(lt, L); pop(twT, lt, 0.1); twH.forEach(function (e, j) { pop(e, lt, 0.4 + j * (L * 0.8 / 6)); }); };
+  S[45] = function (lt, L, p) { twelfths(99, L, 2); pop(twT, lt, -1); twH.forEach(function (e) { pop(e, lt, -1); }); pop(twSM, lt, 0.4, undefined, ''); };
+  S[46] = function (lt, L, p) { // mudflat: +1.07 m in an hour moves the edge ~50 m on a 2 % slope (drawn steeper)
+    var s = DEFS + '<rect width="1920" height="1080" fill="#04142a"/>', g = eio(sm(0.5, L * 0.75, lt));
+    var gy = function (x) { return 560 + (x - 200) * 300 / 1520; }, gx = function (y) { return 200 + (y - 560) * 1520 / 300; };
+    var w0 = 800, wl = lerp(w0, 730, g), edge = gx(wl), e0 = gx(w0);
+    s += '<path d="M200 560 L1720 860 L1720 1000 L200 1000 Z" fill="url(#sand)"/>';
+    s += '<path d="M' + edge + ' ' + wl + ' L1720 ' + wl + ' L1720 1000 L' + gx(1000) + ' 1000 Z" fill="url(#wg)" opacity=".92"/>';
+    s += '<line x1="' + e0 + '" x2="' + e0 + '" y1="' + (w0 - 60) + '" y2="' + (w0 + 30) + '" stroke="#9fb3c8" stroke-width="3" stroke-dasharray="6 6"/>';
+    s += '<path d="M' + e0 + ' ' + (w0 - 90) + ' L' + (edge + 10) + ' ' + (w0 - 90) + '" stroke="#fb7185" stroke-width="6" marker-end="url(#ar)" opacity="' + sm(1, 1.6, lt) + '"/>';
+    s += man(620, gy(620) + 4, 120);
+    svg.innerHTML = s;
+    mudA.style.left = "1350px"; mudA.style.top = "440px"; mudB.style.left = (edge - 40) + 'px'; mudB.style.top = (w0 - 170) + 'px';
+    pop(mudT, lt, 0.2); pop(mudA, lt, 0.8, undefined, ''); pop(mudB, lt, 2.0, undefined, ''); pop(mudNote, lt, 2.4, undefined, '');
+  };
+  S[47] = function (lt, L, p) { return footage('flood', 0.15 + p * 0.85).then(function () { pop(lindT, lt, 0.3); pop(lindS, lt, 2.2, undefined, ''); }); };
+  S[48] = function (lt, L, p) { return footage('bore', p, { framed: 1280, fy: 130, filter: 'contrast(1.12) saturate(1.1)' }).then(function () { pop(boreT, lt, 0.2); }); };
+  var fb = $('foodBars') || foodC.querySelector('#foodBars');
+  S[49] = function (lt, L, p) {
+    return footage('rising', p, { filter: 'brightness(.6) saturate(.9)' }).then(function () {
+      pop(foodT, lt, 0.3, undefined, ''); pop(foodC, lt, 1.4, undefined, '');
+      var html = ''; [1, 2, 3, 3, 2, 1].forEach(function (n, j) { var g = eout((lt - 1.6 - j * 0.15) / 0.5); html += '<div style="width:56px;height:' + (n * 45 * g) + 'px;border-radius:8px;background:' + (n === 3 ? '#fde68a' : '#2dd4bf') + '"></div>'; });
+      foodC.querySelector('#foodBars').innerHTML = html;
+    });
+  };
+  S[50] = function (lt, L, p) { return footage('waves', p, { filter: 'brightness(.55) saturate(.9)' }).then(function () { pop(medW, lt, 0.3); }); };
+  S[51] = function (lt, L, p) {
+    camAt(spin(CAM.world, lt, 3)); globe({ dim: 0.4 }); spikes(null, 1);
+    phones.forEach(function (e, i) { var a = 0.4 + i * 0.35, g = eout((lt - a) / 0.7); e.style.left = (1330 - i * 480) + 'px'; e.style.top = '95px'; show(e, lt < a ? 0 : g, 'perspective(1400px) rotateY(' + ((1 - g) * 40 - 6) + 'deg) translateY(' + ((1 - g) * 60) + 'px) scale(.84)'); });
+    pop(url, lt, 0.2); pop(urlN, lt, 1.2);
+  };
+  S[52] = function (lt, L, p) {
+    camAt({ lat: 22, lon: 30 + lt * 2, d: 360, tilt: 0, look: 0 }); cam.position.add(new T.Vector3(0, 0, 0)); globe(); spikes(null, 1);
+    // shift the globe to the left half of the frame
+    cam.setViewOffset(W, H, 380, 0, W, H);
+    pop(endT, lt, 0.3, undefined, ''); pop(endD, lt, 2.4, undefined, ''); pop(endSub, lt, 4.0, undefined, '');
+  };
+  function REAL_LEN(i) { return REAL[i + 1] - REAL[i]; }
+
+  var GLOBE = {}; [2, 4, 6, 7, 8, 10, 11, 12, 15, 16, 17, 20, 26, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 51, 52].forEach(function (i) { GLOBE[i] = 1; });
+  var SVGS = { 3: 1, 14: 1, 19: 1, 21: 1, 22: 1, 23: 1, 27: 1, 28: 1, 29: 1, 44: 1, 45: 1, 46: 1 };
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], p = clamp(lt / L);
+    all.forEach(function (e) { e.style.opacity = 0; });
+    svg.innerHTML = ''; cam.clearViewOffset();
+    var gl = !!GLOBE[i]; $('gl').style.opacity = gl ? 1 : 0; $('ft').style.opacity = gl || SVGS[i] ? 0 : 1;
+    var r = S[i](lt, L, p);
+    if (gl) renderGL();
+    $('black').style.opacity = i > 0 ? 1 - sm(0, 0.3, lt) : 1 - sm(0, 0.5, lt);
+    if (i === REAL.length - 2) $('black').style.opacity = Math.max(+$('black').style.opacity, sm(L - 0.8, L, lt));
+    subAt(t); chapAt(i, t);
+    var cover = location.search.indexOf('cover') >= 0, cr = CR[i] || (gl ? NASA : '');
+    $('credit').textContent = cover ? '' : cr; $('credit').style.opacity = cr && !cover ? 1 : 0;
+    $('grain').style.backgroundPosition = Math.floor(rnd() * 256) + 'px ' + Math.floor(rnd() * 256) + 'px';
+    return r;
+  }
+
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var DURATION = window.DURATION;
+  Promise.all([texFrom(TEX['earth-day']), texFrom(TEX['earth-night']), texFrom(TEX['moon-color'])]).then(function (tx) {
+    tx[2].colorSpace = T.SRGBColorSpace;
+    build({ day: tx[0], night: tx[1], moon: tx[2] });
+    window.renderAt = function (t) { seed = 1 + Math.floor(t * 30) * 7919 % 2147483646; DURATION = window.DURATION; return Promise.resolve(drawAt(t)); };
+    var q = new URLSearchParams(location.search);
+    window.renderAt(q.has('t') ? +q.get('t') : 0);
+  });
+})();
+</script>
+</body>
+</html>

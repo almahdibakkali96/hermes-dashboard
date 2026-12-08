@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Do fish sleep</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 71 (25 Nov 2026), PLAYBOOK format C (a mystery in 30 s), no product: do fish sleep? Yes, with their eyes
+     open (no eyelids): they go still and hide among the rocks. The Red Sea parrotfish makes a mucus cocoon every night
+     (Grutter et al. 2011: it keeps off parasites, gnathiid isopods). Angler payoff: many reef fish feed by day; at night
+     fish for the night hunters, like the sea bass. Real Commons media (credits in video/video-71-fish-sleep/img/credits.json
+     and footage/raw/credits.json): Red Sea parrotfish footage (Kora27), sleeping longnose parrotfish in Egypt
+     (Alexander Vasenin), parrotfish in a hole at Marsa Shouna (Derek Keats), Scarus zelindae in its cocoon (Igor
+     Cristino Silva Cruz); sea bass from the fish guide (Miguel Mendez). Light-blue brand. End card: arabtides.com/fish/parrot. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%); }
+  #night { position: absolute; inset: 0; background: linear-gradient(180deg, #0b2540 0%, #12365c 55%, #1e4a75 100%); opacity: 0; }
+  #stars { position: absolute; inset: 0; opacity: 0; }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 520px; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .t { color: #0d9488; } .r { color: #e11d48; }
+  body.dark .head { color: #fff; } body.dark .head .t { color: #5eead4; }
+  #brandbar { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 52px; height: 52px; } #brandbar b { color: #0d9488; }
+  .pill { display: inline-block; padding: 16px 38px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; }
+  .pill.red { background: #e11d48; }
+  .head { left: 30px; right: 30px; top: 220px; text-align: center; color: #0b2540; font-size: 92px; line-height: 1.2; }
+  .card { position: absolute; left: 70px; width: 940px; height: 560px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+          box-shadow: 0 30px 70px rgba(11,37,64,.35); background: #0b2540; opacity: 0; will-change: transform, opacity; }
+  .card img.ft { position: absolute; left: -8px; top: -8px; width: 940px; height: 560px; }
+  .card .ph { position: absolute; inset: 0; overflow: hidden; }
+  .card .ph img { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .card svg.ov { position: absolute; inset: 0; width: 924px; height: 100%; }
+  /* hook */
+  #big { font-size: 120px; top: 250px; }
+  #hcard { top: 620px; height: 640px; }
+  #hcard img.ft { height: 640px; width: 1075px; left: -76px; }
+  #zzz { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 5; pointer-events: none; }
+  /* payoff */
+  #pcard { top: 520px; height: 640px; }
+  #ptag1 { left: 0; right: 0; top: 1200px; text-align: center; }
+  #ptag2 { left: 0; right: 0; top: 1200px; text-align: center; }
+  /* cocoon */
+  #ccard { top: 520px; height: 640px; }
+  #ctag1 { left: 0; right: 0; top: 1200px; text-align: center; }
+  #ctag2 { left: 50%; top: 1340px; white-space: nowrap; }
+  /* day / night */
+  #dcard { top: 450px; height: 470px; }
+  #ncard { top: 960px; height: 470px; }
+  #ncard .ph img { filter: brightness(.82) saturate(.9); }
+  .badge { position: absolute; top: 24px; right: 24px; display: flex; align-items: center; gap: 16px; padding: 10px 30px 10px 14px; border-radius: 999px;
+           background: rgba(255,255,255,.95); color: #0b2540; font-size: 46px; box-shadow: 0 10px 26px rgba(0,0,0,.3); z-index: 2; }
+  .badge i { width: 70px; height: 70px; border-radius: 50%; display: block; position: relative; }
+  .badge i svg { position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; }
+  #ncard .badge { background: #0b2540; color: #fff; } #ncard .badge .t { color: #5eead4; }
+  /* ask */
+  #askhead { font-size: 90px; top: 240px; }
+  #askcard { left: 140px; width: 800px; top: 560px; height: 420px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+             box-shadow: 0 30px 70px rgba(11,37,64,.35); background: url(../video/video-71-fish-sleep/img/sleep1.w.jpg) 60% 50% / cover; }
+  #share { left: 50%; top: 1030px; margin-left: -85px; width: 170px; height: 170px; border-radius: 50%; background: #0d9488; border: 8px solid #fff; box-sizing: border-box; box-shadow: 0 20px 50px rgba(13,148,136,.5); }
+  #share svg { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; }
+  #url { left: 0; right: 0; top: 1255px; text-align: center; }
+  /* subtitles + credit */
+  #sub { position: absolute; left: 70px; width: 940px; top: 1580px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.8); font-size: 22px; font-family: var(--font-num); direction: ltr; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="night"></div><svg id="stars" viewBox="0 0 1080 1920"></svg><svg id="sea" viewBox="0 0 1080 520"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="big" class="el head d">هل <span class="t">تنام</span><br>الأسماك؟</div>
+  <div id="hcard" class="card"><img class="ft" id="ftDay" alt=""></div>
+  <svg id="zzz" viewBox="0 0 1080 1920"></svg>
+
+  <div id="phead" class="el head d">نعم… <span class="t">بعيون مفتوحة</span></div>
+  <div id="pcard" class="card">
+    <div class="ph" id="ph1"><img id="eyeImg" src="../video/video-71-fish-sleep/img/sleep2.w.jpg" alt=""></div>
+    <div class="ph" id="ph2"><img id="holeImg" src="../video/video-71-fish-sleep/img/hole.w.jpg" alt=""></div>
+    <svg class="ov" id="eyeRing" viewBox="0 0 924 624"></svg>
+  </div>
+  <div id="ptag1" class="el d"><span class="pill">بلا <span class="t">جفون</span></span></div>
+  <div id="ptag2" class="el d"><span class="pill">تختبئ بين <span class="t">الصخور</span></span></div>
+
+  <div id="chead" class="el head d">سمك الببغاء<br>ينام في <span class="t">كيس</span></div>
+  <div id="ccard" class="card">
+    <div class="ph"><img id="cocImg" src="../video/video-71-fish-sleep/img/bubble.w.jpg" alt=""></div>
+    <svg class="ov" id="cocRing" viewBox="0 0 924 624"></svg>
+  </div>
+  <div id="ctag1" class="el d"><span class="pill w">كيس من <span class="t">المخاط</span> · كل ليلة</span></div>
+  <div id="ctag2" class="el d"><span class="pill red">يحميه من الطفيليات</span></div>
+
+  <div id="dhead" class="el head d" style="top:230px; font-size:84px">متى تصطاد؟</div>
+  <div id="dcard" class="card"><img class="ft" id="ftDay2" alt="">
+    <div class="badge d"><i style="background:#f59e0b"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#fff"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></i>النهار: سمك <span class="t">الشعاب</span></div>
+  </div>
+  <div id="ncard" class="card"><div class="ph"><img id="bassImg" src="../../public/fish/seabass.webp" alt=""></div>
+    <div class="badge d"><i style="background:#1e3a8a"><svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.5A8 8 0 0 1 15 3z" fill="#fde68a"/></svg></i>الليل: <span class="t">القاروص</span></div>
+  </div>
+
+  <div id="askhead" class="el head d">أرسلها لصاحبك<br>الذي يصطاد <span class="t">في الليل</span></div>
+  <div id="askcard" class="el"></div>
+  <div id="share" class="el"><svg viewBox="0 0 100 100"><path d="M56 22 L86 48 L56 74 V60 C36 60 22 66 12 82 C14 58 28 40 56 36 Z" fill="#fff"/></svg></div>
+  <div id="url" class="el"><span class="pill w"><span class="t k">arabtides.com/fish/parrot</span></span></div>
+
+  <div id="sub"></div>
+  <div id="credit"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 2.2, 10.79, 19.6, 27.83, 32.83]; // stretched to the voice by voiceover.mjs (timeline.json)
+  var REAL = DESIGN.slice(), TL = null;
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function pop(e, lt, a, dy) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')';
+  }
+  function slam(e, lt, a, pre, rot) {
+    var p = clamp((lt - a) / 0.28);
+    e.style.opacity = lt < a ? 0 : Math.min(1, p * 2);
+    e.style.transform = (pre || '') + ' scale(' + (2.3 - 1.3 * back(p)).toFixed(3) + ') rotate(' + (rot || 0) + 'deg)';
+  }
+
+  var SUBS = [
+    ['هل تنام الأسماك؟'],
+    ['نعم، تنام…', 'لكن بعيون مفتوحة، فليس لها جفون.', 'تهدأ، وتختبئ بين الصخور.'],
+    ['وسمك الببغاء ينام كل ليلة', 'في كيس من المخاط…', 'يقول العلماء: يحميه من الطفيليات.'],
+    ['وكثير من سمك الشعاب يأكل في النهار…', 'أما في الليل،', 'فاصطد ما يصطاد في الظلام،', 'مثل القاروص.'],
+    ['أرسلها لصاحبك الذي يصطاد في الليل.'],
+  ];
+
+  // footage frames (video/video-71-fish-sleep/footage/extract.sh)
+  var FT = { day: 150, day2: 210 };
+  function frame(el, clip, p) {
+    var n = FT[clip], i = 1 + Math.round(clamp(p) * (n - 1));
+    var src = '../video/video-71-fish-sleep/footage/frames/' + clip + '/f' + String(i).padStart(3, '0') + '.jpg';
+    if (el.getAttribute('src') === src && el.complete) return Promise.resolve();
+    return new Promise(function (res) { el.onload = el.onerror = function () { res(); }; el.setAttribute('src', src); });
+  }
+  // a photo in a card (inner 924 x h): fit width w (px), shift x,y, zoom s about (ox,oy) in card px
+  function place(img, w, x, y, s, ox, oy) {
+    img.style.width = w + 'px';
+    img.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ') translate(' + (x - ox) + 'px,' + (y - oy) + 'px)';
+  }
+
+  var seed = 7; var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  var STARS = []; for (var k = 0; k < 70; k++) STARS.push([rnd() * 1080, rnd() * 1300, 1 + rnd() * 2.6, rnd() * 6.28]);
+
+  // the Z z z rising from the fish in the hook
+  function zzzAt(lt) {
+    var s = '';
+    for (var j = 0; j < 3; j++) {
+      var a = lt - 0.15 - j * 0.35; if (a < 0) continue;
+      var p = (a % 1.6) / 1.6, x = 640 - j * 70 + 30 * Math.sin(a * 3 + j), y = 1000 - j * 30 - 260 * p, sz = 90 - j * 18;
+      s += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-family="Inter, sans-serif" font-weight="900" font-size="' + sz + '" fill="#fff" stroke="#0b2540" stroke-width="6" paint-order="stroke" opacity="' + (Math.sin(Math.PI * p)).toFixed(2) + '">Z</text>';
+    }
+    $('#zzz').innerHTML = s;
+  }
+  function starsAt(t, on) {
+    $('#stars').style.opacity = on;
+    if (!on) return;
+    $('#stars').innerHTML = STARS.map(function (st) { return '<circle cx="' + st[0].toFixed(0) + '" cy="' + st[1].toFixed(0) + '" r="' + st[2].toFixed(1) + '" fill="#fff" opacity="' + (0.4 + 0.5 * Math.abs(Math.sin(t * 1.3 + st[3]))).toFixed(2) + '"/>'; }).join('');
+  }
+  function seaAt(t, dark) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 520'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp)).toFixed(1); return '<path d="' + p + ' L1080 520Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    $('#sea').innerHTML = w(250, 22, 130, 1.1, dark ? '#1e40af' : '#38bdf8', .35) + w(310, 18, 100, -1.4, dark ? '#1d4ed8' : '#0ea5e9', .35) + w(380, 14, 80, 0.9, dark ? '#020617' : '#0b2540', .9);
+  }
+
+  function subAt(t) {
+    var el = $('#sub'), i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i];
+    var lead = TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35), dur = TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8);
+    var s0 = REAL[i] + lead, len = ch.map(function (c) { return c.length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    el.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    el.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.25) ? 1 : 0;
+  }
+  function vt(i, lt) { return lt - (TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35)); }
+  function vlen(i) { return TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8); }
+
+  var all = ['#big', '#hcard', '#phead', '#pcard', '#ptag1', '#ptag2', '#chead', '#ccard', '#ctag1', '#ctag2',
+             '#dhead', '#dcard', '#ncard', '#askhead', '#askcard', '#share', '#url'];
+  function drawAt(t) {
+    var wait = [];
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], v = vt(i, lt), V = vlen(i);
+    all.forEach(function (s) { $(s).style.opacity = 0; });
+    $('#zzz').innerHTML = '';
+    // night falls after the hook, day comes back for the day/night scene and the end card
+    var dark = i === 1 || i === 2 ? 1 : 0;
+    $('#night').style.opacity = i === 1 ? eout(lt / 0.5) : dark;
+    document.body.classList.toggle('dark', !!dark);
+    starsAt(t, dark);
+    seaAt(t, dark);
+    $('#flash').style.opacity = lt < 0.16 && i > 0 ? 0.35 * (1 - lt / 0.16) : 0;
+    if (i === 0) {
+      var b = $('#big'); b.style.opacity = 1; b.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      var c = $('#hcard'); c.style.opacity = 1; c.style.transform = 'translateY(' + ((1 - eout(lt / 0.3)) * 80).toFixed(1) + 'px)';
+      $('#ftDay').style.transform = 'scale(' + (1.04 + 0.06 * lt / L) + ')';
+      wait.push(frame($('#ftDay'), 'day', lt / 5));
+      zzzAt(lt);
+    } else if (i === 1) {
+      // the open eye (zoom in, ring draws), then the fish hidden in a hole
+      pop($('#phead'), lt, 0);
+      pop($('#pcard'), lt, 0.1, 110);
+      var cut = V * 0.6, ring = $('#eyeRing');
+      $('#ph1').style.opacity = v < cut ? 1 : 0; $('#ph2').style.opacity = v < cut ? 0 : 1;
+      if (v < cut) {
+        // sleep2.w.jpg 1569x2092 at width 924: eye at ~(591, 431); shift so it sits at (520, 300)
+        var z = 1 + 0.35 * eout(lt / (cut + 0.35));
+        place($('#eyeImg'), 924, -71, -131, z, 520, 300);
+        var r = 88 * z, pr = clamp((v - V * 0.12) / 0.5);
+        ring.innerHTML = pr > 0 ? '<circle cx="520" cy="300" r="' + r.toFixed(1) + '" fill="none" stroke="#fde047" stroke-width="10" stroke-dasharray="' + (2 * Math.PI * r * pr).toFixed(1) + ' 9999" transform="rotate(-90 520 300)"/>' : '';
+        pop($('#ptag1'), v, V * 0.3, 40);
+      } else {
+        ring.innerHTML = '';
+        place($('#holeImg'), 1075, -100, -2, 1 + 0.08 * (v - cut) / (L - cut), 600, 360);
+        $('#flash').style.opacity = v > cut && v < cut + 0.14 ? 0.25 * (1 - (v - cut) / 0.14) : $('#flash').style.opacity;
+        pop($('#ptag2'), v, cut + 0.1, 40);
+      }
+    } else if (i === 2) {
+      // the cocoon: a glowing outline around the bubble, then «keeps off parasites»
+      pop($('#chead'), lt, 0);
+      pop($('#ccard'), lt, 0.1, 110);
+      place($('#cocImg'), 924, 0, -40, 1 + 0.06 * lt / L, 540, 330);
+      var pc = clamp((v - V * 0.25) / 0.9), glow = 0.6 + 0.4 * Math.sin(lt * 5);
+      $('#cocRing').innerHTML = pc > 0 ? '<ellipse cx="545" cy="330" rx="350" ry="240" fill="none" stroke="#5eead4" stroke-width="9" stroke-dasharray="26 18" stroke-dashoffset="' + (-lt * 40).toFixed(1) + '" opacity="' + (pc * glow).toFixed(2) + '"/>' : '';
+      pop($('#ctag1'), v, V * 0.3, 40);
+      slam($('#ctag2'), v, V * 0.7, 'translateX(-50%)', -3);
+    } else if (i === 3) {
+      pop($('#dhead'), lt, 0);
+      pop($('#dcard'), lt, 0.1, 110);
+      wait.push(frame($('#ftDay2'), 'day2', lt / L));
+      pop($('#ncard'), v, V * 0.42, 110);
+      place($('#bassImg'), 924, 0, -80, 1 + 0.08 * clamp((v - V * 0.42) / (L - V * 0.42)), 462, 230);
+    } else {
+      pop($('#askhead'), lt, 0);
+      pop($('#askcard'), lt, 0.2, 120);
+      $('#askcard').style.transform += ' rotate(' + (-2 * eout((lt - 0.2) / 0.6)) + 'deg)';
+      pop($('#share'), lt, 0.8, 40);
+      if (lt > 1.4) $('#share').style.transform = 'scale(' + (1 + 0.06 * Math.sin((lt - 1.4) * 6)) + ')';
+      pop($('#url'), lt, 1.2, 40);
+    }
+    $('#credit').textContent = i === 0 ? 'Footage: Kora27 · CC BY-SA 4.0 · Wikimedia Commons'
+      : i === 1 ? (v < V * 0.6 ? 'Photo: Alexander Vasenin · CC BY-SA 3.0 · Wikimedia Commons' : 'Photo: Derek Keats · CC BY 2.0 · Wikimedia Commons')
+      : i === 2 ? 'Photo: Igor Cristino Silva Cruz · CC BY-SA 4.0 · Wikimedia Commons'
+      : i === 3 ? 'Footage: Kora27 · CC BY-SA 4.0 · Photo: Miguel Mendez · CC BY 2.0 · Wikimedia Commons'
+      : 'Photo: Alexander Vasenin · CC BY-SA 3.0 · Wikimedia Commons';
+    subAt(t);
+    return Promise.all(wait);
+  }
+
+  window.setTimeline = function (real, tl) { REAL = real; TL = tl || null; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { return drawAt(t); };
+  if (q.has('cover')) document.body.className = 'cover';
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

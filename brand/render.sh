@@ -30,6 +30,50 @@ for p in 03-tide-types 04-port-ranking; do
   fi
 done
 
+if [ -f src/ig-07-mistakes.html ]; then
+  echo "Instagram — 7 mistakes carousel"
+  mkdir -p instagram/07-mistakes
+  for i in 1 2 3 4 5 6 7 8 9; do shot ig-07-mistakes.html "s=$i" 1080 1350 "instagram/07-mistakes/slide-$i.png"; done
+fi
+
+if [ -f src/ig-08-pdf-notice.html ]; then
+  echo "Instagram — PDF sent notice story"
+  mkdir -p instagram/08-pdf-notice
+  shot ig-08-pdf-notice.html "s=1" 1080 1920 "instagram/08-pdf-notice/story-1.png"
+fi
+
+if [ -f src/ig-09-guide-feedback.html ]; then
+  echo "Instagram — guide feedback story"
+  mkdir -p instagram/09-guide-feedback
+  shot ig-09-guide-feedback.html "s=1" 1080 1920 "instagram/09-guide-feedback/story-1.png"
+fi
+
+if [ -f src/ig-10-follower-catch.html ]; then
+  echo "Instagram — follower catch (2 stories + post)"
+  mkdir -p instagram/10-follower-catch
+  shot ig-10-follower-catch.html "s=1" 1080 1920 "instagram/10-follower-catch/story-1.png"
+  shot ig-10-follower-catch.html "s=2" 1080 1920 "instagram/10-follower-catch/story-2.png"
+  shot ig-10-follower-catch.html "s=3" 1080 1350 "instagram/10-follower-catch/post.png"
+fi
+
+if [ -f src/ig-11-follower-catch.html ]; then
+  echo "Instagram — follower catch carousel"
+  mkdir -p instagram/11-follower-catch
+  for i in 1 2 3 4 5; do shot ig-11-follower-catch.html "s=$i" 1080 1350 "instagram/11-follower-catch/slide-$i.png"; done
+fi
+
+if [ -f src/ig-12-app-reply.html ]; then
+  echo "Instagram — reply story: why no App Store app"
+  mkdir -p instagram/12-app-reply
+  shot ig-12-app-reply.html "s=1" 1080 1920 "instagram/12-app-reply/story-1.png"
+fi
+
+if [ -f src/ig-06-guide-stories.html ]; then
+  echo "Instagram — guide stories"
+  mkdir -p instagram/06-guide-stories
+  for i in 1 2 3 4 5; do shot ig-06-guide-stories.html "s=$i" 1080 1920 "instagram/06-guide-stories/story-$i.png"; done
+fi
+
 if [ -f src/ig-05-stories.html ]; then
   echo "Instagram — full-moon week stories"
   mkdir -p instagram/05-stories

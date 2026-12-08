@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — كم يرتفع البحر في مدينتك؟</title>
+<link rel="stylesheet" href="fb.css">
+<style>
+  /* Carousel: the answer to post 01. Numbers from tide-range-data.mjs (site engine, every day of 2026):
+     solid bar = average daily range (highest high − lowest low), light bar = the largest day of 2026. */
+  .vs { display: flex; align-items: flex-end; justify-content: center; gap: 120px; margin-top: auto; margin-bottom: 0; }
+  .vs .col { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .vs .bar { width: 190px; border-radius: 26px 26px 8px 8px; }
+  .vs .v { font-family: var(--font-num); font-weight: 800; font-size: 72px; }
+  .vs .v small { font-family: var(--font-body); font-size: 40px; font-weight: 700; }
+  .vs .n { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 46px; }
+  .vs .n img { width: 54px; height: 40px; border-radius: 6px; vertical-align: -4px; margin-inline-end: 12px; }
+
+  .rows { margin-top: 34px; display: flex; flex-direction: column; gap: 16px; }
+  .row .top { display: flex; align-items: baseline; gap: 14px; }
+  .row .nm { font-size: 36px; font-weight: 700; line-height: 1.3; display: flex; align-items: center; gap: 14px; }
+  .row .nm img { width: 40px; height: 30px; border-radius: 5px; flex: none; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  .row .top b { margin-inline-start: auto; font-family: var(--font-num); font-weight: 800; font-size: 38px; }
+  .row .top i { font-style: normal; font-size: 26px; color: #64748b; min-width: 150px; text-align: end; }
+  .row .track { position: relative; height: 26px; margin-top: 6px; }
+  .row .mx, .row .av { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 8px; }
+  .row .mx { background: rgba(13,148,136,.18); }
+  .row .av { background: var(--teal); }
+  .row.hl .nm, .row.hl .top b { color: var(--teal); }
+  .light[data-rows] { padding-top: 120px; }
+  .key { margin-top: auto; margin-bottom: 26px; display: flex; gap: 34px; font-size: 27px; color: #475569; }
+  .key span { display: flex; align-items: center; gap: 10px; }
+  .key span::before { content: ''; width: 34px; height: 22px; border-radius: 6px; background: var(--teal); }
+  .key span.l::before { background: rgba(13,148,136,.22); }
+  h2.reg { font-size: 62px; margin-top: 26px; }
+
+  .why { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
+  .why .card { padding: 26px 36px; }
+  .why b { display: block; font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 40px; color: var(--teal); margin-bottom: 8px; }
+  .why p { font-size: 33px; line-height: 1.5; }
+  .url { font-family: var(--font-num); font-weight: 800; font-size: 76px; direction: ltr; color: var(--lagoon); }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="slide dark">
+  <span class="eyebrow">الجواب: الكويت</span>
+  <h1 style="margin-top:30px;font-size:84px">الكويت <span class="accent-dark num">4</span> أمتار<br>وجدة <span class="sand num">32</span> سم</h1>
+  <p class="lead" style="font-size:42px;margin-top:24px">الفرق بين الجزر والمدّ في أقوى يوم من السنة.<br>وهذا ترتيب مدن العرب كلّها 👈</p>
+  <div class="vs">
+    <div class="col"><span class="v">4.3<small> م</small></span><div class="bar" style="height:360px;background:linear-gradient(180deg,#2dd4bf,#0d9488)"></div><span class="n"><img src="../../../public/flags/kw.svg" alt="">الكويت</span></div>
+    <div class="col"><span class="v">32<small> سم</small></span><div class="bar" style="height:27px;background:#fde68a"></div><span class="n"><img src="../../../public/flags/sa.svg" alt="">جدة</span></div>
+  </div>
+</section>
+
+<section class="slide light" data-rows="gulf"><span class="eyebrow">الخليج العربي</span><h2 class="reg">في رأس الخليج<br>يرتفع البحر أكثر</h2></section>
+<section class="slide light" data-rows="atl"><span class="eyebrow">المحيط الأطلسي</span><h2 class="reg">أكثر من مترين<br>في يوم عادي بالمغرب</h2></section>
+<section class="slide light" data-rows="ind"><span class="eyebrow">بحر العرب والمحيط الهندي</span><h2 class="reg">جزر القمر<br>تقترب من الكويت</h2></section>
+<section class="slide light" data-rows="red"><span class="eyebrow">البحر الأحمر</span><h2 class="reg">في وسطه، يكاد<br>البحر لا يتحرّك</h2></section>
+<section class="slide light" data-rows="med"><span class="eyebrow">البحر المتوسط</span><h2 class="reg">قابس استثناء:<br>أكثر من متر</h2></section>
+
+<!-- 7 WHY -->
+<section class="slide light">
+  <span class="eyebrow">لماذا هذا الفرق؟</span>
+  <h2 class="reg">القمر واحد…<br>لكنّ البحار مختلفة</h2>
+  <div class="why">
+    <div class="card"><b>الخليج</b><p>بحر ضحل ومغلق، تدخله موجة المدّ من مضيق هرمز وتتجمّع في نهايته عند الكويت.</p></div>
+    <div class="card"><b>البحر الأحمر والمتوسط</b><p>بحران شبه مغلقين يدخلهما المدّ من مضيق ضيّق، وفي وسط البحر الأحمر يكاد الماء لا يرتفع.</p></div>
+    <div class="card"><b>قابس</b><p>خليج واسع وضحل يضخّم موجة المدّ، فيرتفع البحر فيه أكثر من بقية المتوسط.</p></div>
+  </div>
+</section>
+
+<!-- 8 ASK -->
+<section class="slide dark">
+  <span class="eyebrow">قبل رحلتك القادمة</span>
+  <h2 style="margin-top:50px;font-size:68px">حيث يرتفع البحر مترين،<br>قد <span class="accent-dark">يقطع الماء</span><br>طريق عودتك</h2>
+  <p class="lead" style="font-size:42px">اعرف موعد المدّ العالي في مدينتك قبل أن تخرج.<br>163 ميناءً وشاطئاً عربياً، مجاناً.</p>
+  <div class="url" style="margin-top:auto;margin-bottom:30px">arabtides.com</div>
+</section>
+
+<script>
+  // [flag, name, average daily range cm, largest day of 2026 cm] — from tide-range-data.mjs.
+  var D = {
+    gulf: [['kw','الكويت',276,427,1],['iq','أم قصر',262,403],['sa','الدمام',165,244],['ae','أبوظبي',149,242],['ae','دبي',134,216],['bh','المنامة',131,191],['qa','الدوحة',128,208]],
+    atl:  [['ma','الدار البيضاء',219,332,1],['ma','الرباط',218,328],['ma','أكادير',207,312],['ma','الداخلة',146,225],['ma','طنجة',132,197],['mr','نواذيبو',127,191],['mr','نواكشوط',96,144]],
+    ind:  [['km','موروني',253,396,1],['om','صحار',202,315],['ae','الفجيرة',201,311],['om','مسقط',193,302],['so','مقديشو',184,282],['ye','عدن',162,261],['om','صلالة',121,189]],
+    red:  [['eg','السويس',121,182],['jo','العقبة',62,97],['eg','الغردقة',55,87],['sa','ينبع',38,58],['sa','جدة',20,32,1],['sd','بورتسودان',11,24]],
+    med:  [['tn','قابس',121,209,1],['tn','صفاقس',64,110],['lb','بيروت',31,48],['tn','تونس',21,35],['eg','الإسكندرية',20,31],['dz','الجزائر',11,21],['ly','بنغازي',11,19]]
+  };
+  var FULL = 427, W = 840;
+  function fmt(cm) { return cm >= 100 ? (cm / 100).toFixed(1) + ' م' : cm + ' سم'; }
+  document.querySelectorAll('[data-rows]').forEach(function (s) {
+    var h = '<div class="rows">';
+    D[s.dataset.rows].forEach(function (r) {
+      h += '<div class="row' + (r[4] ? ' hl' : '') + '"><div class="top"><span class="nm"><img src="../../../public/flags/' + r[0] + '.svg" alt="">' + r[1] + '</span>' +
+        '<b>' + fmt(r[2]) + '</b><i>حتى ' + fmt(r[3]) + '</i></div>' +
+        '<div class="track"><div class="mx" style="width:' + (r[3] / FULL * W) + 'px"></div><div class="av" style="width:' + (r[2] / FULL * W) + 'px"></div></div></div>';
+    });
+    s.insertAdjacentHTML('beforeend', h + '</div><div class="key"><span>يوم عادي (معدّل 2026)</span><span class="l">أقوى يوم في 2026</span></div>');
+  });
+</script>
+<script src="fb.js"></script>
+</body>
+</html>

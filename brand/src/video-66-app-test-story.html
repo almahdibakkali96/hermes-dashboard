@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>App test story</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 66, 1080×1920 video Story (24 Nov 2026): collect emails of people who want to test the ArabTides app before
+     release. Sign-up by replying to the Story (phone type); the invite goes out by DM. The user adds a text box at the end. Five beats: the app is coming, what it does (real store screenshots from expo/store/play), free
+     test on iPhone and Android, how to sign up (reply, phone type, we DM), reply now + tell a friend. The text box
+     sits at the end, so #zone (y 1330–1660) is kept empty in every scene; ?zone shows it. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.75), transparent 70%), linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%); }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 420px; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .t { color: #0d9488; }
+  #brandbar { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 12px;
+              padding: 8px 24px 8px 10px; border-radius: 40px; background: rgba(255,255,255,.95); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 30px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 46px; height: 46px; } #brandbar b { color: #0d9488; }
+  .head { left: 40px; right: 40px; top: 260px; text-align: center; font-size: 80px; line-height: 1.25; }
+  .pill { display: inline-block; padding: 14px 34px; border-radius: 999px; background: #fff; color: #0b2540; font-size: 46px; box-shadow: 0 14px 34px rgba(11,37,64,.2); white-space: nowrap; }
+  .pill.n { background: #0b2540; color: #fff; } .pill.n .t { color: #5eead4; }
+  /* 1 coming */
+  #icon { left: 50%; top: 560px; width: 400px; height: 400px; margin-left: -200px; border-radius: 90px; box-shadow: 0 40px 80px rgba(11,37,64,.4); }
+  #first { left: 50%; top: 1060px; white-space: nowrap; padding: 12px 44px; border-radius: 28px; border: 7px solid #fff;
+           background: #0d9488; color: #fff; font-size: 80px; line-height: 1.25; box-shadow: 0 26px 60px rgba(13,148,136,.55); }
+  /* 2 what it does */
+  .scr { position: absolute; border-radius: 46px; background: #0b2540 center / cover; box-shadow: 0 36px 70px rgba(11,37,64,.45); opacity: 0; }
+  #sc2 { width: 430px; height: 818px; left: 325px; top: 470px; z-index: 3; }
+  #sc1 { width: 350px; height: 666px; left: 610px; top: 560px; z-index: 2; }
+  #sc3 { width: 350px; height: 666px; left: 120px; top: 560px; z-index: 2; }
+  .chip { position: absolute; opacity: 0; z-index: 4; }
+  /* 3 free test */
+  #os { left: 0; right: 0; top: 520px; display: flex; justify-content: center; gap: 40px; }
+  .os { width: 380px; height: 330px; border-radius: 44px; background: #fff; box-shadow: 0 20px 50px rgba(11,37,64,.2); display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 18px; font-family: var(--font-num); font-weight: 800; font-size: 56px; direction: ltr; opacity: 0; }
+  .os svg { width: 130px; height: 130px; }
+  #free { left: 0; right: 0; top: 920px; text-align: center; }
+  #free .pill { font-size: 64px; }
+  #tell { left: 0; right: 0; top: 1080px; text-align: center; }
+  /* 4 how + 5 now */
+  .step { position: absolute; left: 90px; right: 90px; height: 170px; border-radius: 34px; background: #fff; box-shadow: 0 18px 44px rgba(11,37,64,.2);
+          display: flex; align-items: center; gap: 30px; padding: 0 36px; box-sizing: border-box; opacity: 0; font-size: 54px; }
+  .step b { flex: none; width: 104px; height: 104px; border-radius: 50%; background: #0d9488; color: #fff; font-family: var(--font-num); font-weight: 900; font-size: 60px; line-height: 104px; text-align: center; }
+  .step small { display: block; font-size: 30px; color: #64748b; font-weight: 700; }
+  #st1 { top: 440px; } #st2 { top: 640px; } #st3 { top: 840px; }
+  #arrow { left: 0; right: 0; top: 1060px; text-align: center; }
+  #arrow svg { width: 150px; height: 230px; }
+  #now { left: 50%; top: 520px; white-space: nowrap; padding: 16px 60px; border-radius: 34px; border: 8px solid #fff; background: #0d9488; color: #fff;
+         font-size: 120px; line-height: 1.25; box-shadow: 0 26px 60px rgba(13,148,136,.55); }
+  #friend { left: 0; right: 0; top: 820px; text-align: center; }
+  #zone { position: absolute; left: 90px; right: 90px; top: 1330px; height: 330px; border: 6px dashed #e11d48; border-radius: 30px; display: none; z-index: 20; }
+  .showzone #zone { display: block; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.8); font-size: 24px; font-family: var(--font-num); direction: ltr; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="sea" viewBox="0 0 1080 420"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="h1" class="el head d">تطبيق <span class="k">ArabTides</span><br><span class="t">قادم</span></div>
+  <img id="icon" class="el" src="../video/video-66-app-test-story/img/icon.png" alt="">
+  <div id="first" class="el d">جرّبه قبل الجميع</div>
+
+  <div id="h2" class="el head d">ميناؤك<br><span class="t">في هاتفك</span></div>
+  <div id="sc1" class="scr"></div><div id="sc3" class="scr"></div><div id="sc2" class="scr"></div>
+  <div id="c1" class="chip d" style="top:640px;right:40px"><span class="pill">🌊 المد والجزر</span></div>
+  <div id="c2" class="chip d" style="top:900px;left:40px"><span class="pill">🎣 أوقات الصيد</span></div>
+  <div id="c3" class="chip d" style="top:1170px;left:0;right:0;text-align:center"><span class="pill n">يعمل <span class="t">دون إنترنت</span></span></div>
+
+  <div id="h3" class="el head d">نبحث عن<br><span class="t">صيادين يجرّبونه</span></div>
+  <div id="os" class="el" style="opacity:1">
+    <div class="os" id="osA"><svg viewBox="0 0 24 24"><path fill="#0b2540" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9C5.8 6.8 4.1 7.8 3.2 9.4c-1.9 3.2-.5 8 1.3 10.6.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.8-4.3zM13.8 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>iPhone</div>
+    <div class="os" id="osB"><svg viewBox="0 0 24 24"><path fill="#3ddc84" d="M17.6 9.5l1.8-3.2c.1-.2 0-.4-.1-.5-.2-.1-.4 0-.5.1l-1.9 3.3C15.5 8.5 13.8 8.1 12 8.1s-3.5.4-4.9 1.1L5.2 5.9c-.1-.2-.3-.2-.5-.1-.2.1-.2.3-.1.5l1.8 3.2C3.3 11.2 1.3 14.3 1 18h22c-.3-3.7-2.3-6.8-5.4-8.5zM7 15.3c-.6 0-1-.5-1-1s.5-1 1-1 1 .5 1 1-.4 1-1 1zm10 0c-.6 0-1-.5-1-1s.5-1 1-1 1 .5 1 1-.4 1-1 1z"/></svg>Android</div>
+  </div>
+  <div id="free" class="el d"><span class="pill n">التجربة <span class="t">مجانية</span></span></div>
+  <div id="tell" class="el d"><span class="pill">وأخبرنا برأيك 💬</span></div>
+
+  <div id="h4" class="el head d">كيف تسجّل؟</div>
+  <div id="st1" class="step d"><b>1</b><div>ردّ على هذه القصة<small>في الخانة تحت هذا السهم</small></div></div>
+  <div id="st2" class="step d"><b>2</b><div>اكتب نوع هاتفك<small><span class="k">iPhone</span> أو <span class="k">Android</span></small></div></div>
+  <div id="st3" class="step d"><b>3</b><div>نراسلك<small>ونرسل لك دعوة التجربة</small></div></div>
+  <div id="arrow" class="el"><svg viewBox="0 0 150 230"><path d="M75 10 V190 M20 140 L75 200 L130 140" stroke="#e11d48" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+
+  <div id="now" class="el d">ردّ الآن</div>
+  <div id="friend" class="el d"><span class="pill">وأخبر صاحبك <span class="t">الذي يصطاد معك</span></span></div>
+
+  <div id="zone"></div>
+  <div id="credit">arabtides.com</div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 3.2, 9.0, 15.0, 22.0, 26.0];
+  var REAL = DESIGN.slice();
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function pop(e, lt, a, dy, extra) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')' + (extra || '');
+  }
+  function slam(e, lt, a, pre) {
+    var p = clamp((lt - a) / 0.28);
+    e.style.opacity = lt < a ? 0 : Math.min(1, p * 2);
+    e.style.transform = (pre || '') + ' scale(' + (2.3 - 1.3 * back(p)).toFixed(3) + ') rotate(-5deg)';
+  }
+  [1, 2, 3].forEach(function (n) { $('#sc' + n).style.backgroundImage = 'url(../video/video-66-app-test-story/img/screen-' + n + '.png)'; });
+
+  function seaAt(t) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 420'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp)).toFixed(1); return '<path d="' + p + ' L1080 420Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    $('#sea').innerHTML = w(200, 20, 130, 1.1, '#38bdf8', .35) + w(250, 16, 100, -1.4, '#0ea5e9', .35) + w(310, 12, 80, 0.9, '#0b2540', .9);
+  }
+
+  var ALL = ['#h1', '#icon', '#first', '#h2', '#sc1', '#sc2', '#sc3', '#c1', '#c2', '#c3', '#h3', '#osA', '#osB', '#free', '#tell', '#h4', '#st1', '#st2', '#st3', '#arrow', '#now', '#friend'];
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var lt = t - REAL[i];
+    ALL.forEach(function (s) { $(s).style.opacity = 0; });
+    seaAt(t);
+    $('#flash').style.opacity = lt < 0.16 && i > 0 ? 0.3 * (1 - lt / 0.16) : 0;
+    var a = $('#arrow');
+    if (i === 0) { // the app is coming: title on frame 0, the icon bounces in, «جرّبه قبل الجميع» is stamped
+      var h = $('#h1'); h.style.opacity = 1; h.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      pop($('#icon'), lt, 0.05, 220, ' rotate(' + (4 * Math.sin(t * 1.6)) + 'deg)');
+      slam($('#first'), lt, 1.4, 'translateX(-50%)');
+    } else if (i === 1) { // real screens: today, the tide curve, fishing times
+      pop($('#h2'), lt, 0);
+      pop($('#sc2'), lt, 0.1, 200);
+      pop($('#sc1'), lt, 0.5, 120, ' rotate(' + (6 + Math.sin(t)) + 'deg)');
+      pop($('#sc3'), lt, 0.7, 120, ' rotate(' + (-6 - Math.sin(t)) + 'deg)');
+      pop($('#c1'), lt, 1.4); pop($('#c2'), lt, 2.6); pop($('#c3'), lt, 3.9);
+    } else if (i === 2) { // free test on iPhone and Android, tell us what you think
+      pop($('#h3'), lt, 0);
+      pop($('#osA'), lt, 1.6, 80); pop($('#osB'), lt, 2.3, 80);
+      slam($('#free'), lt, 1.0, ''); $('#free').style.transform = $('#free').style.transform.replace('rotate(-5deg)', 'rotate(0deg)');
+      pop($('#tell'), lt, 3.6, 30);
+    } else if (i === 3) { // how to sign up: reply, phone type, we DM; arrow to the text box
+      pop($('#h4'), lt, 0);
+      pop($('#st1'), lt, 0.3, 60); pop($('#st2'), lt, 1.6, 60); pop($('#st3'), lt, 2.8, 60);
+      a.style.opacity = clamp((lt - 0.5) / 0.3); a.style.transform = 'translateY(' + (22 * Math.abs(Math.sin(t * 4))) + 'px)';
+    } else { // reply now, tell a friend
+      slam($('#now'), lt, 0.05, 'translateX(-50%)');
+      if (lt > 0.6) $('#now').style.transform = 'translateX(-50%) scale(' + (1 + 0.04 * Math.sin((lt - 0.6) * 6)) + ') rotate(-5deg)';
+      pop($('#friend'), lt, 0.9, 30);
+      a.style.opacity = clamp((lt - 0.3) / 0.3); a.style.transform = 'translateY(' + (22 * Math.abs(Math.sin(t * 4))) + 'px)';
+    }
+  }
+
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { drawAt(t); };
+  if (q.has('zone')) document.body.classList.add('showzone');
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

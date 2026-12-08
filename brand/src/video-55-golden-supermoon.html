@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Video 55: Golden hours of the supermoon week</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Golden hours, ep. 3: supermoon week (Tue 24 – Thu 26 Nov 2026). One window per city: solunar period + high tide + sunrise/sunset,
+     from forecast-data.mjs (same rating and best window as the port pages). Night globe: NASA Blue Marble / Black Marble (public domain). */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #01040b; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #01040b; }
+  #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+  #vig { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+         background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,4,12,.55) 100%),
+                     linear-gradient(to bottom, rgba(1,6,16,.6) 0, rgba(1,6,16,0) 320px, rgba(1,6,16,0) 1150px, rgba(1,6,16,.8) 1560px, rgba(1,6,16,.92) 1920px); }
+  #grain { position: absolute; inset: -64px; z-index: 4; pointer-events: none; opacity: .07; mix-blend-mode: overlay; }
+  #flash { position: absolute; inset: 0; z-index: 9; pointer-events: none; background: #fff; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .el { position: absolute; z-index: 6; opacity: 0; will-change: transform, opacity; }
+  .safe { left: 60px; width: 790px; text-align: center; }
+  .t-xl { font-size: 92px; line-height: 1.18; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.7); }
+  .t-l { font-size: 72px; line-height: 1.2; color: #fff; text-shadow: 0 6px 26px rgba(0,0,0,.7); }
+  .sand { color: #fde68a; } .lagoon { color: #2dd4bf; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 12px 34px; border-radius: 999px; font-size: 46px; font-weight: 700;
+          background: rgba(255,255,255,.95); color: #0b2540; box-shadow: 0 12px 34px rgba(0,0,0,.4); }
+  .pill .t { color: #0d9488; }
+  .pill.gold { background: #fde68a; }
+  .chip { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; width: 230px; padding: 22px 10px; margin: 0 8px; border-radius: 28px;
+          background: rgba(6,20,38,.82); border: 3px solid rgba(45,212,191,.7); color: #fff; font-size: 34px; font-weight: 700; box-shadow: 0 16px 40px rgba(0,0,0,.45); vertical-align: top; }
+  .chip svg { width: 92px; height: 92px; }
+  .box { display: inline-block; padding: 12px 40px 20px; border-radius: 32px; background: rgba(2,10,22,.62); }
+  #dialwrap { left: 155px; top: 440px; width: 600px; height: 600px; }
+  #dial { width: 600px; height: 600px; overflow: visible; direction: ltr; }
+  #dial text { font-family: var(--font-num); font-weight: 700; }
+  #sub { position: absolute; left: 60px; width: 790px; top: 1290px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(2,10,22,.62); color: #fff; }
+  #sub .k { color: #fde68a; font-weight: 800; }
+  .credit { position: absolute; left: 40px; top: 1452px; z-index: 9; direction: ltr; font-family: var(--font-num); font-size: 22px; font-weight: 600;
+            color: rgba(255,255,255,.7); text-shadow: 0 1px 4px rgba(0,0,0,.9); white-space: nowrap; }
+  .url { font-family: var(--font-num); font-weight: 800; font-size: 72px; color: #2dd4bf; direction: ltr; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(0,0,0,.35);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="flash"></div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+  <div id="sub"></div>
+  <div id="credit" class="credit">Earth and Moon: NASA (public domain)</div>
+</div>
+<script src="vendor/three-0.160.0.global.js"></script>
+<script src="../video/video-55-golden-supermoon/tex.js"></script>
+<script src="../video/video-55-golden-supermoon/data.js"></script>
+<script>
+(function () {
+  // Scene starts (s), sized by the voiceover (eleven_v3 + ar, x1.15, FIRST_LEAD 0.15)
+  var DESIGN = [0, 4.214, 14.279, 21.768, 29.119, 35.146, 43.052, 51.585, 59.832, 67.384, 72.068, 80.034];
+  var VOICE = [3.61, 9.26, 6.69, 6.55, 5.23, 7.11, 7.73, 7.45, 6.75, 3.88, 6.27];
+  var LEAD = VOICE.map(function (_, i) { return i === 0 ? 0.15 : i === VOICE.length - 1 ? 0.45 : 0.35; });
+  var SUBS = [
+    null,
+    ['أسبوع القمر العملاق،', 'وثلاث علامات في ساعة واحدة:', 'المدّ العالي،', 'والشروق أو الغروب،', 'وفترة القمر.'],
+    ['العقبة، الأربعاء:', 'من <span class="k">07:30</span> صباحاً.', 'الشمس تشرق، والمدّ في أعلاه.'],
+    ['عدن، الأربعاء:', 'من <span class="k">05:30</span> فجراً،', 'قبل مدّ يرتفع أكثر من مترين ونصف.'],
+    ['جدّة، الثلاثاء:', 'من <span class="k">16:30</span> عصراً،', 'والمدّ العالي قبيل الغروب.'],
+    ['الدمّام، الأربعاء:', 'من <span class="k">16:30</span>.', 'الغروب، ثمّ مدّ عالٍ', 'يقترب من مترين ونصف.'],
+    ['الكويت، الثلاثاء:', 'ليلة البدر نفسها.', 'من <span class="k">22:00</span> ليلاً،', 'والمدّ يرتفع إلى أربعة أمتار.'],
+    ['الجزائر، الثلاثاء:', 'من <span class="k">16:30</span> عصراً.', 'المدّ صغير،', 'لكنّ الغروب وفترة القمر معاً.'],
+    ['الدار البيضاء، الأربعاء:', 'من <span class="k">17:30</span>، مع الغروب،', 'والماء ينزل بقوّة.'],
+    ['مدينتك ليست هنا؟', 'ساعتها على صفحتها في عرب تايدز.'],
+    null
+  ];
+  var FLAG = { JO: 'jo', YE: 'ye', SA: 'sa', KW: 'kw', DZ: 'dz', MA: 'ma' };
+  var D = window.DATA, W = 1080, H = 1920, $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  var eio = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  var seed = 11; var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  var hrs = function (s) { return +s.slice(0, 2) + +s.slice(3, 5) / 60; };
+
+  // ---------- overlay ----------
+  var stage = $('#stage'), all = [];
+  function E(html, cls, css) { var e = document.createElement('div'); e.className = 'el ' + (cls || ''); e.innerHTML = html; if (css) e.style.cssText += css; stage.appendChild(e); all.push(e); return e; }
+  function pop(e, lt, a, b, base) {
+    base = base || ''; var i = eout((lt - a) / 0.45), o = b === undefined ? 1 : 1 - sm(b, b + 0.3, lt);
+    e.style.opacity = lt < a ? 0 : i * o;
+    e.style.transform = base + ' translateY(' + ((1 - i) * 36) + 'px) scale(' + (0.92 + 0.08 * back((lt - a) / 0.5)) + ')';
+  }
+  var ICON = {
+    tide: '<svg viewBox="0 0 64 64"><path d="M4 40c7 0 7-6 14-6s7 6 14 6 7-6 14-6 7 6 14 6" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round"/><path d="M32 6v20M24 14l8-8 8 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    sun: '<svg viewBox="0 0 64 64"><path d="M14 42a18 18 0 0 1 36 0z" fill="#fbbf24"/><path d="M4 48h56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 10v8M12 22l5 5M52 22l-5 5" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg>',
+    moon: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#fde68a"/><circle cx="25" cy="27" r="4" fill="#e7c86a"/><circle cx="38" cy="38" r="5" fill="#e7c86a"/></svg>'
+  };
+  var h1 = E('<div class="d t-xl box">لا تصطد<br>الأسبوع كلّه…</div>', 'safe', 'top:290px;');
+  var h2 = E('<span class="pill gold d">اصطد <span class="t">هذه الساعة</span> في مدينتك</span>', 'safe', 'top:620px;');
+  var s1t = E('<div class="d t-l">أسبوع القمر <span class="sand">العملاق</span></div>', 'safe', 'top:280px;');
+  var chips = [['tide', 'المدّ العالي'], ['sun', 'شروق أو غروب'], ['moon', 'فترة القمر']].map(function (c, i) {
+    return E('<div class="chip d">' + ICON[c[0]] + '<span>' + c[1] + '</span></div>', '', 'top:560px;left:' + (590 - i * 265) + 'px;');
+  });
+  var s1sum = E('<span class="pill gold d">= ساعة <span class="t">ذهبية</span> واحدة</span>', 'safe', 'top:880px;');
+  var cTitle = E('', 'safe', 'top:262px;');
+  var cDay = E('', 'safe', 'top:372px;');
+  var dialEl = E('<svg id="dial" viewBox="0 0 600 600"></svg>', '', ''); dialEl.id = 'dialwrap';
+  var legHi = E('', 'safe', 'top:1060px;'), legSun = E('', 'safe', 'top:1170px;');
+  var y1 = E('<div class="d t-l">مدينتك <span class="sand">ليست هنا</span>؟</div>', 'safe', 'top:290px;');
+  var y2 = E('<div class="d" style="font-size:46px;color:#fff">ساعتها على صفحتها</div><div class="url">arabtides.com</div>', 'safe', 'top:1000px;');
+  var z1 = E('<div class="d t-l">احفظ الفيديو 📌</div>', 'safe', 'top:290px;');
+  var z2 = E('<div class="d" style="display:inline-block;padding:14px 34px;border-radius:30px;background:rgba(255,255,255,.95);color:#0b2540;font-size:44px;white-space:nowrap">وأرسله لصديق <span style="color:#0d9488">يصطاد</span></div>', 'safe', 'top:420px;');
+  var z3 = E('<div class="d" style="font-size:52px;color:#fde68a;text-shadow:0 4px 18px rgba(0,0,0,.7)">قبل أن تفوته ساعته ⏳</div>', 'safe', 'top:1080px;');
+
+  // ---------- 24-hour dial ----------
+  var NS = 'http://www.w3.org/2000/svg', dial = $('#dial');
+  function mk(p, tag, a, txt) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+  var CX = 300, CY = 300, R = 228;
+  function pt(h, r) { var a = h / 24 * Math.PI * 2 - Math.PI / 2; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }
+  function arc(h0, h1, r) { if (h1 < h0) h1 += 24; var big = (h1 - h0) > 12 ? 1 : 0, a = pt(h0, r), b = pt(h1, r); return 'M' + a[0] + ' ' + a[1] + ' A' + r + ' ' + r + ' 0 ' + big + ' 1 ' + b[0] + ' ' + b[1]; }
+  function buildDial(c) {
+    dial.innerHTML = '';
+    var g = {};
+    mk(dial, 'circle', { cx: CX, cy: CY, r: R + 46, fill: 'rgba(2,10,22,.78)', stroke: 'rgba(255,255,255,.12)', 'stroke-width': 2 });
+    var sr = hrs(c.sunrise), ss = hrs(c.sunset);
+    mk(dial, 'path', { d: arc(sr, ss, R), fill: 'none', stroke: 'rgba(125,211,252,.32)', 'stroke-width': 30 });
+    mk(dial, 'path', { d: arc(ss, sr, R), fill: 'none', stroke: 'rgba(30,58,138,.55)', 'stroke-width': 30 });
+    for (var h = 0; h < 24; h++) { var a = pt(h, R + 24), b = pt(h, R + (h % 6 ? 32 : 40)); mk(dial, 'line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: 'rgba(255,255,255,.45)', 'stroke-width': h % 6 ? 2 : 4 }); }
+    [[0, '00'], [6, '06'], [12, '12'], [18, '18']].forEach(function (q) { var p = pt(q[0], R - 44); mk(dial, 'text', { x: p[0], y: p[1] + 10, 'font-size': 28, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.55)' }, q[1]); });
+    var b0 = hrs(c.best.start), b1 = hrs(c.best.end); if (b1 <= b0) b1 += 24;
+    g.win = mk(dial, 'path', { d: arc(b0, b1, R), fill: 'none', stroke: '#fde68a', 'stroke-width': 46, 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 14px rgba(253,230,138,.9))' });
+    var L = g.win.getTotalLength(); g.win.style.strokeDasharray = L; g.winL = L;
+    // high tide nearest the window
+    var mid = (b0 + b1) / 2, hiE = c.extremes.filter(function (e) { return e.type === 'high'; }).sort(function (x, y) { return Math.abs(hrs(x.t) - mid) - Math.abs(hrs(y.t) - mid); })[0];
+    var hp = pt(hrs(hiE.t), R), hl = pt(hrs(hiE.t), R + 92);
+    g.hi = mk(dial, 'g', {}); mk(g.hi, 'circle', { cx: hp[0], cy: hp[1], r: 17, fill: '#2dd4bf', stroke: '#fff', 'stroke-width': 5 });
+    g.hiE = hiE;
+    // the sun event inside or next to the window
+    var useRise = c.best.sunrise, sh = useRise ? sr : ss, sp = pt(sh, R), sl = pt(sh, R + 92);
+    g.sun = mk(dial, 'g', {}); mk(g.sun, 'circle', { cx: sp[0], cy: sp[1], r: 15, fill: '#fbbf24', stroke: '#fff', 'stroke-width': 5 });
+    g.sunTxt = (useRise ? 'شروق ' : 'غروب ') + '<span class="k">' + (useRise ? c.sunrise : c.sunset) + '</span>';
+    g.hasSun = c.best.sunrise || c.best.sunset;
+    // centre
+    g.ctr = mk(dial, 'g', {});
+    mk(g.ctr, 'text', { x: CX, y: CY - 6, 'font-size': 66, 'font-weight': 800, 'text-anchor': 'middle', fill: '#fff' }, c.best.start + '–' + c.best.end);
+    mk(g.ctr, 'text', { x: CX, y: CY + 48, 'font-size': 32, 'text-anchor': 'middle', fill: '#fde68a', 'font-family': 'Noto Kufi Arabic' }, c.best.type === 'major' ? 'فترة قمرية رئيسية' : 'فترة قمرية');
+    return g;
+  }
+
+  // ---------- subtitles ----------
+  var subEl = $('#sub'), REAL = DESIGN.slice();
+  function subAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i]; if (!ch) { subEl.style.opacity = 0; return; }
+    var s0 = REAL[i] + LEAD[i], dur = VOICE[i], len = ch.map(function (c) { return c.replace(/<[^>]+>/g, '').length; });
+    var tot = len.reduce(function (a, b) { return a + b; }, 0), x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    subEl.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    subEl.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.3) ? 1 : 0;
+  }
+  (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d'), im = g.createImageData(256, 256);
+    for (var i = 0; i < im.data.length; i += 4) { var v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); $('#grain').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  })();
+
+  // ---------- three.js ----------
+  var T = THREE;
+  var renderer = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping;
+  var scene = new T.Scene(), cam = new T.PerspectiveCamera(35, W / H, 0.5, 40000);
+  scene.add(new T.AmbientLight(0x6688aa, 0.12));
+  var sun = new T.DirectionalLight(0xffffff, 2.2); scene.add(sun); scene.add(sun.target);
+  var RE = 58;
+  function lonlat(lat, lon, r) { var phi = (lon + 180) * Math.PI / 180, th = lat * Math.PI / 180; return new T.Vector3(-Math.cos(phi) * Math.cos(th) * r, Math.sin(th) * r, Math.sin(phi) * Math.cos(th) * r); }
+  function texFrom(src, srgb) { return new Promise(function (res) { var im = new Image(); im.onload = function () { var t = new T.Texture(im); t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 8; t.needsUpdate = true; res(t); }; im.src = src; }); }
+  function glow(color, size) {
+    var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, color); gr.addColorStop(0.3, color.replace('1)', '.45)')); gr.addColorStop(1, color.replace('1)', '0)')); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    var s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), blending: T.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(size, size, 1); return s;
+  }
+  var G = {};
+  function build(tx) {
+    var sg = new T.BufferGeometry(), pos = [], col = [];
+    for (var i = 0; i < 4000; i++) { var u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u), b = 0.35 + 0.65 * Math.pow(rnd(), 3); pos.push(r * Math.cos(a) * 9000, u * 9000, r * Math.sin(a) * 9000); col.push(b, b * .94, b); }
+    sg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); sg.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    G.stars = new T.Points(sg, new T.PointsMaterial({ size: 2.4, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false })); scene.add(G.stars);
+    G.earthMat = new T.ShaderMaterial({
+      uniforms: { day: { value: tx.day }, night: { value: tx.night }, sunDir: { value: lonlat(5, -120, 1) } },
+      vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vW; void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+      fragmentShader: ['uniform sampler2D day; uniform sampler2D night; uniform vec3 sunDir; varying vec2 vUv; varying vec3 vN; varying vec3 vW;',
+        'void main(){ vec3 n=normalize(vN); float d=dot(n,normalize(sunDir)); float k=smoothstep(-0.12,0.22,d);',
+        ' vec3 dc=pow(texture2D(day,vUv).rgb,vec3(2.2)); vec3 nc=pow(texture2D(night,vUv).rgb,vec3(2.2));',
+        ' vec3 col = mix(dc*vec3(0.20,0.30,0.52)*0.95 + nc*vec3(1.0,0.72,0.42)*1.3, dc*(0.05+1.35*max(d,0.)), k);',
+        ' vec3 v=normalize(cameraPosition-vW); float rim=pow(1.-max(dot(n,v),0.),2.6); col += vec3(0.22,0.55,1.0)*rim*0.45;',
+        ' col = col/(1.+col*0.35); gl_FragColor=vec4(pow(col,vec3(1./2.2)),1.); }'].join('\n')
+    });
+    G.earth = new T.Mesh(new T.SphereGeometry(RE, 160, 120), G.earthMat); scene.add(G.earth);
+    G.moonMat = new T.MeshStandardMaterial({ map: tx.moon, bumpMap: tx.ldem, bumpScale: 2.2, roughness: 1, metalness: 0 });
+    G.moon = new T.Mesh(new T.SphereGeometry(20, 192, 128), G.moonMat); G.moon.position.set(0, 0, -30000); scene.add(G.moon);
+    G.pins = D.all.map(function (p) { var s = glow('rgba(45,212,191,1)', 1.6); s.position.copy(lonlat(p.lat, p.lon, RE * 1.004)); scene.add(s); return s; });
+    G.gold = D.cities.map(function (c) {
+      var base = lonlat(c.lat, c.lon, RE * 1.002), g = glow('rgba(253,230,138,1)', 3.4), ring = glow('rgba(253,230,138,1)', 6);
+      var geo = new T.CylinderGeometry(0.28, 0.28, 1, 10); geo.translate(0, 0.5, 0);
+      var col = new T.Mesh(geo, new T.MeshBasicMaterial({ color: 0xfde68a })); col.position.copy(base); col.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), base.clone().normalize());
+      g.position.copy(lonlat(c.lat, c.lon, RE + 4)); ring.position.copy(base); scene.add(g, ring, col);
+      return { c: c, g: g, ring: ring, col: col, base: base };
+    });
+  }
+  function setCam(pos, look) { cam.position.copy(pos); cam.up.set(0, 1, 0); cam.lookAt(look); cam.updateMatrixWorld(); }
+  // a camera over (lat, lon): the city sits in the lower part of the frame, below the dial
+  function camOver(lat, lon, alt) { return { pos: lonlat(lat - 10, lon, RE + alt), look: lonlat(lat + 7.5, lon, RE * 0.9) }; }
+  function flyCam(a, b, t, lift) {
+    var lat = lerp(a[0], b[0], t), lon = lerp(a[1], b[1], t), alt = lerp(a[2], b[2], t) + Math.sin(Math.PI * t) * lift;
+    var c = camOver(lat, lon, alt); setCam(c.pos, c.look);
+  }
+  function pinsFx(lt, active) {
+    G.pins.forEach(function (s) { s.material.opacity = 0.75; });
+    G.gold.forEach(function (o, k) {
+      var on = active === undefined || active === k, pulse = 0.5 + 0.5 * Math.sin(lt * 5 + k);
+      o.g.material.opacity = on ? 1 : 0.55; o.ring.material.opacity = on ? 0.6 * (1 - pulse) : 0;
+      o.ring.scale.setScalar(4 + 10 * pulse * (on ? 1 : 0));
+      o.col.scale.set(1, active === k ? 6 : 2.5, 1);
+    });
+  }
+
+  // ---------- scenes ----------
+  var S = [], CITY0 = [26, 22, 150];
+  var CC = D.cities.map(function (c) { return [c.lat, c.lon, 34]; });
+  var dialG = null, dialFor = -1;
+  S[0] = function (lt, L, p) { // hook: night globe, golden pins
+    G.earth.rotation.y = 0;
+    flyCam([26, 2, 170], CITY0, eio(p), 0); pinsFx(lt);
+    h1.style.opacity = 1; h1.style.transform = 'scale(' + (0.85 + 0.15 * back(lt / 0.4)) + ')';
+    pop(h2, lt, 1.2);
+  };
+  S[1] = function (lt, L, p) { // three signs, one hour
+    flyCam(CITY0, [24, 30, 140], eio(p), 0); pinsFx(lt);
+    pop(s1t, lt, 0.1);
+    chips.forEach(function (c, i) { pop(c, lt, [2.3, 3.4, 5.0][i]); });
+    pop(s1sum, lt, 7.0);
+  };
+  function cityScene(k) {
+    return function (lt, L, p) {
+      var c = D.cities[k], from = k === 0 ? [24, 30, 140] : CC[k - 1];
+      flyCam(from, CC[k], eio(sm(0, 1.3, lt)), k === 0 ? 0 : 40); pinsFx(lt, k);
+      if (dialFor !== k) { dialG = buildDial(c); dialFor = k; }
+      cTitle.innerHTML = '<div class="d t-l"><img src="../../public/flags/' + FLAG[c.country] + '.svg" style="height:56px;border-radius:8px;vertical-align:-6px;margin-inline-end:18px">' + c.name + '</div>';
+      cDay.innerHTML = '<span class="pill d">' + c.dayAr + ' <span class="k">' + c.day + '</span> نوفمبر · <span class="t">5/5</span></span>';
+      pop(cTitle, lt, 0.15); pop(cDay, lt, 0.4);
+      pop(dialEl, lt, 0.5);
+      dialG.win.style.strokeDashoffset = dialG.winL * (1 - eout(sm(0.9, 1.9, lt)));
+      dialG.ctr.style.opacity = sm(1.2, 1.6, lt);
+      dialG.hi.style.opacity = sm(2.2, 2.6, lt);
+      dialG.sun.style.opacity = c.id === 'kuwait-city' ? 0 : sm(3.0, 3.4, lt);
+      legHi.innerHTML = '<span class="pill d" style="font-size:40px;background:rgba(6,20,38,.85);color:#fff;border:3px solid #2dd4bf"><span style="color:#2dd4bf">●</span> مدّ عالٍ <span class="k">' + dialG.hiE.t + '</span> · <span class="k">' + (dialG.hiE.h / 100).toFixed(2) + '</span> م</span>';
+      legSun.innerHTML = c.id === 'kuwait-city' ? '<span class="pill d" style="font-size:40px;background:rgba(6,20,38,.85);color:#fff;border:3px solid #fde68a"><span style="color:#fde68a">●</span> ليلة البدر</span>'
+        : '<span class="pill d" style="font-size:40px;background:rgba(6,20,38,.85);color:#fff;border:3px solid #fbbf24"><span style="color:#fbbf24">●</span> ' + dialG.sunTxt + '</span>';
+      pop(legHi, lt, 2.2); pop(legSun, lt, 3.0);
+      $('#flash').style.opacity = 0;
+    };
+  }
+  for (var k = 0; k < 7; k++) S[2 + k] = cityScene(k);
+  S[9] = function (lt, L, p) { // your city: pull back, all pins
+    var last = CC[6]; flyCam(last, [25, 22, 175], eio(sm(0, 1.6, lt)), 0); pinsFx(lt);
+    G.pins.forEach(function (s, i) { s.material.opacity = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(lt * 4 + i)); s.scale.setScalar(2.4); });
+    pop(y1, lt, 0.2); pop(y2, lt, 1.4);
+  };
+  S[10] = function (lt, L, p) { // end: the full moon
+    G.earth.visible = false; G.pins.concat([]).forEach(function (s) { s.visible = false; }); G.gold.forEach(function (o) { o.g.visible = o.ring.visible = o.col.visible = false; });
+    G.moon.visible = true; var mp = G.moon.position;
+    G.moon.rotation.set(0.05, -Math.PI / 2 + 0.2 - p * 0.3, 0);
+    sun.position.copy(mp.clone().add(new T.Vector3(0.25, 0.1, 1).multiplyScalar(1000))); sun.target.position.copy(mp); sun.target.updateMatrixWorld();
+    setCam(mp.clone().add(new T.Vector3(0, -4, lerp(150, 128, eio(p)))), mp.clone().add(new T.Vector3(0, -4, 0)));
+    pop(z1, lt, 0.2); pop(z2, lt, 1.2); pop(z3, lt, 3.6);
+    $('#flash').style.opacity = 0.8 * (1 - sm(0, 0.35, lt));
+  };
+
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], p = clamp(lt / L);
+    all.forEach(function (e) { e.style.opacity = 0; }); $('#flash').style.opacity = 0;
+    G.earth.visible = true; G.moon.visible = false; G.pins.forEach(function (s) { s.visible = true; s.scale.setScalar(1.6); });
+    G.gold.forEach(function (o) { o.g.visible = o.ring.visible = o.col.visible = true; });
+    S[i](lt, L, p);
+    G.stars.position.copy(cam.position);
+    renderer.render(scene, cam);
+    subAt(t);
+    $('#credit').textContent = i === 10 ? 'Moon: NASA LRO (public domain)' : 'Earth: NASA Blue Marble / Black Marble (public domain)';
+    $('#grain').style.backgroundPosition = Math.floor(rnd() * 256) + 'px ' + Math.floor(rnd() * 256) + 'px';
+  }
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  Promise.all([texFrom(TEX['earth-day']), texFrom(TEX['earth-night']), texFrom(TEX['moon-color'], true), texFrom(TEX['moon-ldem'])]).then(function (tx) {
+    build({ day: tx[0], night: tx[1], moon: tx[2], ldem: tx[3] });
+    window.renderAt = function (t) { seed = 1 + Math.floor(t * 30) * 7919 % 2147483646; drawAt(t); };
+    var q = new URLSearchParams(location.search); window.renderAt(q.has('t') ? +q.get('t') : 0);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Where the sea goes</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 68 (24 Nov 2026), PLAYBOOK format C (a mystery in 30 s), not about fish, no product: where does the sea go
+     at low tide? It doesn't vanish, it moves: the Moon pulls the Earth's water into two bulges (toward the Moon and on
+     the opposite side) and the Earth turns under them, so most coasts get two high tides a day with low tides between.
+     Real photos: Bay of Fundy tide in / tide out, same view (Dylan Kereluk, CC BY 2.0, from video 59). The globe is a
+     north-polar orthographic view rendered from NASA Blue Marble, the Moon from the NASA LRO colour map (public domain,
+     both from video 54; img/credits.json). Earth turns counter-clockwise seen from the north, as it really does.
+     Light-blue brand. End card: arabtides.com. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%); }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 520px; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .t { color: #0d9488; } .r { color: #e11d48; } .b { color: #0284c7; }
+  #brandbar { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 52px; height: 52px; } #brandbar b { color: #0d9488; }
+  .pill { display: inline-block; padding: 14px 36px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 50px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; }
+  .head { left: 30px; right: 30px; top: 220px; text-align: center; color: #0b2540; font-size: 88px; line-height: 1.2; }
+  /* photo card */
+  #pcard { position: absolute; left: 70px; top: 540px; width: 940px; height: 705px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+           box-shadow: 0 30px 70px rgba(11,37,64,.35); background: #0b2540; opacity: 0; will-change: transform, opacity; }
+  #pcard img { position: absolute; left: -8px; top: -8px; width: 940px; height: 705px; object-fit: cover; }
+  #wipe { position: absolute; top: -8px; bottom: -8px; width: 10px; background: #fff; box-shadow: 0 0 30px rgba(255,255,255,.9); opacity: 0; }
+  #flow { position: absolute; inset: 0; }
+  .tag { position: absolute; bottom: 26px; z-index: 3; }
+  .tag .pill { font-size: 46px; padding: 10px 30px; }
+  #tagIn { right: 26px; } #tagOut { left: 26px; }
+  #moved { left: 0; right: 0; top: 1300px; text-align: center; }
+  /* globe */
+  #globe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+  #water { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #earth { position: absolute; width: 540px; height: 540px; left: 150px; top: 640px; border-radius: 50%; box-shadow: 0 30px 60px rgba(11,37,64,.4); }
+  #moon { position: absolute; width: 190px; height: 190px; left: 860px; top: 815px; filter: drop-shadow(0 20px 30px rgba(11,37,64,.4)); }
+  #pull { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #pin { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; }
+  #pin i { position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: #e11d48; border: 6px solid #fff; box-sizing: border-box; box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+  #pin span { position: absolute; left: -60px; top: -86px; width: 120px; text-align: center; }
+  #pin span b { display: inline-block; padding: 4px 18px; border-radius: 16px; background: #e11d48; color: #fff; font-size: 34px; }
+  .glab { position: absolute; top: 560px; }
+  .glab .pill { font-size: 40px; padding: 10px 26px; }
+  #lab1 { left: 640px; } #lab2 { left: 20px; }
+  #chart { position: absolute; left: 90px; top: 1290px; width: 900px; height: 250px; }
+  /* ask */
+  #askhead { top: 220px; font-size: 80px; }
+  #askcard { left: 140px; width: 800px; top: 600px; height: 560px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+             box-shadow: 0 30px 70px rgba(11,37,64,.35); background: url(../video/video-68-where-sea-goes/img/fundy-out.jpg) center / cover; }
+  #share { left: 50%; top: 1080px; margin-left: -85px; width: 170px; height: 170px; border-radius: 50%; background: #0d9488; border: 8px solid #fff; box-sizing: border-box; box-shadow: 0 20px 50px rgba(13,148,136,.5); }
+  #share svg { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; }
+  #url { left: 0; right: 0; top: 1300px; text-align: center; }
+  /* subtitles + credit */
+  #sub { position: absolute; left: 70px; width: 940px; top: 1580px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.8); font-size: 22px; font-family: var(--font-num); direction: ltr; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><svg id="sea" viewBox="0 0 1080 520"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="h1" class="el head d">أين يذهب البحر<br>وقت <span class="b">الجزر</span>؟</div>
+  <div id="h2" class="el head d">لا يختفي…<br>بل <span class="t">ينتقل</span></div>
+  <div id="pcard">
+    <img id="imIn" src="../video/video-68-where-sea-goes/img/fundy-in.jpg" alt="">
+    <img id="imOut" src="../video/video-68-where-sea-goes/img/fundy-out.jpg" alt="">
+    <svg id="flow" viewBox="0 0 924 689"></svg>
+    <div id="wipe"></div>
+    <div id="tagIn" class="tag el d"><span class="pill w">مدّ</span></div>
+    <div id="tagOut" class="tag el d"><span class="pill">جزر</span></div>
+  </div>
+  <div id="moved" class="el d"><span class="pill w">الماء يذهب <span class="t">إلى مكان آخر</span></span></div>
+
+  <div id="h3" class="el head d">القمر <span class="t">يجذب</span> المياه</div>
+  <div id="h4" class="el head d">والأرض تدور…<br>فيأتي المدّ <span class="t">مرتين</span></div>
+  <div id="globe">
+    <svg id="water" viewBox="0 0 1080 1920"></svg>
+    <img id="earth" src="../video/video-68-where-sea-goes/img/earth-polar.png" alt="">
+    <img id="moon" src="../video/video-68-where-sea-goes/img/moon.png" alt="">
+    <svg id="pull" viewBox="0 0 1080 1920"></svg>
+    <div id="pin"><i></i><span class="d"><b>أنت</b></span></div>
+    <div id="lab1" class="glab el d"><span class="pill w">جهة <span class="t">القمر</span></span></div>
+    <div id="lab2" class="glab el d"><span class="pill w">الجهة <span class="t">المقابلة</span></span></div>
+    <svg id="chart" viewBox="0 0 900 250"></svg>
+  </div>
+
+  <div id="askhead" class="el head d">أرسلها لصاحبك<br>الذي يسأل:<br><span class="b">أين ذهب البحر؟</span></div>
+  <div id="askcard" class="el"></div>
+  <div id="share" class="el"><svg viewBox="0 0 100 100"><path d="M56 22 L86 48 L56 74 V60 C36 60 22 66 12 82 C14 58 28 40 56 36 Z" fill="#fff"/></svg></div>
+  <div id="url" class="el"><span class="pill w"><span class="t k">arabtides.com</span></span></div>
+
+  <div id="sub"></div>
+  <div id="credit"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 2.5, 6.5, 13.9, 22.4, 27.9]; // stretched to the voice by voiceover.mjs (timeline.json)
+  var REAL = DESIGN.slice(), TL = null;
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var eio = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function pop(e, lt, a, dy) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')';
+  }
+
+  var SUBS = [
+    ['أين يذهب البحر وقت الجزر؟'],
+    ['لا يختفي…', 'بل ينتقل إلى مكان آخر.'],
+    ['القمر يجذب المياه،', 'فينتفخ البحر في جهة القمر…', 'وفي الجهة المقابلة أيضاً.'],
+    ['والأرض تدور تحت الانتفاخين،', 'فيأتيك المدّ مرتين في اليوم', 'في أكثر السواحل…', 'وبينهما الجزر.'],
+    ['أرسلها لصاحبك الذي يسأل:', 'أين ذهب البحر؟'],
+  ];
+
+  var CX = 420, CY = 910, R = 270;           // Earth centre and radius on the stage
+  var PIN = { r: 0.913, a: 45 };             // Arabia (24°N, 45°E) on the polar view: radius in R, screen angle (deg, y down)
+
+  // the water envelope: a circle that stretches toward the Moon (right) and away from it (left); k = 0..1
+  function waterAt(k, t) {
+    var rx = R + 18 + 120 * k, ry = R + 18 - 14 * k, s = '';
+    s += '<ellipse cx="' + CX + '" cy="' + CY + '" rx="' + (rx + 6 * Math.sin(t * 3)).toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="rgba(14,165,233,.55)" stroke="#fff" stroke-width="6"/>';
+    $('#water').innerHTML = s;
+  }
+  function pullAt(p, t) {
+    if (p <= 0) { $('#pull').innerHTML = ''; return; }
+    var s = '';
+    for (var j = 0; j < 3; j++) {
+      var ph = ((t * 0.9 + j / 3) % 1), x = 840 - ph * 120, o = Math.sin(Math.PI * ph) * p;
+      s += '<path d="M' + (x + 30) + ' ' + (CY - 34) + ' L' + x + ' ' + CY + ' L' + (x + 30) + ' ' + (CY + 34) + '" fill="none" stroke="#0d9488" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="' + o.toFixed(2) + '"/>';
+    }
+    $('#pull').innerHTML = s;
+  }
+  function earthAt(rot) { $('#earth').style.transform = 'rotate(' + (-rot).toFixed(2) + 'deg)'; }
+  function pinAt(rot, show) {
+    var p = $('#pin'); p.style.opacity = show;
+    var a = (PIN.a - rot) * Math.PI / 180, x = CX + Math.cos(a) * PIN.r * R, y = CY + Math.sin(a) * PIN.r * R;
+    p.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    return Math.cos(2 * a);  // +1 under a bulge (high), -1 between (low)
+  }
+  // tide at the pin over one turn, drawn up to fraction f
+  function chartAt(rot0, f) {
+    var W = 900, H = 250, pts = [], N = 120, s = '';
+    s += '<rect x="0" y="0" width="900" height="250" rx="30" fill="#fff" opacity=".92"/>';
+    s += '<text x="870" y="50" direction="rtl" text-anchor="start" font-family="Noto Kufi Arabic" font-weight="800" font-size="34" fill="#0b2540">ارتفاع البحر عندك</text>';
+    for (var j = 0; j <= N * f; j++) {
+      var r = rot0 + 360 * j / N, a = (PIN.a - r) * Math.PI / 180, h = Math.cos(2 * a);
+      pts.push([40 + (W - 80) * j / N, 178 - 50 * h]);
+    }
+    if (pts.length > 1) {
+      s += '<path d="M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + ' L' + pts[pts.length - 1][0].toFixed(1) + ' 236 L40 236Z" fill="rgba(14,165,233,.25)"/>';
+      s += '<path d="M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + '" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>';
+      var e = pts[pts.length - 1];
+      s += '<circle cx="' + e[0].toFixed(1) + '" cy="' + e[1].toFixed(1) + '" r="14" fill="#e11d48" stroke="#fff" stroke-width="5"/>';
+    }
+    // peak labels once reached (high tide = cos(2a) = 1)
+    for (j = 0; j <= N * f; j++) {
+      var r1 = rot0 + 360 * j / N, a1 = (PIN.a - r1) * Math.PI / 180;
+      var r0 = rot0 + 360 * (j - 1) / N, a0 = (PIN.a - r0) * Math.PI / 180, r2 = rot0 + 360 * (j + 1) / N, a2 = (PIN.a - r2) * Math.PI / 180;
+      var h1 = Math.cos(2 * a1);
+      if (j > 0 && h1 >= Math.cos(2 * a0) && h1 >= Math.cos(2 * a2) && h1 > .9) {
+        var x = 40 + (W - 80) * j / N;
+        s += '<text x="' + x.toFixed(1) + '" y="' + (178 - 50 * h1 - 24).toFixed(1) + '" text-anchor="middle" font-family="Noto Kufi Arabic" font-weight="800" font-size="36" fill="#0d9488">مدّ</text>';
+      }
+    }
+    $('#chart').innerHTML = s;
+  }
+
+  // water flowing out of the harbour, toward the open sea (top of the photo)
+  function flowAt(p, t) {
+    if (p <= 0) { $('#flow').innerHTML = ''; return; }
+    var s = '';
+    [[300, 560], [470, 600], [640, 560]].forEach(function (b, j) {
+      for (var m = 0; m < 2; m++) {
+        var ph = ((t * 0.7 + j * 0.23 + m * 0.5) % 1), y = b[1] - ph * 330, o = Math.sin(Math.PI * ph) * p, x = b[0] + (b[0] - 470) * ph * 0.4;
+        s += '<path d="M' + (x - 38) + ' ' + (y + 30) + ' L' + x + ' ' + y + ' L' + (x + 38) + ' ' + (y + 30) + '" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="' + o.toFixed(2) + '"/>';
+      }
+    });
+    $('#flow').innerHTML = s;
+  }
+
+  function seaAt(t) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 520'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp)).toFixed(1); return '<path d="' + p + ' L1080 520Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    $('#sea').innerHTML = w(250, 22, 130, 1.1, '#38bdf8', .35) + w(310, 18, 100, -1.4, '#0ea5e9', .35) + w(380, 14, 80, 0.9, '#0b2540', .9);
+  }
+  function subAt(t) {
+    var el = $('#sub'), i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i];
+    var lead = TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35), dur = TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8);
+    var s0 = REAL[i] + lead, len = ch.map(function (c) { return c.length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    el.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    el.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.25) ? 1 : 0;
+  }
+  function vt(i, lt) { return lt - (TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35)); }
+  function vlen(i) { return TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8); }
+
+  var all = ['#h1', '#h2', '#pcard', '#tagIn', '#tagOut', '#moved', '#h3', '#h4', '#globe', '#lab1', '#lab2', '#askhead', '#askcard', '#share', '#url'];
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], v = vt(i, lt), V = vlen(i);
+    all.forEach(function (s) { $(s).style.opacity = 0; });
+    $('#flow').innerHTML = ''; $('#wipe').style.opacity = 0; $('#chart').innerHTML = ''; $('#pin').style.opacity = 0;
+    seaAt(t);
+    $('#flash').style.opacity = lt < 0.16 && (i === 2 || i === 4) ? 0.35 * (1 - lt / 0.16) : 0;
+    if (i === 0) {
+      // the question on frame 0 over the harbour at high tide; on «الجزر» the photo wipes to low tide
+      var h = $('#h1'); h.style.opacity = 1; h.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      var c = $('#pcard'); c.style.opacity = 1; c.style.transform = 'translateY(' + ((1 - eout(lt / 0.3)) * 90).toFixed(1) + 'px) scale(' + (1 + 0.03 * lt / L) + ')';
+      var w0 = V * 0.45, wp = eio((v - w0) / 0.7);
+      $('#imOut').style.clipPath = 'inset(0 0 0 ' + (100 * (1 - wp)).toFixed(2) + '%)';
+      $('#wipe').style.left = (-8 + 940 * (1 - wp)).toFixed(1) + 'px'; $('#wipe').style.opacity = wp > 0 && wp < 1 ? 1 : 0;
+      $('#tagIn').style.opacity = 1 - wp; $('#tagIn').style.transform = 'none';
+      pop($('#tagOut'), v, w0 + 0.5, 20);
+    } else if (i === 1) {
+      // the water moves away: arrows run out of the harbour toward the open sea
+      pop($('#h2'), lt, 0);
+      var c1 = $('#pcard'); c1.style.opacity = 1; c1.style.transform = 'scale(' + (1.03 + 0.03 * lt / L) + ')';
+      $('#imOut').style.clipPath = 'none';
+      $('#tagOut').style.opacity = 1; $('#tagOut').style.transform = 'none';
+      flowAt(clamp((lt - 0.2) / 0.4), t);
+      pop($('#moved'), v, V * 0.45, 40);
+    } else if (i === 2) {
+      // the Moon arrives, pulls; the water stretches into two bulges; labels on «جهة القمر» and «المقابلة»
+      pop($('#h3'), lt, 0);
+      var g = $('#globe'); g.style.opacity = 1;
+      $('#earth').style.opacity = 1; earthAt(lt * 3);
+      var mp = eout((lt - 0.1) / 0.6); $('#moon').style.opacity = mp; $('#moon').style.transform = 'translateX(' + ((1 - mp) * 200).toFixed(1) + 'px) rotate(' + (lt * 4) + 'deg)';
+      pullAt(clamp((lt - 0.6) / 0.4), t);
+      var k = eio((v - V * 0.3) / (V * 0.45));
+      waterAt(k, t);
+      pop($('#lab1'), v, V * 0.45, 30);
+      pop($('#lab2'), v, V * 0.75, 30);
+    } else if (i === 3) {
+      // the Earth turns once under the bulges; the pin (Arabia) meets two highs; the chart draws them
+      pop($('#h4'), lt, 0);
+      $('#globe').style.opacity = 1; $('#earth').style.opacity = 1; $('#moon').style.opacity = 1; $('#moon').style.transform = 'rotate(' + (lt * 4) + 'deg)';
+      $('#lab1').style.opacity = 0; $('#lab2').style.opacity = 0;
+      pullAt(0.5, t); waterAt(1, t);
+      var ROT0 = -45, f = eio(clamp((lt - 0.4) / (L - 1.0)));   // start with the pin at the bottom (screen angle 90°): between the bulges, low water
+      var rot = ROT0 + 360 * f;
+      earthAt(rot); pinAt(rot, clamp((lt - 0.2) / 0.3));
+      chartAt(ROT0, f);
+      $('#chart').style.opacity = clamp((lt - 0.2) / 0.3);
+    } else {
+      pop($('#askhead'), lt, 0);
+      pop($('#askcard'), lt, 0.2, 120);
+      $('#askcard').style.transform += ' rotate(' + (-2 * eout((lt - 0.2) / 0.6)) + 'deg)';
+      pop($('#share'), lt, 0.8, 40);
+      if (lt > 1.4) $('#share').style.transform = 'scale(' + (1 + 0.06 * Math.sin((lt - 1.4) * 6)) + ')';
+      pop($('#url'), lt, 1.2, 40);
+    }
+    $('#credit').textContent = i === 2 || i === 3 ? 'Earth & Moon: NASA (Blue Marble, LRO) · public domain'
+      : 'Photos: Dylan Kereluk · CC BY 2.0 · Wikimedia Commons';
+    subAt(t);
+    return Promise.resolve();
+  }
+
+  window.setTimeline = function (real, tl) { REAL = real; TL = tl || null; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { return drawAt(t); };
+  if (q.has('cover')) document.body.className = 'cover';
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

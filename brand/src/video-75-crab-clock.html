@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Crab clock</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="kit/reel-kit.css">
+<style>
+  /* Video 75 (4 Dec 2026), Reel kit v2, PLAYBOOK format C ending on the app (asked by the user: "the apps are on Google
+     Play and the App Store"). How does the crab know when low tide comes? Fiddler crabs carry an inner tidal clock:
+     they come out of their burrows when the water leaves and go back in before it returns; kept in a laboratory in
+     constant conditions they stay active on their own beach's tide for weeks (Bennett 1957; Barnwell). The chart in
+     scene 3 is a schematic. Real Commons footage: fiddler crabs, Ogamijima (Nesnad, CC BY-SA 4.0); photo Wilfredor (CC0).
+     Official store badges, unmodified. */
+  #tank { position: absolute; left: 56px; top: 40px; width: 920px; height: 430px; border-radius: 26px; overflow: hidden; border: 8px solid rgba(255,255,255,.85);
+          border-top: 0; box-shadow: 0 20px 50px rgba(0,0,0,.5), inset 0 0 60px rgba(125,211,252,.35); box-sizing: border-box; }
+  #tank img { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #tank i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(115deg, rgba(255,255,255,.28) 0 8%, transparent 8% 13%, rgba(255,255,255,.16) 13% 17%, transparent 17%); }
+  #p2 { background: linear-gradient(180deg, #123a5e, #0b2540); }
+  #lab1 { position: absolute; right: 60px; top: 500px; color: #7dd3fc; font-size: 40px; } #lab2 { position: absolute; left: 60px; top: 500px; color: #fca5a5; font-size: 40px; }
+  #lab3 { position: absolute; left: 0; width: 100%; text-align: center; top: 512px; color: rgba(255,255,255,.6); font-size: 24px; }
+  .scr { position: absolute; border-radius: 44px; background: #0b2540 center top / cover; box-shadow: 0 36px 70px rgba(11,37,64,.5), 0 0 0 8px #0b2540; opacity: 0; }
+  #s2 { width: 424px; height: 858px; left: 328px; top: 462px; z-index: 3; }
+  #s1 { width: 330px; height: 668px; left: 690px; top: 560px; z-index: 2; } #s3 { width: 330px; height: 668px; left: 60px; top: 560px; z-index: 2; }
+  #icon { left: 50%; top: 470px; width: 330px; height: 330px; margin-left: -165px; border-radius: 74px; box-shadow: 0 40px 80px rgba(11,37,64,.4); }
+  #free { left: 50%; top: 835px; white-space: nowrap; padding: 4px 44px; border-radius: 26px; border: 6px solid #fff; background: #0d9488; color: #fff; font-size: 64px; box-shadow: 0 20px 50px rgba(13,148,136,.45); }
+  /* both badges 170 px tall; Google's file has a transparent margin */
+  #b1 { left: 285px; top: 990px; width: 510px; height: 170px; } #b1 img { width: 510px; height: 170px; display: block; }
+  #b2 { left: 254px; top: 1150px; width: 572px; height: 170px; } #b2 img { position: absolute; left: -42px; top: -9px; width: 656px; height: 254px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="rk-bd"></div><div id="rk-frost"></div><div id="rk-night"></div>
+  <div id="rk-prog"></div>
+  <div id="rk-brand"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <!-- 0 hook -->
+  <div id="h0" class="el rk-head d">كيف يعرف <span class="t">السلطعون</span><br>موعد الجزر؟</div>
+  <div id="p0" class="rk-panel"><img class="f" id="f0" alt=""><div class="vig"></div><svg class="ov" id="o0" viewBox="0 0 1032 880"></svg></div>
+
+  <!-- 1 the clock -->
+  <div id="h1" class="el rk-head d">في داخله <span class="t">ساعة!</span></div>
+  <div id="p1" class="rk-panel"><img class="f" id="f1" alt=""><div class="vig"></div><svg class="ov" id="o1" viewBox="0 0 1032 880"></svg>
+    <div id="c1a" class="rk-call n d" style="left:50%; top:750px">ينحسر الماء… <span class="t">فيخرج</span></div>
+    <div id="c1b" class="rk-call n d" style="left:50%; top:750px">قبل عودة المد… <span class="t">يختبئ</span></div></div>
+
+  <!-- 2 the laboratory (night) -->
+  <div id="h2" class="el rk-head d">في المختبر<br><span class="t">بلا بحر ولا مد</span></div>
+  <div id="p2" class="rk-panel"><div id="tank"><img id="claw" src="../video/video-75-crab-clock/img/claw.w.jpg" alt=""><i></i></div>
+    <div id="lab1" class="d">المد على شاطئه</div><div id="lab2" class="d">وقت نشاطه</div>
+    <svg class="ov" id="o2" viewBox="0 0 1032 880"></svg><div id="lab3" class="d">رسم توضيحي</div></div>
+  <div id="st2" class="el rk-stamp d" style="top:1268px; background:#0d9488; font-size:50px; padding:4px 36px">ظلّ على موعده!</div>
+
+  <!-- 3 the app -->
+  <div id="h3" class="el rk-head d">وموعد مينائك؟<br><span class="t">في هاتفك</span></div>
+  <div id="s1" class="scr el"></div><div id="s3" class="scr el"></div><div id="s2" class="scr el"></div>
+
+  <!-- 4 both stores -->
+  <div id="h4" class="el rk-head d">حمّل تطبيق <span class="k">ArabTides</span><br><span class="t">للآيفون وأندرويد</span></div>
+  <img id="icon" class="el" src="../video/video-75-crab-clock/img/icon.png" alt="">
+  <div id="free" class="el d">مجاناً</div>
+  <div id="b1" class="el"><img src="../video/video-75-crab-clock/img/appstore.svg" alt=""></div>
+  <div id="b2" class="el"><img src="../video/video-75-crab-clock/img/gplay.png" alt=""></div>
+
+  <div id="rk-sub"></div>
+  <div id="rk-wipe"></div>
+  <div id="rk-grain"></div>
+  <div id="rk-credit"></div>
+</div>
+<script src="kit/reel-kit.js"></script>
+<script>
+  var DESIGN = [0, 3.12, 10.82, 17.95, 25.86, 30.76]; // FIT=1 voiceover.mjs rewrites this line to the voice
+  var $ = RK.$, IMG = '../video/video-75-crab-clock/img/';
+  [1, 2, 3].forEach(function (n) { $('#s' + n).style.backgroundImage = 'url(' + IMG + 'screen-' + n + '.png)'; });
+  // scene 3 chart: the tide on the crab's beach (blue) and the hours it is active in the laboratory (red, around each low)
+  function chart(p) {
+    var X0 = 60, X1 = 972, Y = 690, A = 85, N = 3.5, d = '', out = '', f = function (u) { return Y - A * Math.cos(u * N * 2 * Math.PI); };
+    for (var i = 0; i <= 200 * RK.clamp(p); i++) { var u = i / 200; d += (i ? 'L' : 'M') + (X0 + u * (X1 - X0)).toFixed(1) + ' ' + f(u).toFixed(1); }
+    for (var k = 0; k < 4; k++) {
+      var lo = (k + 0.5) / N, w = 92, x = X0 + lo * (X1 - X0) - w / 2, g = RK.eout((p - lo) / 0.06);
+      if (g > 0 && x + w < X1 + 10) out += '<rect x="' + x.toFixed(1) + '" y="' + (Y + 125 - 60 * g).toFixed(1) + '" width="' + w + '" height="' + (60 * g).toFixed(1) + '" rx="12" fill="#f43f5e"/>';
+    }
+    return (d ? '<path d="' + d + '" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>' : '') + out;
+  }
+  ReelKit({
+    design: DESIGN,
+    subs: [
+      ['كيف يعرف السلطعون موعد الجزر؟'],
+      ['في داخله ساعة!', 'يخرج من جحره حين ينحسر الماء،', 'ويختبئ قبل أن يعود المد.'],
+      ['نقله العلماء إلى المختبر،', 'بلا بحر ولا مد…', 'فظلّ ينشط على موعد شاطئه.'],
+      ['أما أنت، فموعد مينائك في هاتفك:', 'تطبيقنا يعرض لك', 'المد والجزر كل يوم.'],
+      ['حمّله مجاناً', 'من آب ستور أو جوجل بلاي.'],
+    ],
+    frames: { base: '../video/video-75-crab-clock/footage/frames/', counts: { phook: 96, phole: 120, pmany: 150 } },
+    dark: function (i) { return i === 2; },
+    scene: function (i, c) {
+      var lt = c.lt, v = c.v, V = c.V, L = c.L;
+      if (i === 0) {
+        var h = $('#h0'); h.style.opacity = 1; h.style.transform = 'scale(' + (0.8 + 0.2 * RK.back(lt / 0.35)) + ')';
+        var p = $('#p0'); p.style.opacity = 1; p.style.transform = 'translateY(' + ((1 - RK.eout(lt / 0.3)) * 60).toFixed(1) + 'px)';
+        $('#f0').style.transform = 'scale(' + (1.0 + 0.07 * lt / L) + ')';
+        c.wait.push(c.frame($('#f0'), 'phook', lt / L).then(c.backdrop));
+      } else if (i === 1) {
+        RK.pop($('#h1'), lt, 0.05); RK.panelIn($('#p1'), lt);
+        var cut = V * 0.62, a = v < cut;
+        $('#f1').style.transform = 'scale(' + (1.0 + 0.05 * (a ? lt / cut : (v - cut) / (L - cut))) + ')';
+        c.wait.push((a ? c.frame($('#f1'), 'pmany', lt / (cut + 0.35)) : c.frame($('#f1'), 'phole', (v - cut) / (L - cut))).then(c.backdrop));
+        if (a) RK.pop($('#c1a'), v, V * 0.22, 30, 'translateX(-50%)'); else RK.pop($('#c1b'), v, cut + 0.1, 30, 'translateX(-50%)');
+      } else if (i === 2) {
+        RK.pop($('#h2'), lt, 0.05); RK.panelIn($('#p2'), lt);
+        // claw.w.jpg 1500x996 at width 960, shifted so the crab sits in the tank
+        RK.place($('#claw'), 960, -20, -170, 1 + 0.08 * lt / L, 460, 215);
+        c.wait.push(c.backdrop(IMG + 'claw.w.jpg'));
+        $('#o2').innerHTML = chart((v - V * 0.15) / (V * 0.6));
+        RK.slam($('#st2'), v, V * 0.76, 'translateX(-50%)', -3);
+      } else if (i === 3) {
+        RK.pop($('#h3'), lt, 0.05);
+        c.wait.push(c.backdrop(IMG + 'icon.png'));
+        RK.pop($('#s2'), lt, 0.1, 200);
+        RK.pop($('#s1'), lt, 0.45, 120, 'rotate(' + (5 + Math.sin(c.t)).toFixed(2) + 'deg)');
+        RK.pop($('#s3'), lt, 0.65, 120, 'rotate(' + (-5 - Math.sin(c.t)).toFixed(2) + 'deg)');
+      } else {
+        RK.pop($('#h4'), lt, 0.05);
+        c.wait.push(c.backdrop(IMG + 'icon.png'));
+        RK.pop($('#icon'), lt, 0.1, 120);
+        RK.slam($('#free'), lt, 0.5, 'translateX(-50%)', -3);
+        RK.pop($('#b1'), lt, 0.8, 40); RK.pop($('#b2'), lt, 1.0, 40);
+      }
+    },
+    credit: function (i) {
+      return i < 2 ? 'Footage: Nesnad · CC BY-SA 4.0 · Wikimedia Commons' : i === 2 ? 'Photo: Wilfredor · CC0 · Wikimedia Commons' : 'arabtides.com';
+    }
+  });
+</script>
+</body>
+</html>

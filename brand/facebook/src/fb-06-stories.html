@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — ستوري</title>
+<link rel="stylesheet" href="fb.css">
+<style>
+  /* Two Stories (1080×1920). 1: dawn or sunset poll (leave the middle band for the poll sticker).
+     2: the 2027 calendar with the real PDF cover and a month page (public/calendar), room for the link sticker. */
+  .poll { padding: 0; }
+  .half { position: absolute; inset-inline: 0; height: 50%; overflow: hidden; }
+  .half.dawn { top: 0; background: linear-gradient(180deg, #0b2540 0%, #12507a 45%, #f59e0b 100%); }
+  .half.dusk { bottom: 0; background: linear-gradient(0deg, #0b2540 0%, #3b2a5c 50%, #f97316 100%); }
+  .half svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .half .t { position: absolute; inset-inline: 0; text-align: center; font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 120px; color: #fff;
+             text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+  .dawn .t { top: 300px; } .dusk .t { bottom: 340px; }
+  .q { position: absolute; inset-inline: 80px; top: 120px; text-align: center; font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 64px; color: #fff; z-index: 2; }
+  .poll .waves { display: none; }
+  .poll .foot { color: #e2e8f0; z-index: 3; }
+
+  .cal { text-align: start; }
+  .cal h1 { font-size: 104px; margin-top: 40px; }
+  .pages { position: relative; height: 760px; margin-top: 30px; }
+  .pages img { position: absolute; border-radius: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+  .pages .month { width: 480px; inset-inline-start: 40px; top: 60px; transform: rotate(5deg); }
+  .pages .cover { width: 460px; inset-inline-end: 50px; top: 30px; transform: rotate(-4deg); }
+  .cal .lead { font-size: 44px; margin-top: 10px; }
+  .cal .tap { position: absolute; inset-inline: 0; bottom: 250px; text-align: center; font-size: 42px; color: #e2e8f0; }
+</style>
+</head>
+<body data-count="no">
+
+<!-- 1 POLL -->
+<section class="slide story poll">
+  <div class="half dawn">
+    <svg viewBox="0 0 1080 960" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="540" cy="960" r="170" fill="#fde68a"/>
+      <path d="M0 900 q135 -40 270 0 t270 0 t270 0 t270 0 V960 H0Z" fill="#0f3d5c" opacity=".9"/>
+    </svg>
+    <div class="t">الفجر</div>
+  </div>
+  <div class="half dusk">
+    <svg viewBox="0 0 1080 960" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="540" cy="0" r="170" fill="#fb923c"/>
+      <path d="M0 60 q135 40 270 0 t270 0 t270 0 t270 0 V0 H0Z" fill="#0f3d5c" opacity=".9"/>
+      <path d="M0 960 V820 q135 -40 270 0 t270 0 t270 0 t270 0 V960Z" fill="#0b2540" opacity=".6"/>
+    </svg>
+    <div class="t">الغروب</div>
+  </div>
+  <div class="q">متى تصطاد أكثر؟</div>
+</section>
+
+<!-- 2 CALENDAR -->
+<section class="slide story dark cal">
+  <span class="eyebrow">تقويم الصيد والمدّ والجزر</span>
+  <h1>سنة <span class="accent-dark num">2027</span><br>لميناءك</h1>
+  <p class="lead">كلّ أيام السنة في ملف واحد: المدّ والجزر بالساعة، والقمر، وأفضل ساعات الصيد وتقييم كلّ يوم.</p>
+  <div class="pages">
+    <img class="month" src="../../../public/calendar/month.webp" alt="">
+    <img class="cover" src="../../../public/calendar/cover.webp" alt="">
+  </div>
+  <div class="tap">التفاصيل على الرابط 👇</div>
+</section>
+
+<script src="fb.js"></script>
+</body>
+</html>

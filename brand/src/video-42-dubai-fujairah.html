@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو الفجيرة تسبق دبي</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel, light-blue brand. Safe area: x 90–850, y 230–1440.
+     "Use your own port's table": Fujairah and Dubai are 108 km apart, but on Sat 7 Nov 2026 high water is 07:39 in
+     Fujairah and 10:46 in Dubai (range 2.2 m vs 1.2 m). Curves every 10 min from src/lib/tides.ts (EOT20), UTC+4.
+     Map from video 28's map.js (Natural Earth), cropped below Iran's coast; only Arab ports are named. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.7), transparent 70%), linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .t { color: #0d9488; } .n { color: #0b2540; }
+  .ttl { margin-top: 250px; font-size: 84px; line-height: 1.2; }
+  .sub { margin-top: 16px; font-size: 44px; font-weight: 700; color: #3b6b8a; }
+
+  #s1 .ttl { margin-top: 260px; font-size: 104px; }
+  .clocks { display: flex; gap: 30px; margin-top: 60px; }
+  .clock { width: 400px; padding: 30px 0 34px; border-radius: 36px; background: #fff; box-shadow: 0 20px 50px rgba(11,37,64,.15); }
+  .clock b { display: block; font-size: 46px; }
+  .clock span { display: block; margin-top: 6px; font-family: var(--font-num); font-weight: 800; font-size: 110px; direction: ltr; }
+  .clock.f { border: 6px solid #0d9488; } .clock.f span { color: #0d9488; }
+  .clock.d { border: 6px solid #0b2540; }
+
+  /* shared chart, scenes 2–4 */
+  #chart { position: absolute; left: 90px; top: 580px; width: 900px; height: 820px; border-radius: 34px; background: #fff; box-shadow: 0 20px 50px rgba(11,37,64,.15); opacity: 0; }
+  #chart svg { position: absolute; left: 20px; top: 30px; width: 860px; height: 760px; direction: ltr; overflow: visible; }
+  #chart text { font-family: var(--font-num); font-weight: 700; }
+
+  /* shared map, scenes 5–6 */
+  #map { position: absolute; left: 90px; top: 560px; width: 900px; height: 860px; border-radius: 34px; overflow: hidden; background: #a9dcf7; box-shadow: 0 20px 50px rgba(11,37,64,.15); opacity: 0; }
+  #map svg { width: 900px; height: 860px; display: block; direction: ltr; }
+  #map .lb { font-family: var(--font-display); font-weight: 700; }
+
+  .bars { display: flex; gap: 90px; align-items: flex-end; height: 760px; margin-top: 40px; }
+  .bar { width: 260px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .bar i { display: block; width: 100%; border-radius: 26px 26px 0 0; transform-origin: bottom; }
+  .bar span { font-family: var(--font-num); font-weight: 800; font-size: 72px; direction: ltr; margin-bottom: 14px; }
+  .bar b { font-size: 50px; margin-top: 18px; }
+
+  .ports { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 70px; width: 880px; }
+  .ports div { padding: 18px 36px; border-radius: 26px; background: #fff; box-shadow: 0 10px 26px rgba(11,37,64,.12); font-size: 48px; font-weight: 700; }
+  .ports div.on { background: #0d9488; color: #fff; }
+  .url { font-family: var(--font-num); font-weight: 800; font-size: 78px; color: #0d9488; direction: ltr; }
+
+  #s9 .save { margin-top: 70px; font-size: 140px; }
+  #s9 .p { margin-top: 30px; font-size: 64px; font-weight: 700; line-height: 1.35; }
+  #s9 .no { margin-top: 30px; display: inline-block; padding: 14px 44px; border-radius: 999px; background: #0b2540; color: #fde68a; font-size: 60px; font-weight: 800; }
+  #s9 .url { margin-top: 50px; }
+
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+  #bwaves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 160px; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bwaves" viewBox="0 0 3240 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60c135-40 270-40 405 0s270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0v100H0z" fill="rgba(13,148,136,.10)"/>
+    <path id="bw2" d="M0 100c135-30 270-30 405 0s270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0v60H0z" fill="rgba(13,148,136,.16)"/>
+  </svg>
+
+  <div id="chart"><svg viewBox="0 0 860 760"></svg></div>
+  <div id="map"><svg viewBox="0 0 900 860"></svg></div>
+
+  <div class="scene" id="s1">
+    <div class="d ttl">الفجيرة تسبق دبي<br><span class="t">بـ <span class="k">3</span> ساعات</span></div>
+    <div class="sub">أعلى المدّ · السبت <span class="k">7</span> نوفمبر</div>
+    <div class="clocks">
+      <div class="clock f"><b>الفجيرة</b><span id="c1">07:39</span></div>
+      <div class="clock d"><b>دبي</b><span id="c2">10:46</span></div>
+    </div>
+  </div>
+  <div class="scene" id="s2"><div class="d ttl">وصلت بجدول دبي؟</div><div class="sub">الفجيرة في <span class="k">10:46</span>: الماء ينزل ⬇️</div></div>
+  <div class="scene" id="s3"><div class="d ttl"><span class="t">الفجيرة</span>: <span class="k">07:39</span></div><div class="sub">أعلى المدّ صباحاً</div></div>
+  <div class="scene" id="s4"><div class="d ttl">دبي: <span class="k">10:46</span></div><div class="sub">الفرق: <span class="k">3</span> ساعات و<span class="k">7</span> دقائق</div></div>
+  <div class="scene" id="s5"><div class="d ttl">المسافة: <span class="t"><span class="k">108</span> كم فقط</span></div></div>
+  <div class="scene" id="s6"><div class="d ttl">المدّ يأتي من المحيط</div><div class="sub">ويحتاج وقتاً ليدخل الخليج</div></div>
+  <div class="scene" id="s7">
+    <div class="d ttl">والارتفاع أيضاً</div>
+    <div class="bars">
+      <div class="bar"><span class="t">2.2 m</span><i style="height:560px;background:linear-gradient(#2dd4bf,#0d9488)"></i><b>الفجيرة</b></div>
+      <div class="bar"><span>1.2 m</span><i style="height:305px;background:linear-gradient(#1e4b73,#0b2540)"></i><b>دبي</b></div>
+    </div>
+  </div>
+  <div class="scene" id="s8">
+    <div class="d ttl">افتح جدول<br><span class="t">ميناءك أنت</span></div>
+    <div class="sub">لا جدول أقرب مدينة كبيرة</div>
+    <div class="ports"><div>أبوظبي</div><div>دبي</div><div>أم القيوين</div><div>رأس الخيمة</div><div class="on">الفجيرة</div><div>+<span class="k">58</span> ميناء</div></div>
+    <div class="url" style="margin-top:70px">arabtides.com</div>
+  </div>
+  <div class="scene" id="s9">
+    <div class="d ttl">احفظ الفيديو</div>
+    <div class="save">🔖</div>
+    <div class="p">وتحقّق من مدّ ميناءك<br>قبل أن تخرج</div>
+    <div class="no">لا من دبي</div>
+    <div class="url">arabtides.com</div>
+  </div>
+
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+</div>
+
+<script src="../video/video-28-new-ports-2/map.js"></script>
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(parent, tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; parent.appendChild(e); return e; }
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 4, 8.5, 13.5, 17, 21, 27, 33, 38, 44];
+  var D = DESIGN;
+
+  // Sat 7 Nov 2026, 00:00–24:00 local (UTC+4), every 10 min, cm (src/lib/tides.ts)
+  var FUJ = [-5,-10,-15,-19,-24,-27,-31,-34,-36,-38,-39,-40,-41,-40,-40,-38,-37,-34,-32,-28,-25,-20,-16,-11,-6,-1,5,11,17,23,29,35,41,46,52,57,62,67,71,75,79,82,84,86,87,88,88,88,87,86,83,81,77,73,69,64,58,52,46,39,31,24,16,8,-1,-9,-18,-27,-35,-44,-52,-61,-69,-77,-84,-91,-98,-104,-110,-115,-120,-123,-127,-129,-131,-132,-133,-133,-132,-130,-128,-124,-121,-116,-111,-106,-99,-93,-85,-78,-70,-62,-53,-44,-35,-26,-17,-8,0,9,18,26,34,42,49,56,63,69,74,79,84,87,91,93,95,96,97,97,97,95,94,92,89,86,82,78,73,68,63,58,52,46,40,34,28];
+  var DXB = [35,32,28,25,21,18,14,10,6,2,-2,-6,-10,-14,-18,-21,-25,-28,-31,-34,-37,-39,-41,-43,-45,-46,-47,-47,-47,-47,-47,-46,-44,-43,-41,-38,-35,-32,-29,-25,-21,-17,-13,-8,-3,1,6,11,16,21,25,30,34,39,43,46,50,53,56,58,60,62,63,64,64,64,64,63,62,60,58,56,54,51,47,44,40,36,32,28,23,18,14,9,4,-1,-5,-10,-15,-19,-24,-28,-32,-36,-39,-43,-46,-48,-51,-53,-55,-56,-57,-58,-58,-58,-57,-56,-55,-53,-51,-48,-45,-42,-39,-35,-31,-27,-23,-18,-13,-9,-4,1,5,10,14,18,23,26,30,33,36,39,41,44,45,46,47,48,48,48,47,46,45];
+  var HF = 7 * 60 + 39, HD = 10 * 60 + 46;
+
+  // ---- chart
+  var cs = $('#chart svg'), X = function (m) { return 60 + m / 1440 * 770; }, Y = function (cm) { return 340 - cm * 1.95; };
+  mk(cs, 'line', { x1: 60, x2: 830, y1: Y(0), y2: Y(0), stroke: 'rgba(11,37,64,.15)', 'stroke-width': 2, 'stroke-dasharray': '8 10' });
+  [[0, '00:00'], [360, '06:00'], [720, '12:00'], [1080, '18:00'], [1440, '24:00']].forEach(function (a) { mk(cs, 'text', { x: X(a[0]), y: 740, 'font-size': 30, 'text-anchor': 'middle', fill: '#7fa6c0' }, a[1]); });
+  function path(arr) { return arr.map(function (h, i) { return (i ? 'L' : 'M') + X(i * 10).toFixed(1) + ' ' + Y(h).toFixed(1); }).join(' '); }
+  var fl = mk(cs, 'path', { d: path(FUJ), fill: 'none', stroke: '#0d9488', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  var dl = mk(cs, 'path', { d: path(DXB), fill: 'none', stroke: '#0b2540', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  var FL = fl.getTotalLength(), DL = dl.getTotalLength(); fl.style.strokeDasharray = FL; dl.style.strokeDasharray = DL;
+  var lgF = mk(cs, 'text', { x: X(1300), y: Y(97) - 24, 'font-size': 30, 'text-anchor': 'middle', fill: '#0d9488' }, 'Fujairah'); lgF.textContent = 'الفجيرة'; lgF.setAttribute('font-family', 'Reem Kufi');
+  var lgD = mk(cs, 'text', { x: X(1240), y: Y(30) + 62, 'font-size': 30, 'text-anchor': 'middle', fill: '#0b2540' }, 'دبي'); lgD.setAttribute('font-family', 'Reem Kufi');
+  // 10:46 at Fujairah (scene 2): a marker on the falling limb
+  var fAt = FUJ[Math.round(HD / 10)];
+  var m2 = mk(cs, 'g', {}); mk(m2, 'line', { x1: X(HD), x2: X(HD), y1: 40, y2: 690, stroke: '#f43f5e', 'stroke-width': 4, 'stroke-dasharray': '10 8' });
+  mk(m2, 'circle', { cx: X(HD), cy: Y(fAt), r: 14, fill: '#f43f5e', stroke: '#fff', 'stroke-width': 5 }); mk(m2, 'text', { x: X(HD) + 16, y: 30, 'font-size': 32, fill: '#f43f5e' }, '10:46 ⬇');
+  // peaks (scenes 3–4) and the gap bracket
+  var pF = mk(cs, 'g', {}); mk(pF, 'circle', { cx: X(HF), cy: Y(88), r: 14, fill: '#0d9488', stroke: '#fff', 'stroke-width': 5 }); mk(pF, 'text', { x: X(HF), y: Y(88) - 28, 'font-size': 34, 'text-anchor': 'middle', fill: '#0d9488' }, '07:39');
+  var pD = mk(cs, 'g', {}); mk(pD, 'circle', { cx: X(HD), cy: Y(64), r: 14, fill: '#0b2540', stroke: '#fff', 'stroke-width': 5 }); mk(pD, 'text', { x: X(HD) + 20, y: Y(64) - 28, 'font-size': 34, fill: '#0b2540' }, '10:46');
+  var br = mk(cs, 'g', {}); mk(br, 'path', { d: 'M' + X(HF) + ' 50 V36 H' + X(HD) + ' V50', fill: 'none', stroke: '#f59e0b', 'stroke-width': 5 }); mk(br, 'text', { x: (X(HF) + X(HD)) / 2, y: 24, 'font-size': 32, 'text-anchor': 'middle', fill: '#b45309' }, '3h 07m');
+
+  // ---- map (lon 54.6–57.6, lat 23.6–26.5; Iran's coast stays above the crop)
+  var M = window.MAP, ms = $('#map svg');
+  var px = function (lon) { return (lon - M.L0) * M.K * M.C; }, py = function (lat) { return (M.B1 - lat) * M.K; };
+  var vx0 = px(54.55), vw = px(57.65) - vx0, vh = vw * 860 / 900, vy0 = py(26.45);
+  var g = mk(ms, 'g', { transform: 'translate(' + (-vx0 * 900 / vw) + ',' + (-vy0 * 900 / vw) + ') scale(' + (900 / vw) + ')' });
+  mk(g, 'path', { d: M.other, fill: '#e2e8f0', stroke: '#cbd5e1', 'stroke-width': .3 });
+  mk(g, 'path', { d: M.arab, fill: '#f5f0e6', stroke: '#c8bfae', 'stroke-width': .3 });
+  var S = 900 / vw, P = function (lon, lat) { return [(px(lon) - vx0) * S, (py(lat) - vy0) * S]; };
+  var fj = P(56.36, 25.12), db = P(55.3, 25.27);
+  var dist = mk(ms, 'line', { x1: db[0], y1: db[1], x2: fj[0], y2: fj[1], stroke: '#f59e0b', 'stroke-width': 7, 'stroke-dasharray': '16 12' });
+  var distT = mk(ms, 'text', { x: (db[0] + fj[0]) / 2, y: (db[1] + fj[1]) / 2 + 70, 'font-size': 52, 'text-anchor': 'middle', fill: '#b45309', 'font-family': 'Inter', 'font-weight': 800 }, '108 km');
+  // the tide wave: from the open ocean, round the Musandam tip, into the Gulf
+  var wpts = [P(57.6, 24.4), P(57.0, 25.2), P(56.75, 26.25), P(56.2, 26.4), P(55.6, 25.9), P(55.35, 25.4)];
+  var wd = 'M' + wpts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+  var wave = mk(ms, 'path', { d: wd, fill: 'none', stroke: '#0d9488', 'stroke-width': 14, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .85 });
+  var WL = wave.getTotalLength(); wave.style.strokeDasharray = WL;
+  var head = mk(ms, 'circle', { r: 20, fill: '#0d9488', stroke: '#fff', 'stroke-width': 6 });
+  var ocean = mk(ms, 'text', { x: P(57.25, 24.0)[0], y: P(57.25, 24.0)[1], 'font-size': 40, 'text-anchor': 'middle', fill: '#0f6f86', 'font-family': 'Reem Kufi', 'font-weight': 700 }, 'المحيط');
+  var gulf = mk(ms, 'text', { x: P(54.95, 26.0)[0], y: P(54.95, 26.0)[1], 'font-size': 40, 'text-anchor': 'middle', fill: '#0f6f86', 'font-family': 'Reem Kufi', 'font-weight': 700 }, 'الخليج');
+  function pin(p, name, col) { var e = mk(ms, 'g', {}); mk(e, 'circle', { cx: p[0], cy: p[1], r: 22, fill: col, stroke: '#fff', 'stroke-width': 7 }); mk(e, 'text', { x: p[0], y: p[1] - 40, 'font-size': 50, 'text-anchor': 'middle', fill: col, 'font-family': 'Reem Kufi', 'font-weight': 700 }, name); return e; }
+  var pinD = pin(db, 'دبي', '#0b2540'), pinF = pin(fj, 'الفجيرة', '#0d9488');
+
+  var fmt = function (m) { m = Math.round(m); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+
+  function drawAt(t) {
+    var last = D.length - 1, sv = [1 - seg(t, D[1] - .3, D[1])];
+    for (var n = 1; n < last - 1; n++) sv.push(vis(t, D[n], D[n + 1], .35));
+    sv.push(seg(t, D[last - 1], D[last - 1] + .5, out));
+    sv.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+
+    // 1: the two clocks run up to their high-water times from frame 1
+    var c = seg(t, 0, 1.1, out); $('#c1').textContent = fmt(HF * c); $('#c2').textContent = fmt(HD * c);
+    document.querySelectorAll('.clock').forEach(function (el, k) { el.style.transform = 'scale(' + (1 + .03 * Math.sin(t * 5 + k)) + ')'; });
+
+    // chart: scenes 2–4
+    var ch = Math.min(seg(t, D[1], D[1] + .5, out), 1 - seg(t, D[4] - .35, D[4])); $('#chart').style.opacity = ch;
+    fl.style.strokeDashoffset = FL * (1 - seg(t, D[1] + .3, D[1] + 2.2, function (x) { return clamp(x); }));
+    lgF.style.opacity = seg(t, D[1] + 2, D[1] + 2.4);
+    m2.style.opacity = Math.min(seg(t, D[1] + 2.4, D[1] + 2.9), 1 - seg(t, D[2] - .3, D[2]));
+    pF.style.opacity = seg(t, D[2] + .4, D[2] + .9);
+    dl.style.strokeDashoffset = DL * (1 - seg(t, D[3] + .2, D[3] + 2, function (x) { return clamp(x); }));
+    lgD.style.opacity = seg(t, D[3] + 1.8, D[3] + 2.2);
+    pD.style.opacity = seg(t, D[3] + 1.2, D[3] + 1.6);
+    br.style.opacity = seg(t, D[3] + 2, D[3] + 2.5);
+
+    // map: scenes 5–6
+    var mp = Math.min(seg(t, D[4], D[4] + .5, out), 1 - seg(t, D[6] - .35, D[6])); $('#map').style.opacity = mp;
+    pinD.style.opacity = seg(t, D[4] + .3, D[4] + .7); pinF.style.opacity = seg(t, D[4] + .6, D[4] + 1);
+    var dp = seg(t, D[4] + 1, D[4] + 2.2); dist.style.strokeDashoffset = 0; dist.setAttribute('x2', db[0] + (fj[0] - db[0]) * dp); dist.setAttribute('y2', db[1] + (fj[1] - db[1]) * dp);
+    dist.style.opacity = Math.min(1, dp * 5) * (1 - seg(t, D[5], D[5] + .4)); distT.style.opacity = seg(t, D[4] + 2, D[4] + 2.4) * (1 - seg(t, D[5], D[5] + .4));
+    var wv = seg(t, D[5] + .6, D[5] + 4.2, function (x) { return clamp(x); });
+    wave.style.strokeDashoffset = WL * (1 - wv); wave.style.opacity = .85 * seg(t, D[5] + .4, D[5] + .6);
+    var hp = wave.getPointAtLength(WL * wv); head.setAttribute('cx', hp.x); head.setAttribute('cy', hp.y); head.style.opacity = seg(t, D[5] + .4, D[5] + .6) * (1 - seg(t, D[5] + 4.2, D[5] + 4.6));
+    ocean.style.opacity = gulf.style.opacity = seg(t, D[5] + .2, D[5] + .6);
+
+    // 7: bars grow
+    document.querySelectorAll('#s7 .bar').forEach(function (el, k) { var p = seg(t, D[6] + .8 + k * .9, D[6] + 1.8 + k * .9, out); el.querySelector('i').style.transform = 'scaleY(' + p + ')'; el.querySelector('span').style.opacity = seg(t, D[6] + 1.6 + k * .9, D[6] + 2 + k * .9); });
+
+    // 8: ports, Fujairah lit
+    document.querySelectorAll('#s8 .ports div').forEach(function (el, k) { var a = D[7] + 1 + k * .25; show(el, seg(t, a, a + .3), 20 * (1 - seg(t, a, a + .4, out))); });
+    show($('#s8 .url'), seg(t, D[7] + 2.8, D[7] + 3.2), 0);
+
+    // 9: end
+    var a9 = D[8], sb = seg(t, a9 + .3, a9 + .7, out); $('#s9 .save').style.transform = 'scale(' + ((.5 + .5 * sb) * (1 + .05 * Math.sin(t * 5))) + ')'; $('#s9 .save').style.opacity = sb;
+    show($('#s9 .p'), seg(t, a9 + .8, a9 + 1.2), 0);
+    var nn = seg(t, a9 + 2, a9 + 2.4, out); $('#s9 .no').style.opacity = nn; $('#s9 .no').style.transform = 'scale(' + (1.3 - .3 * nn) + ')';
+    show($('#s9 .url'), seg(t, a9 + 2.6, a9 + 3), 0);
+
+    $('#bwaves').style.transform = 'translateX(' + ((t * 50) % 810) + 'px)';
+    $('#bw2').style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)';
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

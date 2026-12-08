@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sea bream changes sex</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 63 (23 Nov 2026), PLAYBOOK format C (a mystery in 30 s), no product: the gilthead sea bream (Sparus aurata,
+     الدنيس / دوراد / وراطة) is born male and most become female after about two years (protandry), because a big female
+     carries far more eggs; so the biggest bream you catch is usually a female, and the small one you release is
+     tomorrow's female. Real Commons footage (credits in video/video-63-bream-sex/footage/raw/credits.json) and the fish
+     guide photo (src/data/fish-photos.json). Light-blue brand. End card: arabtides.com/fish/dorade. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%); }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 520px; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  #brandbar { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 52px; height: 52px; } #brandbar b { color: #0d9488; }
+  .pill { display: inline-block; padding: 16px 38px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill .f { color: #fda4af; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; } .pill.w .f { color: #e11d48; }
+  .m { color: #0284c7; } .f { color: #e11d48; }
+  /* sex badges: blue male, rose female, drawn (no font glyphs) */
+  .sx { position: absolute; width: 150px; height: 150px; border-radius: 50%; border: 8px solid #fff; box-sizing: border-box; box-shadow: 0 18px 40px rgba(0,0,0,.4); }
+  .sx svg { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; }
+  .sx.male { background: #0284c7; } .sx.fem { background: #e11d48; }
+  /* hook */
+  #big { left: 30px; right: 30px; top: 220px; text-align: center; color: #0b2540; font-size: 104px; line-height: 1.2; }
+  .card { position: absolute; left: 70px; width: 940px; height: 560px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+          box-shadow: 0 30px 70px rgba(11,37,64,.35); background: #0b2540; opacity: 0; will-change: transform, opacity; }
+  .card img.ft { position: absolute; left: -8px; top: -8px; width: 940px; height: 560px; }
+  .card img.green { filter: contrast(1.35) saturate(1.15) brightness(.95); }
+  #hcard { top: 520px; }
+  #hsx { left: 50%; top: 1010px; margin-left: -75px; z-index: 3; opacity: 0; }
+  #names { left: 0; right: 0; top: 1200px; text-align: center; }
+  #names .pill { font-size: 44px; padding: 12px 30px; margin: 0 6px; }
+  /* age */
+  #agehead { left: 40px; right: 40px; top: 230px; text-align: center; color: #0b2540; font-size: 78px; line-height: 1.25; }
+  .age { position: absolute; bottom: 700px; opacity: 0; text-align: center; will-change: transform, opacity; }
+  .age .ph { border-radius: 28px; border: 7px solid #fff; box-shadow: 0 22px 50px rgba(11,37,64,.35); background: url(../../public/fish/dorade.webp) 30% 52% / cover; }
+  .age .sx { position: relative; display: block; margin: -60px auto 0; width: 116px; height: 116px; border-width: 7px; }
+  .age .sx svg { width: 72px; height: 72px; }
+  .age .lb { margin-top: 14px; font-size: 44px; color: #0b2540; line-height: 1.25; white-space: nowrap; }
+  #a1 { right: 50px; } #a1 .ph { width: 250px; height: 165px; }
+  #a2 { right: 335px; } #a2 .ph { width: 310px; height: 205px; }
+  #a3 { right: 680px; } #a3 .ph { width: 350px; height: 300px; }
+  #a3 .sx.male, #a3 .sx.fem { position: absolute; left: 50%; margin: 0 0 0 -58px; top: 243px; }
+  #a3 .lb { margin-top: 74px; }
+  #agebar { left: 60px; width: 960px; top: 1270px; height: 26px; border-radius: 13px; overflow: hidden; background: #e2e8f0; }
+  #agebar i { position: absolute; top: 0; bottom: 0; right: 0; width: 0; background: linear-gradient(270deg, #0284c7 0%, #0284c7 58%, #e11d48 72%, #e11d48 100%); }
+  #ageline { left: 0; right: 0; top: 1340px; text-align: center; }
+  /* why: eggs */
+  #whyhead { left: 40px; right: 40px; top: 230px; text-align: center; color: #0b2540; font-size: 84px; line-height: 1.2; }
+  #wcard { top: 520px; }
+  #eggs { position: absolute; inset: 0; }
+  #wsx { left: 70px; top: 470px; z-index: 3; opacity: 0; }
+  #whyline { left: 0; right: 0; top: 1150px; text-align: center; }
+  #whyline .pill { font-size: 58px; }
+  /* catch */
+  #chead { left: 30px; right: 30px; top: 220px; text-align: center; color: #0b2540; font-size: 76px; line-height: 1.22; }
+  #ccard { top: 470px; height: 500px; }
+  #csx { left: 70px; top: 420px; z-index: 3; opacity: 0; }
+  #small { left: 90px; right: 90px; top: 1040px; height: 230px; box-sizing: border-box; border-radius: 36px; background: #fff; box-shadow: 0 26px 60px rgba(11,37,64,.3);
+           display: flex; align-items: center; gap: 28px; padding: 0 30px; color: #0b2540; }
+  #small .ph { flex: 0 0 240px; height: 160px; border-radius: 22px; background: url(../../public/fish/dorade.webp) 30% 52% / cover; position: relative; }
+  #small .ph .sx { width: 92px; height: 92px; border-width: 6px; left: -22px; bottom: -26px; }
+  #small .ph .sx svg { width: 56px; height: 56px; }
+  #small .tx { font-size: 52px; line-height: 1.3; }
+  #small .tx small { display: block; font-size: 40px; color: #e11d48; }
+  /* ask */
+  #askhead { left: 30px; right: 30px; top: 240px; text-align: center; color: #0b2540; font-size: 96px; line-height: 1.22; }
+  #askcard { left: 140px; width: 800px; top: 560px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box; height: 533px;
+             box-shadow: 0 30px 70px rgba(11,37,64,.35); background: url(../../public/fish/dorade.webp) center / cover; }
+  #asx1 { left: 110px; top: 1010px; } #asx2 { left: 820px; top: 1010px; }
+  #share { left: 50%; top: 1000px; margin-left: -85px; width: 170px; height: 170px; border-radius: 50%; background: #0d9488; border: 8px solid #fff; box-sizing: border-box; box-shadow: 0 20px 50px rgba(13,148,136,.5); }
+  #share svg { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; }
+  #url { left: 0; right: 0; top: 1225px; text-align: center; }
+  /* subtitles + credit */
+  #sub { position: absolute; left: 70px; width: 940px; top: 1580px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.8); font-size: 22px; font-family: var(--font-num); direction: ltr; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><svg id="sea" viewBox="0 0 1080 520"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="big" class="el d">الدنيس يولد <span class="m">ذكراً</span><br>…ثم يصير <span class="f">أنثى</span>!</div>
+  <div id="hcard" class="card"><img class="ft" id="ftRock" alt=""></div>
+  <div id="hsx" class="sx male"></div>
+  <div id="names" class="el"><span class="pill w d">دنيس</span><span class="pill w d">دوراد</span><span class="pill w d">وراطة</span></div>
+
+  <div id="agehead" class="el d">في أول <span class="m">سنتين</span>: <span class="m">ذكر</span><br>ثم يصير <span class="f">أنثى</span></div>
+  <div id="a1" class="age d"><div class="ph"></div><span class="sx male"></span><div class="lb">السنة <span class="k">1</span></div></div>
+  <div id="a2" class="age d"><div class="ph"></div><span class="sx male"></span><div class="lb">السنة <span class="k">2</span></div></div>
+  <div id="a3" class="age d"><div class="ph"></div><span class="sx male"></span><span class="sx fem"></span><div class="lb">بعدها: <span class="f">أنثى</span></div></div>
+  <div id="agebar" class="el"><i></i></div>
+  <div id="ageline" class="el"><span class="pill d">يكبر الجسم… <span class="f">فتتحول</span></span></div>
+
+  <div id="whyhead" class="el d">لماذا؟</div>
+  <div id="wcard" class="card"><img class="ft green" id="ftPair" alt=""><svg id="eggs" viewBox="0 0 924 544"></svg></div>
+  <div id="wsx" class="sx fem"></div>
+  <div id="whyline" class="el"><span class="pill d">أنثى كبيرة = <span class="f">بيض أكثر بكثير</span></span></div>
+
+  <div id="chead" class="el d">أكبر دنيسة تصطادها؟<br>غالباً <span class="f">أنثى</span></div>
+  <div id="ccard" class="card"><img class="ft green" id="ftSwim" alt=""></div>
+  <div id="csx" class="sx fem"></div>
+  <div id="small" class="el d"><div class="ph"><span class="sx male"></span></div><div class="tx">الصغيرة… أطلقها<small>هي أنثى الغد</small></div></div>
+
+  <div id="askhead" class="el d">أرسلها لصاحبك<br>الذي يصطاد <span class="m">الدنيس</span></div>
+  <div id="askcard" class="el"></div>
+  <div id="asx1" class="sx male el"></div><div id="asx2" class="sx fem el"></div>
+  <div id="share" class="el"><svg viewBox="0 0 100 100"><path d="M56 22 L86 48 L56 74 V60 C36 60 22 66 12 82 C14 58 28 40 56 36 Z" fill="#fff"/></svg></div>
+  <div id="url" class="el"><span class="pill w"><span class="t k">arabtides.com/fish/dorade</span></span></div>
+
+  <div id="sub"></div>
+  <div id="credit"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 3.6, 10.0, 14.2, 22.0, 26.0]; // stretched to the voice by voiceover.mjs (timeline.json)
+  var REAL = DESIGN.slice(), TL = null;
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function pop(e, lt, a, dy) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')';
+  }
+  function slam(e, lt, a, rot) {
+    var p = clamp((lt - a) / 0.28);
+    e.style.opacity = lt < a ? 0 : Math.min(1, p * 2);
+    e.style.transform = 'scale(' + (2.3 - 1.3 * back(p)) + ') rotate(' + (rot || 0) + 'deg)';
+  }
+
+  var MALE = '<svg viewBox="0 0 100 100"><circle cx="42" cy="58" r="24" fill="none" stroke="#fff" stroke-width="11"/><path d="M59 41 L82 18 M60 18 H82 V40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var FEM = '<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="24" fill="none" stroke="#fff" stroke-width="11"/><path d="M50 62 V92 M36 78 H64" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>';
+  document.querySelectorAll('.sx.male').forEach(function (e) { e.innerHTML = MALE; });
+  document.querySelectorAll('.sx.fem').forEach(function (e) { e.innerHTML = FEM; });
+
+  var SUBS = [
+    ['الدنيس يولد ذكراً…', 'ثم يصير أنثى!'],
+    ['في أول سنتين من عمره', 'يكون ذكراً،', 'ثم يتحول أكثر الدنيس إلى إناث.'],
+    ['والسبب؟', 'الأنثى الكبيرة تحمل بيضاً أكثر بكثير.'],
+    ['لذلك أكبر دنيسة تصطادها', 'هي غالباً أنثى…', 'والصغيرة التي تطلقها', 'هي أنثى الغد.'],
+    ['أرسلها لصاحبك الذي يصطاد الدنيس.'],
+  ];
+
+  // footage frames (video/video-63-bream-sex/footage/extract.sh); a..b is the part of the clip used
+  var FT = { rock: 109, pair: 150, swim: 150 };
+  function frame(el, clip, p, a, b) {
+    var n = FT[clip], i = 1 + Math.round((a + clamp(p) * (b - a)) * (n - 1));
+    var src = '../video/video-63-bream-sex/footage/frames/' + clip + '/f' + String(i).padStart(3, '0') + '.jpg';
+    if (el.getAttribute('src') === src && el.complete) return Promise.resolve();
+    return new Promise(function (res) { el.onload = el.onerror = function () { res(); }; el.setAttribute('src', src); });
+  }
+
+  // eggs: small amber spheres drifting up from the fish (fixed seeds so every render is the same)
+  var EGG = []; (function () { var s = 7; var r = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    for (var k = 0; k < 140; k++) EGG.push([r() * 924, 544 + r() * 60, 8 + r() * 9, 0.15 + r() * 2.4, 50 + r() * 90, r() * 6.28]); })();
+  function eggsAt(lt) {
+    var s = '';
+    EGG.forEach(function (e) {
+      var age = lt - 0.9 - e[3]; if (age < 0) return;
+      var y = e[1] - age * e[4] * 1.6, x = e[0] + 14 * Math.sin(age * 2 + e[5]);
+      if (y < -20) return;
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + e[2].toFixed(1) + '" fill="#fde68a" stroke="#f59e0b" stroke-width="2" opacity="' + clamp(age / 0.3).toFixed(2) * 0.9 + '"/>';
+    });
+    $('#eggs').innerHTML = s;
+  }
+
+  function seaAt(t) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 520'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp)).toFixed(1); return '<path d="' + p + ' L1080 520Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    $('#sea').innerHTML = w(250, 22, 130, 1.1, '#38bdf8', .35) + w(310, 18, 100, -1.4, '#0ea5e9', .35) + w(380, 14, 80, 0.9, '#0b2540', .9);
+  }
+
+  function subAt(t) {
+    var el = $('#sub'), i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i];
+    var lead = TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35), dur = TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8);
+    var s0 = REAL[i] + lead, len = ch.map(function (c) { return c.length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    el.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    el.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.25) ? 1 : 0;
+  }
+  // seconds into the voice of the current line (for syncing to a word)
+  function vt(i, lt) { return lt - (TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35)); }
+  function vlen(i) { return TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8); }
+
+  var all = ['#big', '#hcard', '#hsx', '#names', '#agehead', '#a1', '#a2', '#a3', '#agebar', '#ageline', '#whyhead', '#wcard', '#wsx', '#whyline',
+             '#chead', '#ccard', '#csx', '#small', '#askhead', '#askcard', '#asx1', '#asx2', '#share', '#url'];
+  function drawAt(t) {
+    var wait = [];
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], v = vt(i, lt), V = vlen(i);
+    all.forEach(function (s) { $(s).style.opacity = 0; });
+    seaAt(t);
+    $('#flash').style.opacity = lt < 0.16 && i > 0 ? 0.35 * (1 - lt / 0.16) : 0;
+    if (i === 0) {
+      // words on frame 0; the male badge, then it flips to female on «أنثى» (about 70% into the line)
+      var b = $('#big'); b.style.opacity = 1; b.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      pop($('#hcard'), lt, 0, 110);
+      $('#ftRock').style.transform = 'scale(' + (1.04 + 0.08 * lt / L) + ')';
+      wait.push(frame($('#ftRock'), 'rock', lt / L, 0, 0.62));
+      var flip = V * 0.72, sx = $('#hsx');
+      if (v < flip) { sx.className = 'sx male'; sx.innerHTML = MALE; slam(sx, lt, 0.5, -6); }
+      else {
+        var p = clamp((v - flip) / 0.3);
+        sx.className = 'sx fem'; sx.innerHTML = FEM; sx.style.opacity = 1;
+        sx.style.transform = 'rotateY(' + (180 * (1 - eout(p))).toFixed(1) + 'deg) scale(' + (1 + 0.25 * Math.sin(Math.PI * p)).toFixed(3) + ')';
+      }
+      $('#flash').style.opacity = v > flip && v < flip + 0.18 ? 0.3 * (1 - (v - flip) / 0.18) : 0;
+      pop($('#names'), lt, 1.0, 40);
+    } else if (i === 1) {
+      // year 1, year 2 (male), then the big one turns female on «إلى إناث» (end of the line)
+      pop($('#agehead'), lt, 0);
+      pop($('#a1'), lt, 0.3, 80); pop($('#a2'), lt, 0.9, 80); pop($('#a3'), lt, 1.6, 80);
+      var turn = V * 0.78, a3 = $('#a3'), m = a3.querySelector('.sx.male'), f = a3.querySelector('.sx.fem');
+      var tp = clamp((v - turn) / 0.3);
+      m.style.opacity = 1 - tp; f.style.opacity = tp;
+      f.style.transform = 'scale(' + (v < turn ? 0.3 : 2.0 - 1.0 * back(tp)).toFixed(3) + ')';
+      if (v > turn) a3.querySelector('.ph').style.borderColor = 'rgb(255,' + Math.round(255 - 200 * eout(tp)) + ',' + Math.round(255 - 180 * eout(tp)) + ')';
+      else a3.querySelector('.ph').style.borderColor = '#fff';
+      $('#agebar').style.opacity = clamp((lt - 0.3) / 0.3);
+      $('#agebar i').style.width = (100 * eout((lt - 0.3) / (L - 1.2))).toFixed(1) + '%';
+      pop($('#ageline'), lt, Math.max(2.4, turn + 0.35), 40);
+    } else if (i === 2) {
+      // «والسبب؟» then the eggs rise from the fish on «بيضاً»
+      pop($('#whyhead'), lt, 0);
+      pop($('#wcard'), lt, 0.15, 110);
+      wait.push(frame($('#ftPair'), 'pair', lt / L, 0, 0.3));
+      eggsAt(lt);
+      slam($('#wsx'), lt, 1.4, -8);
+      pop($('#whyline'), lt, 1.9, 40);
+    } else if (i === 3) {
+      pop($('#chead'), lt, 0);
+      pop($('#ccard'), lt, 0.15, 110);
+      wait.push(frame($('#ftSwim'), 'swim', lt / L, 0, 0.8));
+      slam($('#csx'), lt, V * 0.42, 6);
+      pop($('#small'), lt, V * 0.55 + 0.35, 90);
+    } else {
+      pop($('#askhead'), lt, 0);
+      pop($('#askcard'), lt, 0.2, 120);
+      $('#askcard').style.transform += ' rotate(' + (-2 * eout((lt - 0.2) / 0.6)) + 'deg)';
+      slam($('#asx1'), lt, 0.7, -8); slam($('#asx2'), lt, 0.9, 8);
+      pop($('#share'), lt, 1.0, 40);
+      if (lt > 1.6) $('#share').style.transform = 'scale(' + (1 + 0.06 * Math.sin((lt - 1.6) * 6)) + ')';
+      pop($('#url'), lt, 1.4, 40);
+    }
+    $('#credit').textContent = i === 0 ? 'Footage: EsMynt (Cambrils Club Natació) · CC BY-SA 4.0 · Wikimedia Commons'
+      : i === 2 || i === 3 ? 'Footage: Francesco Ranieri · CC BY-SA 4.0 · Wikimedia Commons'
+      : 'Photo: Julien Renoult · CC BY 4.0 · Wikimedia Commons';
+    subAt(t);
+    return Promise.all(wait);
+  }
+
+  window.setTimeline = function (real, tl) { REAL = real; TL = tl || null; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { return drawAt(t); };
+  if (q.has('cover')) document.body.className = 'cover';
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

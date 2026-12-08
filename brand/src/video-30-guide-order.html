@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو اطلب الدليل</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel. Frames are rendered by calling window.renderAt(seconds). Safe area: x 90–930, y 230–1480.
+     The paid guide: what is in it (src/lib/shop.ts: 44 pages, 10 chapters, 52 fish, 12-month calendar), how to order
+     on arabtides.com/guide, and the WELCOME25 promotion code (made in Stripe, not in the repo; shown as 25% off,
+     no final price). Delivery is instant: Stripe's success page shows a link to the PDF. The checkout screen is a plain drawing, not a copy of Stripe's page. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: radial-gradient(800px 500px at 50% 30%, rgba(253, 230, 138, .12), transparent 65%),
+                linear-gradient(180deg, #06162a 0%, #0b2540 45%, #0f3d5c 62%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  .fish, .star, .bubble { left: 0; top: 0; }
+  .fish { position: absolute; width: 150px; height: 75px; margin: -37px 0 0 -75px; will-change: transform; }
+  .star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .bubble { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); }
+  #sky, #shore { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #waves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 220px; }
+
+  .code { display: inline-flex; align-items: center; gap: 18px; padding: 16px 40px; border-radius: 22px; border: 4px dashed var(--sand); background: rgba(253,230,138,.12);
+          font-family: var(--font-num); font-weight: 800; font-size: 72px; color: var(--sand); letter-spacing: .06em; direction: ltr; }
+  .off { display: inline-block; padding: 10px 34px; border-radius: 999px; background: var(--coral); color: #fff; font-weight: 800; font-size: 60px; }
+
+  #s1 .q { margin-top: 260px; font-size: 104px; line-height: 1.2; }
+  #s1 .cv { width: 340px; margin-top: 50px; border-radius: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.6); rotate: -4deg; }
+  #s1 .row { display: flex; gap: 26px; align-items: center; margin-top: 40px; }
+
+  #s2 .h { margin-top: 260px; font-size: 96px; line-height: 1.2; }
+  #s2 .stats { display: flex; gap: 22px; margin-top: 60px; }
+  #s2 .st { width: 260px; padding: 28px 0; border-radius: 34px; background: rgba(6,22,42,.75); border: 3px solid rgba(255,255,255,.16); }
+  #s2 .st b { display: block; font-family: var(--font-num); font-size: 96px; color: var(--lagoon); line-height: 1.1; }
+  #s2 .st span { font-size: 42px; font-weight: 700; }
+  #s2 .cv { width: 380px; margin-top: 60px; border-radius: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+
+  #s3 .h { margin-top: 250px; font-size: 88px; }
+  .fan { position: relative; width: 100%; height: 470px; margin-top: 40px; }
+  .fan img { position: absolute; top: 0; left: 50%; margin-left: -150px; width: 300px; height: 424px; border-radius: 10px; box-shadow: 0 24px 50px rgba(0,0,0,.5); transform-origin: 50% 100%; }
+  .list { display: flex; flex-direction: column; gap: 16px; margin-top: 30px; width: 900px; }
+  .list div { display: flex; gap: 22px; align-items: center; padding: 18px 30px; border-radius: 26px; background: rgba(6,22,42,.85); border: 2px solid rgba(255,255,255,.14); font-size: 44px; font-weight: 700; text-align: start; }
+  .list i { font-style: normal; font-size: 54px; }
+
+  /* order scenes: a step title on top, one phone below */
+  .stp { margin-top: 240px; display: flex; align-items: center; gap: 24px; }
+  .stp .n { width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; background: var(--sand); color: #0b2540; font-family: var(--font-num); font-weight: 800; font-size: 60px; flex: none; }
+  .stp .d { font-size: 70px; line-height: 1.2; text-align: start; }
+  #phone { position: absolute; left: 310px; top: 560px; width: 460px; height: 900px; border-radius: 60px; background: #0f172a; border: 8px solid #334155; box-shadow: 0 40px 90px rgba(0,0,0,.6); opacity: 0; overflow: hidden; }
+  #phone .scr { position: absolute; inset: 14px; border-radius: 46px; overflow: hidden; background: #0b2540; }
+  .pg { position: absolute; inset: 0; padding: 40px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  #pg1 .url { font-family: var(--font-num); font-size: 22px; color: #94a3b8; background: rgba(255,255,255,.08); padding: 8px 18px; border-radius: 14px; direction: ltr; }
+  #pg1 img { width: 230px; margin-top: 30px; border-radius: 8px; box-shadow: 0 16px 30px rgba(0,0,0,.5); }
+  #pg1 .t { font-size: 30px; font-weight: 700; margin-top: 22px; line-height: 1.35; }
+  #pg1 .pr { font-family: var(--font-num); font-weight: 800; font-size: 54px; margin-top: 14px; direction: ltr; }
+  #pg1 .btn { margin-top: 20px; width: 100%; padding: 22px 0; border-radius: 22px; background: var(--coral); font-size: 34px; font-weight: 800; }
+  #pg2 { background: #f8fafc; color: #0f172a; text-align: start; align-items: stretch; direction: ltr; font-family: var(--font-num); }
+  #pg2 .tt { font-size: 24px; color: #64748b; font-weight: 600; }
+  #pg2 .item { font-family: var(--font-body); direction: rtl; text-align: right; font-size: 26px; font-weight: 700; margin-top: 18px; line-height: 1.4; }
+  #pg2 .amt { font-size: 56px; font-weight: 800; margin-top: 8px; }
+  #pg2 .amt s { color: #94a3b8; font-size: 38px; margin-right: 10px; }
+  #pg2 .link { margin-top: 26px; font-size: 26px; font-weight: 700; color: #4f46e5; }
+  #pg2 .inp { margin-top: 26px; height: 74px; border-radius: 14px; border: 3px solid #cbd5e1; display: flex; align-items: center; padding: 0 20px; font-size: 32px; font-weight: 800; letter-spacing: .05em; }
+  #pg2 .inp .cur { width: 3px; height: 38px; background: #4f46e5; margin-left: 3px; }
+  #pg2 .ok { margin-top: 16px; display: inline-flex; align-self: flex-start; gap: 10px; padding: 8px 18px; border-radius: 12px; background: #dcfce7; color: #166534; font-size: 26px; font-weight: 800; }
+  #pg2 .pay { margin-top: auto; padding: 24px 0; border-radius: 16px; background: #4f46e5; color: #fff; text-align: center; font-size: 30px; font-weight: 800; }
+  #pg3 { justify-content: center; }
+  #pg3 .chk { width: 130px; height: 130px; border-radius: 50%; background: #22c55e; display: grid; place-items: center; font-size: 80px; font-weight: 800; box-shadow: 0 0 0 16px rgba(34,197,94,.2); }
+  #pg3 .t { font-size: 38px; font-weight: 800; line-height: 1.35; margin-top: 30px; }
+  #pg3 .s { font-size: 26px; color: #94a3b8; margin-top: 10px; }
+  #pg3 .dl { margin-top: 34px; width: 100%; padding: 24px 0; border-radius: 22px; background: var(--lagoon); color: #062033; font-size: 32px; font-weight: 800; }
+  #pg3 .pdf { white-space: nowrap; margin-top: 26px; padding: 14px 28px; border-radius: 16px; background: rgba(255,255,255,.1); font-size: 28px; display: flex; gap: 14px; align-items: center; }
+  #pg3 .pdf b { background: var(--coral); padding: 4px 12px; border-radius: 8px; font-family: var(--font-num); font-size: 22px; }
+  #tap { position: absolute; left: 0; top: 0; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; background: rgba(255,255,255,.55); border: 4px solid #fff; opacity: 0; }
+  .side { position: absolute; top: 1478px; left: 90px; right: 90px; text-align: center; font-size: 40px; font-weight: 700; color: var(--sand); padding: 16px 20px; border-radius: 26px; background: rgba(6,22,42,.9); border: 2px solid rgba(253,230,138,.5); }
+  .side .en { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+
+  #s7 .h { margin-top: 270px; font-size: 92px; }
+  .trust { display: flex; flex-direction: column; gap: 22px; margin-top: 60px; width: 860px; }
+  .trust div { display: flex; gap: 26px; align-items: center; padding: 26px 36px; border-radius: 30px; background: rgba(6,22,42,.85); border: 2px solid rgba(255,255,255,.16); font-size: 48px; font-weight: 700; text-align: start; }
+  .trust i { font-style: normal; font-size: 64px; }
+
+  #s8 { justify-content: flex-start; padding-top: 270px; }
+  #s8 .cv { width: 300px; border-radius: 10px; box-shadow: 0 30px 70px rgba(0,0,0,.6); rotate: -3deg; }
+  #s8 .p { font-size: 60px; font-weight: 700; margin-top: 40px; }
+  #s8 .url { font-family: var(--font-num); font-weight: 800; font-size: 80px; color: var(--lagoon); margin-top: 10px; direction: ltr; }
+  #s8 .code { margin-top: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="stars"></div>
+  <svg id="sky" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a63"/><stop offset="1" stop-color="#0e5a66"/></linearGradient></defs>
+    <rect x="0" y="1180" width="1080" height="740" fill="url(#sea)"/>
+    <line x1="0" x2="1080" y1="1180" y2="1180" stroke="#5eead4" stroke-width="4" opacity=".5"/>
+  </svg>
+  <svg id="shore" viewBox="0 0 1080 1920" aria-hidden="true">
+    <path d="M0 1172 C120 1172 250 1190 330 1235 C400 1275 430 1330 470 1420 L0 1420 Z" fill="#c9b27a" opacity=".85"/>
+    <path d="M0 1186 C110 1186 230 1204 300 1244 C360 1280 392 1330 424 1420" fill="none" stroke="#f4f8f9" stroke-width="5" opacity=".5"/>
+    <g fill="#16324a">
+      <rect x="720" y="1150" width="360" height="34" rx="6"/>
+      <path d="M700 1184 l22 -34 h18 v34z"/>
+      <rect x="760" y="1184" width="16" height="70"/><rect x="860" y="1184" width="16" height="70"/><rect x="960" y="1184" width="16" height="70"/>
+      <path d="M985 1150 L995 1068 H1035 L1045 1150 Z"/>
+      <rect x="988" y="1052" width="54" height="18" rx="4"/>
+    </g>
+    <path d="M995 1110 H1035 M992 1130 H1040" stroke="#f43f5e" stroke-width="9" opacity=".8"/>
+    <circle id="lamp" cx="1015" cy="1044" r="12" fill="#fde68a"/>
+  </svg>
+  <div class="layer" id="bubbles"></div>
+  <div class="layer" id="fishLayer"></div>
+
+  <div class="scene" id="s1">
+    <div class="d q">تريد أن تعرف<br>متى تخرج للصيد؟</div>
+    <img class="cv" src="../../public/guide/cover.jpg" alt="">
+    <div class="row"><span class="off k">-25%</span><span class="code">WELCOME25</span></div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="d h">دليل القمر والمدّ<br>والجزر للصيادين</div>
+    <div class="stats">
+      <div class="st"><b>44</b><span>صفحة</span></div>
+      <div class="st"><b>10</b><span>فصول</span></div>
+      <div class="st"><b>PDF</b><span>هاتف أو طباعة</span></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="d h">ماذا في الداخل؟</div>
+    <div class="fan">
+      <img src="../../public/guide/sample-moon-phases.jpg" alt="" style="translate:-200px 30px;rotate:-14deg">
+      <img src="../../public/guide/sample-calendar.jpg" alt="" style="translate:200px 30px;rotate:14deg">
+      <img src="../../public/guide/sample-fish.jpg" alt="">
+    </div>
+    <div class="list">
+      <div><i>🌙</i>أطوار القمر والمدّ والجزر</div>
+      <div><i>⏱️</i>الفترات الكبرى والصغرى</div>
+      <div><i>🐟</i><span><span class="k">52</span> نوعاً: متى يأكل وبأي طُعم</span></div>
+      <div><i>📅</i><span>تقويم <span class="k">12</span> شهراً مع مواسم المنع</span></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="stp"><span class="n">1</span><span class="d">افتح الرابط في البايو<br>واضغط «اشترِ الدليل الآن»</span></div>
+  </div>
+  <div class="scene" id="s5">
+    <div class="stp"><span class="n">2</span><span class="d">أضف الرمز<br>في صفحة الدفع</span></div>
+    <div class="side">اضغط «<span class="en">Add promotion code</span>» أو «إضافة رمز ترويجي»</div>
+  </div>
+  <div class="scene" id="s6">
+    <div class="stp"><span class="n">3</span><span class="d">ادفع، وحمّل الدليل<br><span style="color:var(--sand)">فوراً ⚡</span></span></div>
+    <div class="side">الرابط يظهر فور الدفع · لا انتظار للبريد</div>
+  </div>
+
+  <div id="phone"><div class="scr">
+    <div class="pg" id="pg1">
+      <div class="url">arabtides.com/guide</div>
+      <img src="../../public/guide/cover.jpg" alt="">
+      <div class="t">دليل القمر والمدّ والجزر<br>للصيادين</div>
+      <div class="pr">2.99$</div>
+      <div class="btn" id="btn1">اشترِ الدليل الآن</div>
+    </div>
+    <div class="pg" id="pg2">
+      <div class="tt">ArabTides</div>
+      <div class="item">دليل القمر والمدّ والجزر للصيادين</div>
+      <div class="amt" id="amt">$2.99</div>
+      <div class="link" id="lnk">Add promotion code</div>
+      <div class="inp" id="inp"><span id="typed"></span><span class="cur"></span></div>
+      <div class="ok" id="ok">✓ WELCOME25 · −25%</div>
+      <div class="pay">Pay</div>
+    </div>
+    <div class="pg" id="pg3">
+      <div class="chk">✓</div>
+      <div class="t">تم الدفع بنجاح</div>
+      <div class="s">دليلك جاهز الآن</div>
+      <div class="dl" id="dl">⬇️ تحميل الدليل</div>
+      <div class="pdf" id="pdf"><b>PDF</b><span class="k">44</span> صفحة</div>
+    </div>
+  </div><div id="tap"></div></div>
+
+  <div class="scene" id="s7">
+    <div class="d h">اشترِ مطمئناً</div>
+    <div class="trust">
+      <div><i>💳</i>دفعة واحدة، بلا اشتراك</div>
+      <div><i>🔒</i>دفع آمن عبر <span class="k">Stripe</span></div>
+      <div><i>⚡</i>تحميل فوري بعد الدفع</div>
+      <div><i>↩️</i>ضمان استرداد المبلغ</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s8">
+    <img class="cv" src="../../public/guide/cover.jpg" alt="">
+    <div class="p">الرابط في البايو</div>
+    <div class="url">arabtides.com/guide</div>
+    <div class="code">WELCOME25 <span style="font-size:48px">-25%</span></div>
+  </div>
+
+  <svg id="waves" viewBox="0 0 3240 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90c135-45 270-45 405 0s270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0v130H0z" fill="rgba(45,212,191,.10)"/>
+    <path id="w2" d="M0 140c135-36 270-36 405 0s270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0v80H0z" fill="rgba(45,212,191,.16)"/>
+  </svg>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var seed = 30, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 6, 11, 20, 26, 33, 41, 47, 53];
+  var D = DESIGN;
+
+  var COLORS = [['#2dd4bf', '#14b8a6'], ['#fde68a', '#f5c94a'], ['#5eead4', '#0d9488'], ['#fca5a5', '#f87171'], ['#93c5fd', '#60a5fa']];
+  var fish = [];
+  for (var i = 0; i < 8; i++) {
+    var c = COLORS[i % COLORS.length], el = document.createElement('div');
+    el.className = 'fish';
+    el.innerHTML = '<svg viewBox="0 0 150 75" width="150" height="75">' +
+      '<path class="tail" d="M108 37 L146 12 L138 37 L146 62 Z" fill="' + c[1] + '"/>' +
+      '<path d="M58 14 Q72 -2 88 16 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="62" cy="37" rx="54" ry="25" fill="' + c[0] + '"/>' +
+      '<path d="M70 40 Q82 50 92 42" fill="none" stroke="' + c[1] + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="31" r="6.5" fill="#0b2540"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>';
+    $('#fishLayer').appendChild(el);
+    fish.push({ el: el, tail: el.querySelector('.tail'), ph: rnd() * 6.28, sc: .65 + rnd() * .4 });
+  }
+  function putFish(f, x, y, dir, t, w, o) {
+    var bob = Math.sin(t * 2.2 + f.ph) * 8;
+    f.el.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px) scale(' + (dir > 0 ? -f.sc : f.sc) + ',' + f.sc + ')';
+    f.el.style.opacity = o;
+    f.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * w + f.ph) * 14) + ' 108 37)');
+  }
+  var stars = [], bubbles = [];
+  for (var j = 0; j < 60; j++) { var s = document.createElement('div'); s.className = 'star'; $('#stars').appendChild(s); var r = .5 + rnd(); s.style.transform = 'translate(' + (rnd() * 1080) + 'px,' + (rnd() * 1120) + 'px) scale(' + r + ')'; stars.push({ el: s, ph: rnd() * 6.28, sp: 1 + rnd() * 2 }); }
+  for (var b = 0; b < 12; b++) { var e = document.createElement('div'); e.className = 'bubble'; var sz = 10 + rnd() * 20; e.style.width = e.style.height = sz + 'px'; $('#bubbles').appendChild(e); bubbles.push({ el: e, x: 480 + rnd() * 560, y0: rnd() * 600, v: 50 + rnd() * 60 }); }
+
+  var CODE = 'WELCOME25';
+  function tap(x, y, t, a) { var p = seg(t, a, a + .6, function (x) { return clamp(x); }); $('#tap').style.opacity = p > 0 && p < 1 ? 1 - p : 0; $('#tap').style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (.6 + p) + ')'; }
+
+  function drawAt(t) {
+    $('#waves').style.transform = 'translateX(' + ((t * 50) % 810) + 'px)';
+    $('#w2').style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)';
+    bubbles.forEach(function (q) { var y = 1260 + ((q.y0 - t * q.v) % 600 + 600) % 600; q.el.style.transform = 'translate(' + (q.x + Math.sin(t * 1.5 + q.y0) * 12) + 'px,' + y + 'px)'; q.el.style.opacity = .45; });
+    stars.forEach(function (q) { q.el.style.opacity = .35 + .45 * (.5 + .5 * Math.sin(t * q.sp + q.ph)); });
+    $('#lamp').style.opacity = .6 + .4 * Math.sin(t * 3);
+
+    var last = D.length - 1, sv = [1 - seg(t, D[1] - .4, D[1])];
+    for (var n = 1; n < last - 1; n++) sv.push(vis(t, D[n], D[n + 1]));
+    sv.push(seg(t, D[last - 1], D[last - 1] + .5, out));
+    sv.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+
+    // 1: hook up at frame 1, then the cover and the code
+    show($('#s1 .q'), 1, 0);
+    var cv = seg(t, .5, 1.1, out); $('#s1 .cv').style.opacity = cv; $('#s1 .cv').style.transform = 'scale(' + (.8 + .2 * cv) + ')';
+    var cd = seg(t, 1.5, 2, out); $('#s1 .row').style.opacity = cd; $('#s1 .row').style.transform = 'scale(' + ((.7 + .3 * cd) * (1 + .03 * Math.sin(t * 5) * cd)) + ')';
+
+    // 2: stats pop
+    document.querySelectorAll('#s2 .st').forEach(function (el, k) { var a = D[1] + .6 + k * .35; el.style.opacity = seg(t, a, a + .3); el.style.transform = 'scale(' + (.7 + .3 * seg(t, a, a + .5, out)) + ')'; });
+
+    // 3: pages fan out, then the list
+    document.querySelectorAll('#s3 .fan img').forEach(function (el, k) { var a = D[2] + .3 + k * .25; el.style.opacity = seg(t, a, a + .3); });
+    document.querySelectorAll('#s3 .list div').forEach(function (el, k) { var a = D[2] + 1.6 + k * 1.3; show(el, seg(t, a, a + .4), 30 * (1 - seg(t, a, a + .5, out))); });
+
+    // 4–6: the phone walks through the order; pg1 → tap Buy → pg2 → tap link → type code → applied → pay → pg3
+    var ph = Math.min(seg(t, D[3], D[3] + .6, out), 1 - seg(t, D[6] - .4, D[6]));
+    $('#phone').style.opacity = ph; $('#phone').style.transform = 'translateY(' + (80 * (1 - seg(t, D[3], D[3] + .7, out))) + 'px)';
+    var to2 = seg(t, D[4] - .2, D[4] + .3), to3 = seg(t, D[5] + 2.2, D[5] + 2.7);
+    $('#pg1').style.opacity = 1 - to2; $('#pg2').style.opacity = Math.min(to2, 1 - to3); $('#pg3').style.opacity = to3;
+    $('#btn1').style.transform = 'scale(' + (1 - .06 * Math.sin(Math.PI * seg(t, D[3] + 3.5, D[3] + 3.9, function (x) { return clamp(x); }))) + ')';
+    tap(230, 770, t, D[3] + 3.5);
+    var a5 = D[4];
+    $('#lnk').style.opacity = 1 - seg(t, a5 + 2, a5 + 2.3);
+    var inpO = seg(t, a5 + 2, a5 + 2.3); $('#inp').style.opacity = inpO;
+    var typed = Math.floor(clamp((t - (a5 + 2.4)) / 2.2) * CODE.length);
+    $('#typed').textContent = CODE.slice(0, typed);
+    $('#inp .cur').style.opacity = Math.sin(t * 8) > 0 ? 1 : 0;
+    $('#inp').style.borderColor = typed > 0 ? '#4f46e5' : '#cbd5e1';
+    var okp = seg(t, a5 + 5, a5 + 5.4, out); $('#ok').style.opacity = okp; $('#ok').style.transform = 'scale(' + (.8 + .2 * okp) + ')';
+    $('#amt').innerHTML = okp > .5 ? '<s>$2.99</s> −25%' : '$2.99';
+    if (t < a5 + 1.5) tap(230, 770, t, D[3] + 3.5); else if (t < a5 + 3) tap(130, 285, t, a5 + 1.6); else tap(230, 800, t, D[5] + 1.6);
+    if (t > D[5] + 1) tap(230, 820, t, D[5] + 1.4);
+    // success page: the check pops, a tap on the download link, the PDF appears
+    if (t > D[5] + 3.6) tap(215, 600, t, D[5] + 3.9);
+    var ck = seg(t, D[5] + 2.5, D[5] + 3, out); $('#pg3 .chk').style.transform = 'scale(' + (.4 + .6 * ck) + ')';
+    $('#dl').style.transform = 'scale(' + (1 - .06 * Math.sin(Math.PI * seg(t, D[5] + 3.9, D[5] + 4.3, function (x) { return clamp(x); }))) + ')';
+    var pd = seg(t, D[5] + 4.4, D[5] + 4.8, out); $('#pdf').style.opacity = pd; $('#pdf').style.transform = 'scale(' + (.8 + .2 * pd) + ')';
+    show($('#s5 .side'), seg(t, a5 + 1, a5 + 1.4), 0);
+    show($('#s6 .side'), seg(t, D[5] + 3, D[5] + 3.4), 0);
+
+    // 7: trust rows
+    document.querySelectorAll('#s7 .trust div').forEach(function (el, k) { var a = D[6] + .5 + k * .6; show(el, seg(t, a, a + .4), 30 * (1 - seg(t, a, a + .5, out))); });
+
+    // 8: end card with the code pulsing
+    var a8 = D[7];
+    var c8 = seg(t, a8, a8 + .7, out); $('#s8 .cv').style.transform = 'rotate(-3deg) scale(' + (.7 + .3 * c8) + ')';
+    show($('#s8 .p'), seg(t, a8 + .5, a8 + .9), 0); show($('#s8 .url'), seg(t, a8 + .8, a8 + 1.2), 0);
+    var cc = seg(t, a8 + 1.3, a8 + 1.8, out); $('#s8 .code').style.opacity = cc; $('#s8 .code').style.transform = 'scale(' + ((.7 + .3 * cc) * (1 + .03 * Math.sin(t * 5) * cc)) + ')';
+
+    fish.forEach(function (f, i) {
+      var dir = i % 2 ? 1 : -1, sp = 45 + i * 8;
+      var lane = t * sp + i * 210, x = dir > 0 ? 480 + (lane % 700) - 60 : 1140 - (lane % 700);
+      putFish(f, x, 1600 + (i % 4) * 55, dir, t, 8, clamp(t / .5));
+    });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

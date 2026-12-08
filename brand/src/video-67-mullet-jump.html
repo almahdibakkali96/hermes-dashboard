@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Why mullet jump</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 67 (24 Nov 2026), PLAYBOOK format C (a mystery in 30 s), no product: why does the grey mullet (Mugil cephalus,
+     بوري / ميد) jump out of the water? Practical payoff first (a jumping mullet = the school is in front of you, maybe
+     with a predator behind it), then the two explanations scientists give (escaping a predator, gulping air when the
+     water is low in oxygen; not settled), then the bait from the fish guide (bread paste, small hook, float).
+     Real Commons footage (credits in video/video-67-mullet-jump/footage/raw/credits.json): Red Sea schools and a
+     houndfish beside a mullet school (Kora27), Canary Islands shallows (Frank Vincentz); the leaping fish is the
+     public-domain FMIB engraving "Jumping Mullet" cut out (img/leap.png); end card photo from the fish guide
+     (src/data/fish-photos.json, Diego Delso). Light-blue brand. End card: arabtides.com/fish/boori. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%); }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 520px; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .t { color: #0d9488; } .r { color: #e11d48; }
+  #brandbar { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 52px; height: 52px; } #brandbar b { color: #0d9488; }
+  .pill { display: inline-block; padding: 16px 38px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill .r { color: #fda4af; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; } .pill.w .r { color: #e11d48; }
+  .pill.red { background: #e11d48; }
+  .head { left: 30px; right: 30px; top: 220px; text-align: center; color: #0b2540; font-size: 92px; line-height: 1.2; }
+  .card { position: absolute; left: 70px; width: 940px; height: 560px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+          box-shadow: 0 30px 70px rgba(11,37,64,.35); background: #0b2540; opacity: 0; will-change: transform, opacity; }
+  .card img.ft { position: absolute; left: -8px; top: -8px; width: 940px; height: 560px; }
+  /* hook: the leap */
+  #big { font-size: 104px; }
+  #hcard { top: 660px; }
+  #leapbox { position: absolute; left: 0; top: 0; width: 1080px; height: 676px; overflow: hidden; z-index: 4; pointer-events: none; }
+  #leap { position: absolute; left: 0; top: 0; width: 330px; height: 127px; transform-origin: 50% 50%; filter: drop-shadow(0 16px 20px rgba(11,37,64,.35)); }
+  #drops { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 5; pointer-events: none; }
+  #names { left: 0; right: 0; top: 1260px; text-align: center; }
+  #names .pill { font-size: 46px; padding: 12px 34px; margin: 0 8px; }
+  /* payoff */
+  #pcard { top: 560px; }
+  #ptag1 { left: 0; right: 0; top: 1160px; text-align: center; }
+  #ptag2 { left: 0; right: 0; top: 1160px; text-align: center; }
+  /* why */
+  #wcard { top: 470px; height: 480px; }
+  .why { position: absolute; left: 90px; right: 90px; height: 150px; border-radius: 34px; background: #fff; box-shadow: 0 18px 44px rgba(11,37,64,.22);
+         display: flex; align-items: center; gap: 28px; padding: 0 34px; box-sizing: border-box; opacity: 0; font-size: 54px; color: #0b2540; }
+  .why i { flex: none; width: 100px; height: 100px; border-radius: 50%; display: block; position: relative; }
+  .why i svg { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; }
+  #w1 { top: 1000px; } #w1 i { background: #e11d48; }
+  #w2 { top: 1175px; } #w2 i { background: #0284c7; }
+  #unsure { left: 50%; top: 1345px; white-space: nowrap; padding: 10px 40px; border-radius: 24px; border: 6px solid #fff; background: #0b2540; color: #fff;
+            font-size: 56px; line-height: 1.3; box-shadow: 0 20px 50px rgba(11,37,64,.45); }
+  #bub { position: absolute; inset: 0; }
+  /* bait */
+  #bcard { top: 470px; height: 500px; }
+  #baits { left: 0; right: 0; top: 1030px; display: flex; justify-content: center; gap: 30px; opacity: 1; }
+  .bait { width: 290px; height: 300px; border-radius: 36px; background: #fff; box-shadow: 0 18px 44px rgba(11,37,64,.22); display: flex; flex-direction: column;
+          align-items: center; justify-content: center; gap: 14px; opacity: 0; font-size: 46px; color: #0b2540; text-align: center; line-height: 1.2; }
+  .bait svg { width: 150px; height: 150px; }
+  /* ask */
+  #askhead { font-size: 90px; top: 240px; }
+  #askcard { left: 140px; width: 800px; top: 560px; height: 373px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+             box-shadow: 0 30px 70px rgba(11,37,64,.35); background: url(../../public/fish/boori.webp) center / cover; }
+  #share { left: 50%; top: 990px; margin-left: -85px; width: 170px; height: 170px; border-radius: 50%; background: #0d9488; border: 8px solid #fff; box-sizing: border-box; box-shadow: 0 20px 50px rgba(13,148,136,.5); }
+  #share svg { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; }
+  #url { left: 0; right: 0; top: 1215px; text-align: center; }
+  /* subtitles + credit */
+  #sub { position: absolute; left: 70px; width: 940px; top: 1580px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.8); font-size: 22px; font-family: var(--font-num); direction: ltr; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><svg id="sea" viewBox="0 0 1080 520"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="big" class="el head d">لماذا يقفز <span class="t">البوري</span><br>من الماء؟</div>
+  <div id="hcard" class="card"><img class="ft" id="ftSurface" alt=""></div>
+  <div id="leapbox"><img id="leap" src="../video/video-67-mullet-jump/img/leap.png" alt=""></div>
+  <svg id="drops" viewBox="0 0 1080 1920"></svg>
+  <div id="names" class="el"><span class="pill w d">بوري</span><span class="pill w d">ميد</span></div>
+
+  <div id="phead" class="el head d">رأيته يقفز؟<br>السرب <span class="t">أمامك الآن</span></div>
+  <div id="pcard" class="card"><img class="ft" id="ftSchool" alt=""></div>
+  <div id="ptag1" class="el d"><span class="pill">سرب <span class="t">بوري</span></span></div>
+  <div id="ptag2" class="el d"><span class="pill red">وخلفه… <span style="color:#fff">مفترس</span></span></div>
+
+  <div id="whead" class="el head d">لماذا يقفز؟</div>
+  <div id="wcard" class="card"><img class="ft" id="ftAir" alt=""><svg id="bub" viewBox="0 0 924 464"></svg></div>
+  <div id="w1" class="why d"><i><svg viewBox="0 0 24 24"><path d="M4 12 H18 M12 5 L19 12 L12 19" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>يهرب من مفترس</div>
+  <div id="w2" class="why d"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="5" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="17" cy="8" r="3.2" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="8" cy="5" r="1.8" fill="#fff"/></svg></i>يأخذ جرعة هواء</div>
+  <div id="unsure" class="el d">ولم يُحسم الأمر بعد</div>
+
+  <div id="bhead" class="el head d">أفضل طعم <span class="t">للبوري</span></div>
+  <div id="bcard" class="card"><img class="ft" id="ftShallow" alt=""></div>
+  <div id="baits" class="el">
+    <div class="bait d" id="b1"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="36" ry="30" fill="#f5deb3" stroke="#b45309" stroke-width="4"/><ellipse cx="40" cy="48" rx="10" ry="6" fill="#fff" opacity=".6"/><circle cx="60" cy="66" r="3" fill="#d6a76a"/><circle cx="44" cy="70" r="2.4" fill="#d6a76a"/></svg>عجين الخبز</div>
+    <div class="bait d" id="b2"><svg viewBox="0 0 100 100"><path d="M60 10 V62 C60 82 30 84 30 64 V56 L22 64" fill="none" stroke="#0b2540" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="10" r="5" fill="none" stroke="#0b2540" stroke-width="4"/></svg>خطاف صغير</div>
+    <div class="bait d" id="b3"><svg viewBox="0 0 100 100"><path d="M50 6 V22" stroke="#0b2540" stroke-width="5" stroke-linecap="round"/><path d="M50 22 C68 34 68 58 50 70 C32 58 32 34 50 22Z" fill="#e11d48"/><path d="M50 70 C62 62 66 52 66 46 H34 C34 52 38 62 50 70Z" fill="#fff" stroke="#e11d48" stroke-width="3"/><path d="M50 70 V94" stroke="#0b2540" stroke-width="4" stroke-linecap="round"/></svg>عوامة</div>
+  </div>
+
+  <div id="askhead" class="el head d">أرسلها لصاحبك<br>الذي يصطاد <span class="t">البوري</span></div>
+  <div id="askcard" class="el"></div>
+  <div id="share" class="el"><svg viewBox="0 0 100 100"><path d="M56 22 L86 48 L56 74 V60 C36 60 22 66 12 82 C14 58 28 40 56 36 Z" fill="#fff"/></svg></div>
+  <div id="url" class="el"><span class="pill w"><span class="t k">arabtides.com/fish/boori</span></span></div>
+
+  <div id="sub"></div>
+  <div id="credit"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 2.5, 9.1, 17.6, 23.1, 27.5]; // stretched to the voice by voiceover.mjs (timeline.json)
+  var REAL = DESIGN.slice(), TL = null;
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function pop(e, lt, a, dy) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')';
+  }
+  function slam(e, lt, a, pre, rot) {
+    var p = clamp((lt - a) / 0.28);
+    e.style.opacity = lt < a ? 0 : Math.min(1, p * 2);
+    e.style.transform = (pre || '') + ' scale(' + (2.3 - 1.3 * back(p)).toFixed(3) + ') rotate(' + (rot || 0) + 'deg)';
+  }
+
+  var SUBS = [
+    ['لماذا يقفز البوري من الماء؟'],
+    ['إذا رأيته يقفز،', 'فالسرب أمامك الآن…', 'وقد يكون خلفه سمك يطارده.'],
+    ['يقول العلماء: يهرب من مفترس،', 'أو يأخذ جرعة هواء حين يقل الأكسجين…', 'ولم يُحسم الأمر بعد.'],
+    ['وأفضل طعم للبوري:', 'عجين الخبز، بخطاف صغير وعوامة.'],
+    ['أرسلها لصاحبك الذي يصطاد البوري.'],
+  ];
+
+  // footage frames (video/video-67-mullet-jump/footage/extract.sh); a..b is the part of the clip used
+  var FT = { surface: 150, school: 120, hound: 120, air: 150, shallow: 150 };
+  function frame(el, clip, p, a, b) {
+    var n = FT[clip], i = 1 + Math.round((a + clamp(p) * (b - a)) * (n - 1));
+    var src = '../video/video-67-mullet-jump/footage/frames/' + clip + '/f' + String(i).padStart(3, '0') + '.jpg';
+    if (el.getAttribute('src') === src && el.complete) return Promise.resolve();
+    return new Promise(function (res) { el.onload = el.onerror = function () { res(); }; el.setAttribute('src', src); });
+  }
+
+  // fixed-seed random numbers so every render is the same
+  var seed = 11; var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  var SPL = []; for (var k = 0; k < 22; k++) SPL.push([rnd() * 2 - 1, 0.6 + rnd() * 0.8, 6 + rnd() * 9]);
+  var BUB = []; for (k = 0; k < 40; k++) BUB.push([rnd() * 924, 6 + rnd() * 14, rnd() * 3, 120 + rnd() * 140, rnd() * 6.28]);
+
+  // the leap: out of the water line (top of the card) at x0, over, back in at x1
+  var WATER = 668, LEAP = { t0: 0.1, dur: 1.2, x0: 880, x1: 240, h: 120 };
+  function splash(s, cx, age) {
+    if (age < 0 || age > 0.9) return '';
+    var out = '<ellipse cx="' + cx + '" cy="' + WATER + '" rx="' + (40 + 260 * eout(age / 0.9)) + '" ry="' + (10 + 40 * eout(age / 0.9)) +
+      '" fill="none" stroke="#fff" stroke-width="' + (8 * (1 - age / 0.9)).toFixed(1) + '" opacity="' + (1 - age / 0.9).toFixed(2) + '"/>';
+    SPL.forEach(function (p) {
+      var x = cx + p[0] * 220 * age, y = WATER - (p[1] * 520 * age - 900 * age * age);
+      if (y > WATER + 10) return;
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + p[2].toFixed(1) + '" fill="#e0f2fe" stroke="#0ea5e9" stroke-width="2" opacity="' + (1 - age / 0.9).toFixed(2) + '"/>';
+    });
+    return out;
+  }
+  function leapAt(lt) {
+    var p = (lt - LEAP.t0) / LEAP.dur, f = $('#leap'), s = '';
+    if (p < 0 || p > 1.05) { f.style.opacity = 0; }
+    else {
+      var x = LEAP.x0 + (LEAP.x1 - LEAP.x0) * p, y = WATER + 90 - (LEAP.h + 90) * 4 * p * (1 - p);
+      var ang = Math.atan2(-(LEAP.h + 90) * 4 * (1 - 2 * p), LEAP.x1 - LEAP.x0) * 180 / Math.PI;
+      f.style.opacity = 1;
+      // the engraving faces left: angle follows the path
+      f.style.transform = 'translate(' + (x - 165).toFixed(1) + 'px,' + (y - 63).toFixed(1) + 'px) rotate(' + (ang - 180).toFixed(1) + 'deg)';
+    }
+    s += splash(s, LEAP.x0, lt - LEAP.t0 - 0.12);
+    s += splash(s, LEAP.x1, lt - LEAP.t0 - LEAP.dur * 0.9);
+    $('#drops').innerHTML = s;
+  }
+
+  function bubblesAt(lt, on) {
+    var s = '';
+    if (on) BUB.forEach(function (b) {
+      var age = lt - b[2]; if (age < 0) return;
+      var y = 470 - age * b[3], x = b[0] + 10 * Math.sin(age * 3 + b[4]);
+      if (y < -20) return;
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + b[1].toFixed(1) + '" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2.5"/>';
+    });
+    $('#bub').innerHTML = s;
+  }
+
+  function seaAt(t) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 520'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp)).toFixed(1); return '<path d="' + p + ' L1080 520Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    $('#sea').innerHTML = w(250, 22, 130, 1.1, '#38bdf8', .35) + w(310, 18, 100, -1.4, '#0ea5e9', .35) + w(380, 14, 80, 0.9, '#0b2540', .9);
+  }
+
+  function subAt(t) {
+    var el = $('#sub'), i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i];
+    var lead = TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35), dur = TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8);
+    var s0 = REAL[i] + lead, len = ch.map(function (c) { return c.length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    el.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    el.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.25) ? 1 : 0;
+  }
+  function vt(i, lt) { return lt - (TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35)); }
+  function vlen(i) { return TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8); }
+
+  var all = ['#big', '#hcard', '#names', '#phead', '#pcard', '#ptag1', '#ptag2', '#whead', '#wcard', '#w1', '#w2', '#unsure',
+             '#bhead', '#bcard', '#b1', '#b2', '#b3', '#askhead', '#askcard', '#share', '#url'];
+  function drawAt(t) {
+    var wait = [];
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], v = vt(i, lt), V = vlen(i);
+    all.forEach(function (s) { $(s).style.opacity = 0; });
+    $('#leap').style.opacity = 0; $('#drops').innerHTML = ''; $('#bub').innerHTML = '';
+    seaAt(t);
+    $('#flash').style.opacity = lt < 0.16 && i > 0 ? 0.35 * (1 - lt / 0.16) : 0;
+    if (i === 0) {
+      // the question on frame 0, the mullet leaps out of the water line at once
+      var b = $('#big'); b.style.opacity = 1; b.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      var c = $('#hcard'); c.style.opacity = 1; c.style.transform = 'translateY(' + ((1 - eout(lt / 0.3)) * 80).toFixed(1) + 'px)';
+      $('#ftSurface').style.transform = 'scale(' + (1.04 + 0.08 * lt / L) + ')';
+      wait.push(frame($('#ftSurface'), 'surface', lt / L, 0, 0.55));
+      leapAt(lt);
+      pop($('#names'), lt, 1.2, 40);
+    } else if (i === 1) {
+      // the school; on «خلفه» the houndfish clip and the red tag
+      pop($('#phead'), lt, 0);
+      pop($('#pcard'), lt, 0.1, 110);
+      var cut = V * 0.55;
+      if (v < cut) { wait.push(frame($('#ftSchool'), 'school', lt / (cut + 0.35), 0, 1)); pop($('#ptag1'), lt, 0.6, 30); }
+      else {
+        wait.push(frame($('#ftSchool'), 'hound', (v - cut) / (L - cut), 0, 1));
+        slam($('#ptag2'), v, cut + 0.1, '', -3);
+        $('#flash').style.opacity = v > cut && v < cut + 0.14 ? 0.3 * (1 - (v - cut) / 0.14) : 0;
+      }
+    } else if (i === 2) {
+      // two explanations, then «not settled»
+      pop($('#whead'), lt, 0);
+      pop($('#wcard'), lt, 0.1, 110);
+      wait.push(frame($('#ftAir'), 'air', lt / L, 0, 1));
+      pop($('#w1'), v, V * 0.12, 60);
+      pop($('#w2'), v, V * 0.42, 60);
+      bubblesAt(v - V * 0.42, v > V * 0.42);
+      slam($('#unsure'), v, V * 0.72, 'translateX(-50%)', -3);
+    } else if (i === 3) {
+      pop($('#bhead'), lt, 0);
+      pop($('#bcard'), lt, 0.1, 110);
+      wait.push(frame($('#ftShallow'), 'shallow', lt / L, 0, 1));
+      pop($('#b1'), v, V * 0.3, 80); pop($('#b2'), v, V * 0.62, 80); pop($('#b3'), v, V * 0.82, 80);
+    } else {
+      pop($('#askhead'), lt, 0);
+      pop($('#askcard'), lt, 0.2, 120);
+      $('#askcard').style.transform += ' rotate(' + (-2 * eout((lt - 0.2) / 0.6)) + 'deg)';
+      pop($('#share'), lt, 0.8, 40);
+      if (lt > 1.4) $('#share').style.transform = 'scale(' + (1 + 0.06 * Math.sin((lt - 1.4) * 6)) + ')';
+      pop($('#url'), lt, 1.2, 40);
+    }
+    $('#credit').textContent = i === 0 ? 'Footage: Kora27 · CC BY-SA 4.0 · Engraving: H. M. Smith, public domain · Wikimedia Commons'
+      : i === 1 || i === 2 ? 'Footage: Kora27 · CC BY-SA 4.0 · Wikimedia Commons'
+      : i === 3 ? 'Footage: Frank Vincentz · CC BY-SA 3.0 · Wikimedia Commons'
+      : 'Photo: Diego Delso · CC BY-SA 4.0 · Wikimedia Commons';
+    subAt(t);
+    return Promise.all(wait);
+  }
+
+  window.setTimeline = function (real, tl) { REAL = real; TL = tl || null; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { return drawAt(t); };
+  if (q.has('cover')) document.body.className = 'cover';
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

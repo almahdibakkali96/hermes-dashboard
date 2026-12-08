@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو من أين تأتي أرقامنا؟</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel. Frames are rendered by calling window.renderAt(seconds).
+     Reels safe area: keep text inside x 90–930, y 230–1480.
+     Data: ArabTides engine, Casablanca, Tuesday 27 Oct 2026, local time (UTC+0), 15-minute samples
+     (video/video-19-trust/data.json, embedded below). pyTMD check: methodology in the strongest-tides article. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: radial-gradient(800px 500px at 50% 30%, rgba(45, 212, 191, .08), transparent 65%),
+                linear-gradient(180deg, #06162a 0%, #0b2540 45%, #0f3d5c 62%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  /* left/top 0: in RTL an unanchored absolute box starts at the right edge */
+  .fish, .star, .bubble { left: 0; top: 0; }
+  .fish { position: absolute; width: 150px; height: 75px; margin: -37px 0 0 -75px; will-change: transform; }
+  .star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .bubble { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); }
+  #sky, #shore { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #waves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 220px; }
+  .h { margin-top: 250px; font-size: 92px; line-height: 1.2; }
+  .sub { margin-top: 22px; font-size: 52px; color: var(--sand); font-weight: 700; line-height: 1.4; }
+  .panel { width: 920px; border-radius: 44px; background: rgba(6,22,42,.74); border: 3px solid rgba(255,255,255,.16); }
+
+  /* 1: the comments */
+  #s1 .cm { display: flex; align-items: center; gap: 22px; width: 820px; padding: 22px 30px; border-radius: 30px;
+    background: rgba(255,255,255,.95); color: #0f172a; font-size: 46px; font-weight: 700; text-align: start; }
+  #s1 .cm i { flex: none; width: 76px; height: 76px; border-radius: 50%; background: #cbd5e1; font-style: normal;
+    display: flex; align-items: center; justify-content: center; font-size: 42px; }
+  #s1 .cm small { display: block; font-size: 28px; color: #64748b; font-weight: 600; }
+  #s1 .c1 { margin-top: 240px; } #s1 .c2 { margin-top: 22px; }
+  #s1 .q { margin-top: 70px; font-size: 118px; line-height: 1.2; }
+
+  /* 2: honest split */
+  .two { display: flex; flex-direction: column; gap: 30px; margin-top: 70px; width: 100%; align-items: center; }
+  .row { display: flex; align-items: center; gap: 30px; width: 880px; padding: 34px 40px; border-radius: 36px; text-align: start;
+    background: rgba(255,255,255,.08); border: 3px solid rgba(255,255,255,.2); }
+  .row span { font-size: 84px; }
+  .row b { display: block; font-size: 56px; } .row em { display: block; font-style: normal; font-size: 40px; color: #cbd5e1; margin-top: 6px; }
+  .row.good { background: rgba(45,212,191,.16); border-color: rgba(45,212,191,.7); }
+  .row.good b { color: var(--lagoon); }
+
+  /* 3: satellite */
+  #s3 .h { margin-top: 640px; font-size: 76px; }
+  #s3 .name { margin-top: 18px; font-family: var(--font-num); font-weight: 800; font-size: 120px; color: var(--lagoon); direction: ltr; }
+  #s3 .ref { margin-top: 18px; font-size: 38px; color: #cbd5e1; }
+
+  /* 4: waves */
+  #s4 .h { font-size: 80px; margin-top: 230px; }
+  .wv { margin-top: 26px; padding: 22px 30px 14px; text-align: start; }
+  .wv:first-of-type { margin-top: 50px; }
+  .wv .lb { display: flex; align-items: baseline; gap: 18px; font-size: 44px; font-weight: 700; }
+  .wv .lb .k { margin-inline-start: auto; font-size: 38px; color: #94a3b8; }
+  .wv svg { width: 860px; height: 116px; direction: ltr; display: block; overflow: visible; }
+
+  /* 5: Casablanca */
+  #s5 .panel { margin-top: 250px; padding: 40px 30px 34px; }
+  .top { display: flex; align-items: center; gap: 26px; padding: 0 10px; }
+  .top img { width: 110px; height: 82px; border-radius: 12px; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+  .top .nm { font-size: 84px; line-height: 1.1; }
+  .top .dy { margin-inline-start: auto; font-size: 44px; color: var(--sand); font-weight: 700; }
+  #s5 svg { width: 860px; height: 520px; margin-top: 20px; direction: ltr; overflow: visible; }
+  #s5 .m { margin-top: 14px; font-size: 48px; font-weight: 700; line-height: 1.45; }
+  #s5 .m .k { color: var(--lagoon); }
+
+  /* 6: sky */
+  #s6 .h { font-size: 84px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 50px; width: 900px; }
+  .chip { padding: 20px 34px; border-radius: 999px; background: rgba(253,230,138,.14); border: 3px solid rgba(253,230,138,.65); font-size: 48px; font-weight: 700; }
+
+  /* 7: the check */
+  #s7 .tick { margin-top: 300px; width: 220px; height: 220px; }
+  #s7 .h { margin-top: 30px; font-size: 80px; }
+  #s7 .big { margin-top: 30px; font-size: 64px; font-weight: 700; }
+  #s7 .big .mm { display: block; font-size: 120px; font-weight: 800; color: var(--lagoon); line-height: 1.2; }
+  #s7 .big .mm .k { font-size: 150px; }
+  #s7 .ref { margin-top: 20px; font-size: 40px; color: #cbd5e1; }
+
+  /* 8: limits */
+  .lim { display: flex; flex-direction: column; gap: 22px; margin-top: 54px; width: 100%; align-items: center; }
+  .lim div { display: flex; align-items: center; gap: 26px; width: 860px; padding: 24px 34px; border-radius: 30px; text-align: start;
+    background: rgba(244,63,94,.12); border: 3px solid rgba(244,63,94,.55); font-size: 46px; font-weight: 700; }
+  .lim span { font-size: 64px; }
+
+  /* 9: challenge */
+  #s9 .h { margin-top: 260px; font-size: 104px; }
+  .steps { display: flex; flex-direction: column; gap: 26px; margin-top: 60px; width: 100%; align-items: center; }
+  .steps div { display: flex; align-items: center; gap: 26px; width: 860px; padding: 26px 36px; border-radius: 32px; text-align: start;
+    background: rgba(45,212,191,.14); border: 3px solid rgba(45,212,191,.6); font-size: 50px; font-weight: 700; }
+  .steps .n { flex: none; width: 82px; height: 82px; border-radius: 50%; background: var(--lagoon); color: #0b2540; font-size: 50px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; }
+  #s9 .ask { margin-top: 56px; font-size: 58px; font-weight: 700; padding: 20px 50px; border-radius: 999px; background: rgba(253,230,138,.16); border: 3px solid var(--sand); }
+
+  #s10 { justify-content: flex-start; padding-top: 290px; }
+  #s10 img { width: 230px; height: 230px; }
+  #s10 .p { font-size: 66px; margin-top: 40px; }
+  #s10 .url { font-family: var(--font-num); font-weight: 800; font-size: 100px; color: var(--lagoon); margin-top: 14px; direction: ltr; }
+  #s10 .path { margin-top: 34px; font-size: 44px; color: #cbd5e1; padding: 16px 36px; border-radius: 24px; background: rgba(255,255,255,.08); }
+  #s10 .path .k { color: #fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="stars"></div>
+
+  <svg id="sky" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fde68a" stop-opacity=".55"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sunglow"><stop offset="0" stop-color="#fdba74" stop-opacity=".6"/><stop offset="1" stop-color="#fdba74" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a63"/><stop offset="1" stop-color="#0e5a66"/></linearGradient>
+    </defs>
+    <!-- Satellite: orbit line, radar pulses down to the sea -->
+    <path id="orbit" d="M-60 330 Q540 150 1140 330" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>
+    <g id="pulses"></g>
+    <g id="sat">
+      <rect x="-90" y="-22" width="62" height="44" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="3"/>
+      <path d="M-80 -22 v44 M-69 -22 v44 M-58 -22 v44 M-47 -22 v44 M-90 0 h62" stroke="#93c5fd" stroke-width="2"/>
+      <rect x="28" y="-22" width="62" height="44" rx="4" fill="#2563eb" stroke="#93c5fd" stroke-width="3"/>
+      <path d="M38 -22 v44 M49 -22 v44 M60 -22 v44 M71 -22 v44 M28 0 h62" stroke="#93c5fd" stroke-width="2"/>
+      <rect x="-28" y="-30" width="56" height="60" rx="8" fill="#e2e8f0"/>
+      <rect x="-28" y="-30" width="56" height="14" rx="6" fill="#fde68a"/>
+      <path d="M-14 30 L0 52 L14 30 Z" fill="#94a3b8"/>
+    </g>
+    <!-- Moon and sun for scene 6 -->
+    <path id="arc" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>
+    <g id="sun"><circle r="150" fill="url(#sunglow)"/><circle r="50" fill="#fdba74"/></g>
+    <g id="moon"><circle r="150" fill="url(#glow)"/><circle r="52" fill="#fde68a"/><circle cx="-16" cy="-12" r="10" fill="#f5d36a"/><circle cx="18" cy="14" r="7" fill="#f5d36a"/></g>
+    <rect id="seaRect" x="0" y="1180" width="1080" height="740" fill="url(#sea)"/>
+    <line x1="0" x2="1080" y1="1180" y2="1180" stroke="#5eead4" stroke-width="4" opacity=".5"/>
+  </svg>
+
+  <!-- Shore: a sandy beach with rocks on the left, a stone jetty with a lighthouse on the right -->
+  <svg id="shore" viewBox="0 0 1080 1920" aria-hidden="true">
+    <path d="M0 1172 C120 1172 250 1190 330 1235 C400 1275 430 1330 470 1420 L0 1420 Z" fill="#c9b27a" opacity=".85"/>
+    <path d="M0 1186 C110 1186 230 1204 300 1244 C360 1280 392 1330 424 1420" fill="none" stroke="#f4f8f9" stroke-width="5" opacity=".5"/>
+    <g fill="#3b4a5a"><path d="M250 1236 q30 -40 70 -20 q30 10 30 40 z"/><path d="M330 1262 q24 -30 56 -10 q16 14 14 34 z"/><path d="M200 1222 q18 -24 46 -12 q12 10 10 22 z"/></g>
+    <!-- Angler on the beach: rod line dips toward the water -->
+    <g stroke="#0b2540" stroke-width="9" stroke-linecap="round" fill="none">
+      <circle cx="140" cy="1112" r="16" fill="#0b2540" stroke="none"/>
+      <path d="M140 1128 v42 M140 1170 l-14 24 M140 1170 l14 24 M140 1140 l26 10"/>
+      <path d="M164 1150 L300 1050" stroke-width="5"/>
+    </g>
+    <path id="line" d="M300 1050 Q350 1110 380 1200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+    <g fill="#16324a">
+      <rect x="720" y="1150" width="360" height="34" rx="6"/>
+      <path d="M700 1184 l22 -34 h18 v34z"/>
+      <rect x="760" y="1184" width="16" height="70"/><rect x="860" y="1184" width="16" height="70"/><rect x="960" y="1184" width="16" height="70"/>
+      <path d="M985 1150 L995 1068 H1035 L1045 1150 Z"/>
+      <rect x="988" y="1052" width="54" height="18" rx="4"/>
+    </g>
+    <path d="M995 1110 H1035 M992 1130 H1040" stroke="#f43f5e" stroke-width="9" opacity=".8"/>
+    <circle id="lamp" cx="1015" cy="1044" r="12" fill="#fde68a"/>
+  </svg>
+
+  <div class="layer" id="bubbles"></div>
+
+  <div class="scene" id="s1">
+    <div class="cm c1"><i>👤</i><div>خزعبلات 🙄<small>تعليق على فيديو لنا</small></div></div>
+    <div class="cm c2"><i>👤</i><div>هذا ذكاء اصطناعي، ليس صياداً<small>تعليق آخر</small></div></div>
+    <div class="d q">من أين تأتي<br>أرقامنا؟</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="d h">بصراحة</div>
+    <div class="two">
+      <div class="row"><span>🎙️</span><div><b>الصوت: مولَّد بالحاسوب</b><em>نعم، هذا صحيح</em></div></div>
+      <div class="row good"><span>📊</span><div><b>الأرقام: ليست تخميناً</b><em>معادلات علمية تُحسب لكل ميناء</em></div></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="d h">قياسات الأقمار الصناعية<br>لسطح البحر</div>
+    <div class="name">EOT20</div>
+    <div class="ref">نموذج علمي منشور · <span class="k">Hart-Davis et al. 2021</span></div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="d h">المد = مجموع <span class="k">17</span> موجة</div>
+    <div class="panel wv" id="w-m2"><div class="lb">🌙 موجة القمر <span class="k">M2</span></div><svg viewBox="0 0 860 116"></svg></div>
+    <div class="panel wv" id="w-s2"><div class="lb">☀️ موجة الشمس <span class="k">S2</span></div><svg viewBox="0 0 860 116"></svg></div>
+    <div class="panel wv" id="w-rest"><div class="lb">🌍 <span class="k">15</span> موجة أصغر <span class="k">K1 · O1 · N2 …</span></div><svg viewBox="0 0 860 116"></svg></div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="panel">
+      <div class="top"><img src="../../public/flags/ma.svg" alt=""><span class="d nm">الدار البيضاء</span><span class="dy">الثلاثاء <span class="k">27</span></span></div>
+      <svg viewBox="0 0 860 520" id="total"></svg>
+      <div class="m">مد عالٍ <span class="k">14:32</span> · المدى نحو <span class="k">3</span> أمتار</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="d h">القمر والشمس<br>بمعادلات فلكية</div>
+    <div class="chips">
+      <div class="chip">🌗 الأطوار</div>
+      <div class="chip">🌅 الشروق والغروب</div>
+      <div class="chip">🎣 ساعات الصيد</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s7">
+    <svg class="tick" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="rgba(45,212,191,.18)" stroke="#2dd4bf" stroke-width="8"/><path id="tickPath" d="M62 114 L96 148 L160 78" fill="none" stroke="#2dd4bf" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="160" stroke-dashoffset="160"/></svg>
+    <div class="d h">راجعنا الحساب</div>
+    <div class="big">الفرق أقل من<span class="mm"><span class="k">2</span> ملم</span></div>
+    <div class="ref">مقارنة بمكتبة علمية مستقلة مفتوحة المصدر · <span class="k">pyTMD</span></div>
+  </div>
+
+  <div class="scene" id="s8">
+    <div class="d h">ما لا نعدك به</div>
+    <div class="lim">
+      <div><span>🌊</span>الريح والموج يغيّران الماء</div>
+      <div><span>⚓</span>داخل المرافئ الصغيرة قد يختلف المد</div>
+      <div><span>🌙</span>القمر عامل واحد، لا ضمان</div>
+      <div><span>🧭</span>ليست للملاحة</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s9">
+    <div class="d h">جرّبها بنفسك</div>
+    <div class="steps">
+      <div><span class="n k">1</span>افتح صفحة ميناءك</div>
+      <div><span class="n k">2</span>انزل وقت المد العالي 🌊</div>
+      <div><span class="n k">3</span>قارن بعينك</div>
+    </div>
+    <div class="ask">اكتب ميناءك والنتيجة 👇</div>
+  </div>
+
+  <div class="scene" id="s10">
+    <img src="../logo/arabtides-mark.svg" alt="">
+    <div class="p">طريقة الحساب كاملة</div>
+    <div class="url">arabtides.com</div>
+    <div class="path">← كيف تعمل الحسابات؟ <span class="k">/methodology</span></div>
+  </div>
+
+  <div class="layer" id="fishLayer"></div>
+
+  <svg id="waves" viewBox="0 0 3240 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90c135-45 270-45 405 0s270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0v130H0z" fill="rgba(45,212,191,.10)"/>
+    <path id="w2" d="M0 140c135-36 270-36 405 0s270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0v80H0z" fill="rgba(45,212,191,.16)"/>
+  </svg>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var seed = 19, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 4, 9, 15.5, 21.5, 28, 33.5, 38.5, 45, 50, 55];
+  var D = DESIGN;
+
+  var DATA = {"port":"casablanca","date":"2026-10-27","tzOffset":0,"stepMin":15,"total":[65.7,82,97.1,110.7,122.6,132.6,140.4,146.1,149.4,150.3,148.7,144.7,138.3,129.6,118.7,105.9,91.3,75.1,57.8,39.5,20.5,1.3,-17.9,-36.8,-55,-72.2,-88.2,-102.6,-115.3,-126,-134.6,-140.9,-145,-146.6,-145.9,-142.8,-137.4,-129.8,-120.1,-108.6,-95.3,-80.5,-64.4,-47.3,-29.4,-11,7.6,26.2,44.4,62,78.6,94.1,108.2,120.6,131.2,139.7,146,150,151.6,150.8,147.5,141.8,133.8,123.7,111.4,97.4,81.8,64.8,46.9,28.2,9.1,-10.1,-29,-47.4,-64.8,-81.1,-95.9,-109.1,-120.3,-129.5,-136.5,-141.1,-143.4,-143.3,-140.9,-136.1,-129.2,-120.1,-109.1,-96.3,-82,-66.4,-49.7,-32.1,-14,4.4,22.8],"M2":[21.9,33.7,44.9,55.4,65,73.6,81,87.1,91.9,95.1,96.9,97,95.7,92.8,88.4,82.6,75.5,67.2,57.8,47.5,36.5,24.8,12.8,0.5,-11.7,-23.8,-35.5,-46.6,-57,-66.5,-74.9,-82.1,-88,-92.5,-95.5,-97,-96.9,-95.3,-92.2,-87.6,-81.6,-74.3,-65.8,-56.3,-45.8,-34.6,-22.9,-10.8,1.4,13.7,25.7,37.3,48.3,58.6,67.9,76.1,83.1,88.8,93.1,95.8,97.1,96.8,94.9,91.6,86.7,80.5,73,64.4,54.7,44.1,32.8,21,8.9,-3.4,-15.6,-27.6,-39.1,-50,-60.1,-69.3,-77.3,-84.1,-89.6,-93.6,-96.1,-97.1,-96.6,-94.5,-90.9,-85.8,-79.4,-71.7,-62.9,-53,-42.3,-31,-19.1],"S2":[7.1,11.8,16.2,20.4,24.3,27.7,30.7,33.1,35,36.2,36.9,36.9,36.3,35,33.2,30.8,27.9,24.5,20.6,16.4,12,7.3,2.5,-2.3,-7.1,-11.8,-16.2,-20.4,-24.3,-27.7,-30.7,-33.1,-35,-36.2,-36.9,-36.9,-36.3,-35,-33.2,-30.8,-27.9,-24.5,-20.6,-16.4,-12,-7.3,-2.5,2.3,7.1,11.8,16.2,20.4,24.3,27.7,30.7,33.1,35,36.2,36.9,36.9,36.3,35,33.2,30.8,27.9,24.5,20.6,16.4,12,7.3,2.5,-2.3,-7.1,-11.8,-16.2,-20.4,-24.3,-27.7,-30.7,-33.1,-35,-36.2,-36.9,-36.9,-36.3,-35,-33.2,-30.8,-27.9,-24.5,-20.6,-16.4,-12,-7.3,-2.5,2.3,7.1],"rest":[36.7,36.5,35.9,34.8,33.3,31.2,28.7,25.8,22.5,18.9,14.9,10.7,6.3,1.7,-2.9,-7.6,-12.1,-16.5,-20.7,-24.5,-27.9,-30.9,-33.2,-35,-36.2,-36.6,-36.4,-35.5,-34,-31.8,-29,-25.8,-22,-17.9,-13.5,-8.9,-4.2,0.6,5.3,9.8,14.2,18.3,22,25.4,28.4,31,33.1,34.7,35.9,36.5,36.7,36.4,35.6,34.3,32.6,30.5,27.9,25,21.7,18,14.1,10,5.7,1.3,-3.2,-7.6,-11.9,-16,-19.8,-23.2,-26.3,-28.8,-30.8,-32.2,-33,-33.1,-32.6,-31.4,-29.5,-27.1,-24.2,-20.8,-17,-12.8,-8.5,-3.9,0.6,5.2,9.7,13.9,18,21.8,25.2,28.2,30.9,33.1,34.8],"extremes":[{"type":"high","t":"02:13","h":150},{"type":"low","t":"08:18","h":-147},{"type":"high","t":"14:32","h":152},{"type":"low","t":"20:37","h":-144}]};
+
+  // Curves: 97 samples over 24 h; y is height in cm mapped around a midline
+  function curvePath(arr, w, mid, scale) {
+    return 'M' + arr.map(function (v, i) { return (i * w / (arr.length - 1)).toFixed(1) + ',' + (mid - v * scale).toFixed(1); }).join(' L');
+  }
+  var parts = [['#w-m2', DATA.M2, '#fde68a'], ['#w-s2', DATA.S2, '#fdba74'], ['#w-rest', DATA.rest, '#93c5fd']];
+  parts.forEach(function (p) {
+    // Same vertical scale for all three, so the moon wave is visibly the biggest
+    $(p[0] + ' svg').innerHTML = '<line x1="0" x2="860" y1="58" y2="58" stroke="rgba(255,255,255,.18)" stroke-width="2"/>' +
+      '<path class="cv" d="' + curvePath(p[1], 860, 58, .5) + '" fill="none" stroke="' + p[2] + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+  });
+  (function () {
+    var W = 860, mid = 230, sc = 1.2, svg = '';
+    svg += '<line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="rgba(255,255,255,.18)" stroke-width="2"/>';
+    svg += '<path id="area" d="' + curvePath(DATA.total, W, mid, sc) + ' L' + W + ',440 L0,440 Z" fill="rgba(45,212,191,.16)" opacity="0"/>';
+    svg += '<path id="tot" d="' + curvePath(DATA.total, W, mid, sc) + '" fill="none" stroke="#2dd4bf" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+    DATA.extremes.forEach(function (e) {
+      var hm = e.t.split(':'), x = (+hm[0] + hm[1] / 60) / 24 * W, y = mid - e.h * sc, hi = e.type == 'high';
+      var col = hi ? '#5eead4' : '#f43f5e';
+      svg += '<g class="ex" opacity="0"><circle cx="' + x + '" cy="' + y + '" r="14" fill="' + col + '"/>' +
+        '<text x="' + Math.min(Math.max(x, 60), W - 60) + '" y="' + (hi ? y - 30 : y + 58) + '" text-anchor="middle" font-family="Inter" font-weight="800" font-size="40" fill="' + col + '">' + e.t + '</text></g>';
+    });
+    svg += '<g font-family="Inter" font-size="28" font-weight="600" fill="#94a3b8" text-anchor="middle"><text x="0" y="500">00</text><text x="' + W / 4 + '" y="500">06</text><text x="' + W / 2 + '" y="500">12</text><text x="' + 3 * W / 4 + '" y="500">18</text><text x="' + W + '" y="500">24</text></g>';
+    $('#total').innerHTML = svg;
+  })();
+  var cvs = [].slice.call(document.querySelectorAll('#s4 .cv')), tot = $('#tot');
+  cvs.concat([tot]).forEach(function (p) { var L = p.getTotalLength(); p.dataset.len = L; p.style.strokeDasharray = L; });
+
+  // --- Fish: a body, a wagging tail, a fin and an eye; faces left in its own coordinates
+  var COLORS = [['#2dd4bf', '#14b8a6'], ['#fde68a', '#f5c94a'], ['#5eead4', '#0d9488'], ['#fca5a5', '#f87171'], ['#93c5fd', '#60a5fa']];
+  var fish = [];
+  for (var i = 0; i < 8; i++) {
+    var c = COLORS[i % COLORS.length], el = document.createElement('div');
+    el.className = 'fish';
+    el.innerHTML = '<svg viewBox="0 0 150 75" width="150" height="75">' +
+      '<path class="tail" d="M108 37 L146 12 L138 37 L146 62 Z" fill="' + c[1] + '"/>' +
+      '<path d="M58 14 Q72 -2 88 16 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="62" cy="37" rx="54" ry="25" fill="' + c[0] + '"/>' +
+      '<path d="M70 40 Q82 50 92 42" fill="none" stroke="' + c[1] + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="31" r="6.5" fill="#0b2540"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>';
+    $('#fishLayer').appendChild(el);
+    fish.push({ el: el, tail: el.querySelector('.tail'), ph: rnd() * 6.28, sc: .65 + rnd() * .4 });
+  }
+  function putFish(f, x, y, dir, t, w, o) {
+    var bob = Math.sin(t * 2.2 + f.ph) * 8;
+    f.el.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px) scale(' + (dir > 0 ? -f.sc : f.sc) + ',' + f.sc + ')';
+    f.el.style.opacity = o;
+    f.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * w + f.ph) * 14) + ' 108 37)');
+  }
+
+  var stars = [], bubbles = [];
+  for (var j = 0; j < 60; j++) { var s = document.createElement('div'); s.className = 'star'; $('#stars').appendChild(s); var r = .5 + rnd(); s.style.transform = 'translate(' + (rnd() * 1080) + 'px,' + (rnd() * 1120) + 'px) scale(' + r + ')'; stars.push({ el: s, ph: rnd() * 6.28, sp: 1 + rnd() * 2 }); }
+  for (var b = 0; b < 12; b++) { var e = document.createElement('div'); e.className = 'bubble'; var sz = 10 + rnd() * 20; e.style.width = e.style.height = sz + 'px'; $('#bubbles').appendChild(e); bubbles.push({ el: e, x: 480 + rnd() * 560, y0: rnd() * 600, v: 50 + rnd() * 60 }); }
+
+  // Radar pulses: rings that travel from the satellite down to the sea
+  var pulses = [];
+  for (var k = 0; k < 4; k++) { var pe = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); pe.setAttribute('fill', 'none'); pe.setAttribute('stroke', '#93c5fd'); pe.setAttribute('stroke-width', '5'); $('#pulses').appendChild(pe); pulses.push(pe); }
+
+  // Moon and sun path: half circle over the horizon
+  var CX = 540, CY = 1180, R = 420, rad = Math.PI / 180;
+  var arcPt = function (deg) { return [CX + R * Math.cos(deg * rad), CY - R * Math.sin(deg * rad)]; };
+  var arcD = function (a, b) { var p = [], st = a > b ? -1 : 1; for (var d = a; st * (b - d) >= 0; d += st) p.push(arcPt(d).map(function (v) { return v.toFixed(1); }).join(',')); return 'M' + p.join(' L'); };
+  $('#arc').setAttribute('d', arcD(180, 0));
+  var move = function (g, x, y, o) { g.setAttribute('transform', 'translate(' + x + ',' + y + ')'); g.style.opacity = o; };
+
+  function drawAt(t) {
+    $('#waves').style.transform = 'translateX(' + ((t * 50) % 810) + 'px)';
+    $('#w2').style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)';
+    bubbles.forEach(function (q) { var y = 1260 + ((q.y0 - t * q.v) % 600 + 600) % 600; q.el.style.transform = 'translate(' + (q.x + Math.sin(t * 1.5 + q.y0) * 12) + 'px,' + y + 'px)'; q.el.style.opacity = .45; });
+    stars.forEach(function (q) { q.el.style.opacity = .35 + .45 * (.5 + .5 * Math.sin(t * q.sp + q.ph)); });
+    $('#lamp').style.opacity = .6 + .4 * Math.sin(t * 3);
+    $('#line').setAttribute('d', 'M300 1050 Q' + (350 + Math.sin(t * 1.3) * 8) + ' 1110 380 1200');
+
+    var sv = [1 - seg(t, D[1] - .4, D[1])];
+    for (var n = 1; n < 9; n++) sv.push(vis(t, D[n], D[n + 1]));
+    sv.push(seg(t, D[9], D[9] + .5, out));
+    sv.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+
+    // 1: the title is up at frame 1; the two comments pop in above it
+    show($('#s1 .q'), 1, 0);
+    [['.c1', .2], ['.c2', .9]].forEach(function (c) { var el = $('#s1 ' + c[0]), a = c[1]; el.style.opacity = seg(t, a, a + .3); el.style.transform = 'scale(' + (.8 + .2 * seg(t, a, a + .45, out)) + ')'; });
+
+    // 2: the two rows
+    document.querySelectorAll('#s2 .row').forEach(function (el, k) { var a = D[1] + .6 + k * 1.6; show(el, seg(t, a, a + .4), 40 * (1 - seg(t, a, a + .5, out))); });
+
+    // 3: satellite crosses the sky along the orbit and pings the sea
+    var so = sv[2];
+    var sp = seg(t, D[2] - .2, D[3] + .2, function (x) { return clamp(x); });
+    var sx = lerp(-60, 1140, sp), sy = 330 - 180 * 4 * sp * (1 - sp) * .75;
+    move($('#sat'), sx, sy, so);
+    $('#orbit').style.opacity = so;
+    $('#orbit').style.strokeDashoffset = -t * 20;
+    pulses.forEach(function (pe, k) {
+      var ph = ((t * .9 + k / 4) % 1), y = lerp(sy + 50, 1170, ph);
+      pe.setAttribute('cx', sx); pe.setAttribute('cy', y); pe.setAttribute('rx', 30 + ph * 90); pe.setAttribute('ry', 8 + ph * 18);
+      pe.style.opacity = so * (1 - ph) * .9;
+    });
+    show($('#s3 .name'), seg(t, D[2] + 1.2, D[2] + 1.7), 0);
+    $('#s3 .name').style.transform = 'scale(' + (.6 + .4 * seg(t, D[2] + 1.2, D[2] + 1.9, out)) + ')';
+    show($('#s3 .ref'), seg(t, D[2] + 2.4, D[2] + 2.8), 0);
+
+    // 4: each wave draws itself
+    document.querySelectorAll('#s4 .wv').forEach(function (el, k) { var a = D[3] + .8 + k * 1.3; show(el, seg(t, a, a + .4), 30 * (1 - seg(t, a, a + .5, out))); });
+    cvs.forEach(function (p, k) { var a = D[3] + 1 + k * 1.3; p.style.strokeDashoffset = p.dataset.len * (1 - seg(t, a, a + 1.4)); });
+
+    // 5: the sum draws itself, then highs and lows
+    $('#s5 .panel').style.transform = 'translateY(' + (60 * (1 - seg(t, D[4], D[4] + .6, out))) + 'px)';
+    tot.style.strokeDashoffset = tot.dataset.len * (1 - seg(t, D[4] + .5, D[4] + 2.4));
+    $('#area').style.opacity = seg(t, D[4] + 2.2, D[4] + 2.8);
+    document.querySelectorAll('#s5 .ex').forEach(function (g, k) { g.setAttribute('opacity', seg(t, D[4] + 2.4 + k * .3, D[4] + 2.7 + k * .3)); });
+    show($('#s5 .m'), seg(t, D[4] + 3.4, D[4] + 3.8), 20 * (1 - seg(t, D[4] + 3.4, D[4] + 3.9, out)));
+
+    // 6: moon and sun ride the arc, chips follow
+    var o6 = sv[5];
+    $('#arc').style.opacity = o6; $('#arc').style.strokeDashoffset = -t * 20;
+    var p6 = seg(t, D[5], D[6], function (x) { return clamp(x); });
+    var mp = arcPt(lerp(150, 60, p6)), su = arcPt(lerp(35, 15, p6));
+    move($('#moon'), mp[0], mp[1] + 120, o6);
+    move($('#sun'), su[0], su[1] + 120, o6);
+    document.querySelectorAll('#s6 .chip').forEach(function (el, k) { var a = D[5] + 1.6 + k * .5; el.style.opacity = seg(t, a, a + .35); el.style.transform = 'scale(' + (.8 + .2 * seg(t, a, a + .45, out)) + ')'; });
+
+    // 7: tick, then the number
+    $('#tickPath').style.strokeDashoffset = 160 * (1 - seg(t, D[6] + .4, D[6] + 1.1));
+    show($('#s7 .big'), seg(t, D[6] + 1.6, D[6] + 2), 20 * (1 - seg(t, D[6] + 1.6, D[6] + 2.1, out)));
+    show($('#s7 .ref'), seg(t, D[6] + 2.4, D[6] + 2.8), 0);
+
+    // 8: limits one by one
+    document.querySelectorAll('#s8 .lim div').forEach(function (el, k) { var a = D[7] + .7 + k * 1.1; show(el, seg(t, a, a + .4), 30 * (1 - seg(t, a, a + .5, out))); });
+
+    // 9: steps, then the ask
+    document.querySelectorAll('#s9 .steps div').forEach(function (el, k) { var a = D[8] + .6 + k * .7; show(el, seg(t, a, a + .4), 30 * (1 - seg(t, a, a + .5, out))); });
+    var ak = D[8] + 3; $('#s9 .ask').style.opacity = seg(t, ak, ak + .4); $('#s9 .ask').style.transform = 'scale(' + (.85 + .15 * seg(t, ak, ak + .5, out)) + ')';
+
+    // 10: end card
+    $('#s10 img').style.transform = 'scale(' + (.6 + .4 * seg(t, D[9], D[9] + .8, out)) + ')';
+    show($('#s10 .p'), seg(t, D[9] + .5, D[9] + .9), 20 * (1 - seg(t, D[9] + .5, D[9] + 1, out)));
+    show($('#s10 .url'), seg(t, D[9] + .8, D[9] + 1.2), 20 * (1 - seg(t, D[9] + .8, D[9] + 1.3, out)));
+    show($('#s10 .path'), seg(t, D[9] + 1.3, D[9] + 1.7), 0);
+
+    // Fish: lazy lanes in open water; in scene 9 (high tide) they come closer to the shore
+    var near = seg(t, D[8], D[8] + 1.5) * (1 - seg(t, D[9], D[9] + 1));
+    fish.forEach(function (f, i) {
+      var dir = i % 2 ? 1 : -1, spd = 45 + i * 8;
+      var lane = t * spd + i * 210, x = dir > 0 ? 480 + (lane % 700) - 60 : 1140 - (lane % 700);
+      var y = 1290 + (i % 4) * 62;
+      x = lerp(x, x - 160, near);
+      putFish(f, x, y, dir, t, 8, clamp(t / .5));
+    });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

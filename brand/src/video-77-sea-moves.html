@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sea moves</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="kit/reel-kit.css">
+<style>
+  /* Video 77 (8 Dec 2026), a curated Reel on the Reel kit v2: four real clips of the tide moving before your eyes,
+     each credited, then our own number for the Arab audience. No product.
+     1 China: the Qiantang tidal bore near Hangzhou (Thomas Lombard). 2 Norway: the Saltstraumen whirlpools (Davide
+     Orlandi; current up to ~40 km/h, whirlpools up to ~10 m across). 3 England: the Holy Island (Lindisfarne) causeway
+     going under in a time-lapse (Gregory Keenan); it floods twice a day. 4 Canada: the Bay of Fundy, the world's
+     largest tidal range, up to ~16 m (Dylan Kereluk, low and high tide pair, also in video 68). End: Kuwait City,
+     largest daily range 4.27 m on 26 Dec 2026 in our engine (brand/video/video-59-world-tides/data.js), over Dasman
+     beach (Diego Delso). Credits in video/video-77-sea-moves/footage/raw/credits.json and img/credits.json. */
+  .num { display: inline-block; width: 92px; height: 92px; line-height: 96px; border-radius: 50%; background: #0d9488; color: #fff; font-size: 60px;
+         text-align: center; vertical-align: 6px; margin-inline-end: 30px; box-shadow: 0 10px 26px rgba(13,148,136,.45); font-family: var(--font-num); font-weight: 800; }
+  #flag { position: absolute; right: 36px; top: 36px; z-index: 3; padding: 10px 26px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0b2540;
+          font-size: 40px; box-shadow: 0 10px 26px rgba(0,0,0,.3); opacity: 0; white-space: nowrap; }
+  #gauge { position: absolute; left: 40px; top: 60px; bottom: 60px; width: 130px; z-index: 3; opacity: 0; }
+  #gauge .tube { position: absolute; left: 34px; top: 0; bottom: 0; width: 62px; border-radius: 31px; background: rgba(255,255,255,.35); border: 5px solid #fff;
+                 box-sizing: border-box; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  #gauge .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(180deg, #5eead4, #0d9488); }
+  #meter { position: absolute; left: 190px; top: 60px; z-index: 3; padding: 6px 30px; border-radius: 28px; background: rgba(11,37,64,.9); color: #fff; font-size: 92px;
+           box-shadow: 0 14px 34px rgba(0,0,0,.35); opacity: 0; }
+  #meter small { font-size: 50px; color: #5eead4; }
+  #kw { position: absolute; left: 50%; bottom: 34px; z-index: 3; padding: 12px 34px; border-radius: 30px; background: rgba(11,37,64,.92); color: #fff; font-size: 48px;
+        white-space: nowrap; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+  #kw .t { color: #5eead4; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="rk-bd"></div><div id="rk-frost"></div><div id="rk-night"></div>
+  <div id="rk-prog"></div>
+  <div id="rk-brand"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <!-- 0 hook: the bore coming up the river -->
+  <div id="h0" class="el rk-head d"><span class="k">4</span> أماكن يتحرك فيها<br>البحر <span class="t">أمام عينيك</span></div>
+  <div id="p0" class="rk-panel"><img class="f" id="f0" alt=""><div class="vig"></div><svg class="ov" id="o0" viewBox="0 0 1032 880"></svg></div>
+
+  <!-- 1 China -->
+  <div id="h1" class="el rk-head d"><span class="num">1</span>الصين<br><span class="t">المد يصعد النهر</span></div>
+  <div id="p1" class="rk-panel"><img class="f" id="f1" alt=""><div class="vig"></div><svg class="ov" id="o1" viewBox="0 0 1032 880"></svg>
+    <div id="c1" class="rk-call n d" style="left:50%; top:730px">موجة المد · <span class="t">نهر تشيانتانغ</span></div></div>
+
+  <!-- 2 Norway -->
+  <div id="h2" class="el rk-head d"><span class="num">2</span>النرويج<br><span class="t">دوّامات المد</span></div>
+  <div id="p2" class="rk-panel"><img class="f" id="f2" alt=""><div class="vig"></div><svg class="ov" id="o2" viewBox="0 0 1032 880"></svg>
+    <div id="c2" class="rk-call n d" style="left:50%; top:730px">تيار حتى <span class="t k">40</span> كم/س</div></div>
+
+  <!-- 3 England -->
+  <div id="h3" class="el rk-head d"><span class="num">3</span>إنجلترا<br><span class="t">طريق يغرق</span></div>
+  <div id="p3" class="rk-panel"><img class="f" id="f3" alt=""><div class="vig"></div><svg class="ov" id="o3" viewBox="0 0 1032 880"></svg>
+    <div id="c3" class="rk-call d" style="left:430px; top:330px">الطريق إلى <span class="t">الجزيرة</span></div></div>
+  <div id="st3" class="el rk-stamp d" style="top:1196px">مرتين كل يوم</div>
+
+  <!-- 4 Canada -->
+  <div id="h4" class="el rk-head d"><span class="num">4</span>كندا<br><span class="t">خليج فندي</span></div>
+  <div id="p4" class="rk-panel"><img class="p" id="lo" src="../video/video-77-sea-moves/img/fundy-out.jpg" alt=""><img class="p" id="hi" src="../video/video-77-sea-moves/img/fundy-in.jpg" alt="">
+    <div class="vig"></div><svg class="ov" id="o4" viewBox="0 0 1032 880"></svg>
+    <div id="flag" class="d">جزر</div>
+    <div id="gauge"><div class="tube"><div class="fill"></div></div></div>
+    <div id="meter" class="d"><span class="k" id="mv">0</span> <small>متراً</small></div></div>
+
+  <!-- 5 Kuwait + ask -->
+  <div id="h5" class="el rk-head d">وعندنا؟<br>الكويت <span class="t">أكثر من 4 أمتار</span></div>
+  <div id="end" class="el rk-end" style="background-image:url(../video/video-77-sea-moves/img/kuwait.jpg)">
+    <div id="kw" class="d" style="transform:translateX(-50%)">بين المد والجزر: <span class="t k">4.3</span> م</div></div>
+  <div id="share" class="el rk-share"><svg viewBox="0 0 100 100"><path d="M56 22 L86 48 L56 74 V60 C36 60 22 66 12 82 C14 58 28 40 56 36 Z" fill="#fff"/></svg></div>
+  <div id="url" class="el rk-url"><span>arabtides.com/ports/kuwait-city</span></div>
+
+  <div id="rk-sub"></div>
+  <div id="rk-wipe"></div>
+  <div id="rk-grain"></div>
+  <div id="rk-credit"></div>
+</div>
+<script src="kit/reel-kit.js"></script>
+<script>
+  var DESIGN = [0, 4.09, 8.3, 12.87, 17.85, 22.48, 30.59]; // FIT=1 voiceover.mjs rewrites this line to the voice
+  var $ = RK.$, IMG = '../video/video-77-sea-moves/img/';
+  // a spinning arrow round a whirlpool (panel px)
+  function swirl(cx, cy, r, a0, p) {
+    if (p <= 0) return '';
+    var span = 4.4 * RK.clamp(p), pts = [];
+    for (var k = 0; k <= 40; k++) { var a = a0 + span * k / 40, rr = r * (0.55 + 0.45 * k / 40); pts.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + 0.62 * rr * Math.sin(a)).toFixed(1)); }
+    var e = a0 + span, ex = cx + r * Math.cos(e), ey = cy + 0.62 * r * Math.sin(e), tx = -Math.sin(e), ty = 0.62 * Math.cos(e), n = Math.hypot(tx, ty); tx /= n; ty /= n;
+    var head = p > 0.15 ? '<path d="M' + (ex + 30 * tx).toFixed(1) + ',' + (ey + 30 * ty).toFixed(1) + ' L' + (ex - 16 * ty).toFixed(1) + ',' + (ey + 16 * tx).toFixed(1) +
+      ' L' + (ex + 16 * ty).toFixed(1) + ',' + (ey - 16 * tx).toFixed(1) + ' Z" fill="#fde047"/>' : '';
+    return '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#fde047" stroke-width="9" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(253,224,71,.7))"/>' + head;
+  }
+  ReelKit({
+    design: DESIGN,
+    subs: [
+      ['أربعة أماكن يتحرك فيها البحر أمام عينيك.'],
+      ['في الصين،', 'يدخل المد النهر كجدار من المياه.'],
+      ['وفي النرويج،', 'يصنع تيار المد دوّامات عملاقة.'],
+      ['وفي إنجلترا،', 'يغرق الطريق إلى الجزيرة', 'مرتين كل يوم.'],
+      ['وفي كندا،', 'يرتفع البحر حتى ستة عشر متراً.'],
+      ['وعندنا في الكويت،', 'أكثر من أربعة أمتار.', 'أرسلها لصاحبك', 'الذي يحب البحر.'],
+    ],
+    frames: { base: '../video/video-77-sea-moves/footage/frames/', counts: { bore0: 150, bore1: 114, salt: 240, holy: 240 } },
+    dark: function () { return false; },
+    scene: function (i, c) {
+      var lt = c.lt, v = c.v, V = c.V, L = c.L;
+      if (i === 0) {
+        // frame 0: the headline and the bore already moving
+        var h = $('#h0'); h.style.opacity = 1; h.style.transform = 'scale(' + (0.8 + 0.2 * RK.back(lt / 0.35)) + ')';
+        var p = $('#p0'); p.style.opacity = 1; p.style.transform = 'translateY(' + ((1 - RK.eout(lt / 0.3)) * 60).toFixed(1) + 'px)';
+        $('#f0').style.transform = 'scale(' + (1.0 + 0.05 * lt / L) + ')';
+        c.wait.push(c.frame($('#f0'), 'bore0', lt / L).then(c.backdrop));
+        $('#o0').innerHTML = '';
+      } else if (i === 1) {
+        RK.pop($('#h1'), lt, 0.05);
+        RK.panelIn($('#p1'), lt);
+        $('#f1').style.transform = 'scale(' + (1.02 + 0.06 * lt / L) + ')';
+        c.wait.push(c.frame($('#f1'), 'bore1', lt / L).then(c.backdrop));
+        // the wave front: a leader from the callout to the breaking water
+        $('#o1').innerHTML = RK.leader(330, 330, 470, 700, (v - V * 0.3) / 0.3);
+        RK.pop($('#c1'), v, V * 0.3, 30, 'translateX(-50%)');
+      } else if (i === 2) {
+        RK.pop($('#h2'), lt, 0.05);
+        RK.panelIn($('#p2'), lt);
+        $('#f2').style.transform = 'scale(' + (1.0 + 0.06 * lt / L) + ')';
+        c.wait.push(c.frame($('#f2'), 'salt', lt / L).then(c.backdrop));
+        $('#o2').innerHTML = swirl(600, 430, 200, -1.2 + lt * 1.3, (v - V * 0.2) / 0.7);
+        RK.pop($('#c2'), v, V * 0.45, 30, 'translateX(-50%)');
+      } else if (i === 3) {
+        RK.pop($('#h3'), lt, 0.05);
+        RK.panelIn($('#p3'), lt);
+        $('#f3').style.transform = 'scale(' + (1.0 + 0.05 * lt / L) + ')';
+        // the whole time-lapse in the scene: the road is dry, then under water
+        c.wait.push(c.frame($('#f3'), 'holy', RK.clamp(lt / (L - 0.2))).then(c.backdrop));
+        $('#o3').innerHTML = RK.leader(300, 640, 520, 420, (v - 0.1) / 0.3);
+        RK.pop($('#c3'), v, 0.1, 20);
+        if (lt / L > 0.55) $('#c3').style.opacity = Math.max(0, 1 - (lt / L - 0.55) / 0.1);
+        if (lt / L > 0.55) $('#o3').innerHTML = '';
+        RK.slam($('#st3'), v, V * 0.62, 'translateX(-50%)', -3);
+      } else if (i === 4) {
+        RK.pop($('#h4'), lt, 0.05);
+        RK.panelIn($('#p4'), lt);
+        // 2600x1950 photos at height 880 (width 1173): low tide, then the sea rises up the frame to high tide
+        var z = 1 + 0.05 * lt / L;
+        RK.place($('#lo'), 1173, -71, 0, z, 516, 440);
+        RK.place($('#hi'), 1173, -71, 0, z, 516, 440);
+        var rise = RK.einout((v - 0.2) / Math.max(1, V - 0.3));
+        $('#hi').style.clipPath = 'inset(' + (100 - 100 * rise).toFixed(2) + '% 0 0 0)';
+        $('#o4').innerHTML = rise > 0 && rise < 1 ? '<line x1="0" x2="1032" y1="' + (880 - 880 * rise).toFixed(1) + '" y2="' + (880 - 880 * rise).toFixed(1) +
+          '" stroke="#5eead4" stroke-width="7" style="filter:drop-shadow(0 0 10px rgba(94,234,212,.9))"/>' : '';
+        c.wait.push(c.backdrop(IMG + (rise > 0.5 ? 'fundy-in.jpg' : 'fundy-out.jpg')));
+        var f = $('#flag'); f.style.opacity = RK.clamp(lt / 0.3); f.textContent = rise < 0.5 ? 'جزر' : 'مد';
+        $('#gauge').style.opacity = RK.clamp((lt - 0.2) / 0.3);
+        $('#gauge .fill').style.height = (100 * rise).toFixed(1) + '%';
+        $('#meter').style.opacity = RK.clamp((lt - 0.2) / 0.3);
+        $('#mv').textContent = Math.round(16 * rise);
+      } else {
+        RK.pop($('#h5'), lt, 0.05);
+        c.wait.push(c.backdrop(IMG + 'kuwait.jpg'));
+        RK.pop($('#end'), lt, 0.15, 120, 'rotate(' + (-2 * RK.eout((lt - 0.2) / 0.6)).toFixed(2) + 'deg)');
+        var a = V * 0.42; // the ask starts
+        RK.pop($('#share'), v, a, 40);
+        if (v > a + 0.6) $('#share').style.transform = 'scale(' + (1 + 0.06 * Math.sin((v - a - 0.6) * 6)) + ')';
+        RK.pop($('#url'), v, a + 0.3, 30);
+      }
+    },
+    credit: function (i, c) {
+      return i === 0 || i === 1 ? 'Footage: Thomas Lombard · CC BY-SA 3.0 · Wikimedia Commons'
+        : i === 2 ? 'Footage: Davide Orlandi · CC BY 3.0 · Wikimedia Commons'
+        : i === 3 ? 'Footage: Gregory Keenan · CC BY 3.0 · Wikimedia Commons'
+        : i === 4 ? 'Photos: Dylan Kereluk · CC BY 2.0 · Wikimedia Commons'
+        : 'Photo: Diego Delso · CC BY-SA 4.0 · Wikimedia Commons · tide range: ArabTides';
+    }
+  });
+</script>
+</body>
+</html>

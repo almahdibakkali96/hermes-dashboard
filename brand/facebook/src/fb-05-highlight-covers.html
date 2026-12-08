@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — أغلفة الهايلايت</title>
+<link rel="stylesheet" href="fb.css">
+<style>
+  /* Instagram Highlight covers. ?s=1..4 = 1080×1920 Story (can be posted, then picked as cover);
+     ?s=5..8 = the same covers 1080×1080 for "Edit cover" from the camera roll. Everything that matters sits in the
+     centre circle that Instagram crops; the label under the circle shows only when posted as a Story. */
+  .cov { width: 1080px; height: 1920px; display: none; position: relative; overflow: hidden; color: #fff;
+         background: radial-gradient(800px 800px at 50% 50%, #12507a 0%, var(--navy) 70%); }
+  .cov.sq { height: 1080px; }
+  .cov.on { display: block; }
+  body.all .cov { display: block; margin: 0 auto 40px; }
+  .ring { position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; transform: translate(-50%, -50%); border-radius: 50%;
+          background: linear-gradient(160deg, var(--ocean), #0d5c63); box-shadow: inset 0 0 0 10px rgba(45,212,191,.35); display: grid; place-items: center; }
+  .ring svg { width: 430px; height: 430px; }
+  .lab { position: absolute; inset-inline: 0; top: calc(50% + 440px); text-align: center; font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 76px; }
+  .sq .lab { display: none; }
+  .brand { position: absolute; inset-inline: 0; bottom: 120px; display: flex; justify-content: center; align-items: center; gap: 18px; font-family: var(--font-num); font-weight: 600; font-size: 34px; color: #cbd5e1; }
+  .brand img { width: 56px; height: 56px; }
+  .sq .brand { display: none; }
+
+  /* ?s=9: the first Story for the «التحديثات» highlight (what's new on the site), with a real phone screenshot
+     (shots/board.png: search + live tide board from the homepage; the map and the hero count are left out because
+     they include the Iranian ports). */
+  .upd { padding: 170px 90px 0; }
+  .upd.on { display: flex; flex-direction: column; }
+  .upd .eyebrow { align-self: flex-start; font-size: 34px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18); color: var(--lagoon); }
+  .upd h1 { font-size: 92px; margin-top: 26px; line-height: 1.25; }
+  .upd .shot { align-self: center; width: 520px; margin-top: 44px; border-radius: 34px; overflow: hidden;
+               border: 10px solid #0b1b2e; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 2px rgba(45,212,191,.3); }
+  .upd .shot img { display: block; width: 100%; }
+  .upd ul { list-style: none; margin-top: 50px; display: flex; flex-direction: column; gap: 28px; }
+  .upd li { display: flex; gap: 26px; align-items: flex-start; }
+  .upd li svg { flex: none; width: 70px; height: 70px; padding: 14px; border-radius: 50%; background: rgba(45,212,191,.14); }
+  .upd li b { display: block; font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 40px; line-height: 1.35; }
+  .upd li span { display: block; font-size: 32px; color: #cbd5e1; line-height: 1.45; }
+  .upd .tap { position: absolute; inset-inline: 0; bottom: 250px; text-align: center; font-size: 40px; color: #e2e8f0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- line icons, 200×200, stroke only -->
+  <g id="i-tide" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 22 V112" stroke="#fde68a" stroke-width="11"/>
+    <path d="M74 48 L100 22 L126 48" stroke="#fde68a" stroke-width="11"/>
+    <path d="M20 140 q20 -18 40 0 t40 0 t40 0 t40 0" stroke="#2dd4bf" stroke-width="11"/>
+    <path d="M20 172 q20 -18 40 0 t40 0 t40 0 t40 0" stroke="#2dd4bf" stroke-width="11" opacity=".55"/>
+  </g>
+  <g id="i-fish" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 24)">
+    <path d="M22 100 C52 52 120 50 150 100 C120 150 52 148 22 100Z" stroke="#2dd4bf" stroke-width="11"/>
+    <path d="M150 100 L184 70 L178 100 L184 130Z" stroke="#2dd4bf" stroke-width="11"/>
+    <circle cx="58" cy="92" r="7" fill="#2dd4bf" stroke="none"/>
+    </g>
+    <path d="M100 8 V40 a16 16 0 0 1 -32 0 l-4 -8" stroke="#fde68a" stroke-width="9"/>
+  </g>
+  <g id="i-bell" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 140 V96 a48 48 0 0 1 96 0 V140 l14 16 H38Z" stroke="#2dd4bf" stroke-width="11"/>
+    <path d="M100 34 V48" stroke="#2dd4bf" stroke-width="11"/>
+    <path d="M82 172 a18 18 0 0 0 36 0" stroke="#2dd4bf" stroke-width="11"/>
+    <circle cx="154" cy="58" r="17" fill="#fde68a" stroke="none"/>
+  </g>
+  <g id="i-cal" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="38" width="152" height="140" rx="22" stroke="#2dd4bf" stroke-width="11"/>
+    <path d="M24 78 H176" stroke="#2dd4bf" stroke-width="11"/>
+    <path d="M64 22 V52 M136 22 V52" stroke="#2dd4bf" stroke-width="11"/>
+    <path d="M118 102 a30 30 0 1 0 22 46 a24 24 0 0 1 -22 -46Z" fill="#fde68a" stroke="none"/>
+  </g>
+</defs></svg>
+
+<section class="cov" data-i="i-tide" data-l="المدّ والجزر"></section>
+<section class="cov" data-i="i-fish" data-l="نصائح الصيد"></section>
+<section class="cov" data-i="i-cal" data-l="تقويم 2027"></section>
+<section class="cov" data-i="i-bell" data-l="التحديثات"></section>
+<section class="cov sq" data-i="i-tide"></section>
+<section class="cov sq" data-i="i-fish"></section>
+<section class="cov sq" data-i="i-cal"></section>
+<section class="cov sq" data-i="i-bell"></section>
+<section class="cov upd" data-fixed>
+  <span class="eyebrow">جديد على ArabTides</span>
+  <h1>موقعنا تغيّر</h1>
+  <div class="shot"><img src="shots/board.png" alt=""></div>
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <div><b>100 ميناء وشاطئ عربي جديد</b><span>المضيق، مرتيل، كابو نيغرو، الخيران، فيلكا…</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      <div><b>المدّ الآن في مدينتك</b><span>هل يرتفع الماء أم ينخفض، ومتى المدّ العالي</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+      <div><b>المدّ والجزر حول العالم بالعربية</b><span>224 مكاناً، من إسطنبول إلى بالي</span></div></li>
+  </ul>
+  <div class="tap">جرّبه من الرابط 👇</div>
+</section>
+
+<script>
+  var covs = document.querySelectorAll('.cov');
+  covs.forEach(function (c) {
+    if (c.hasAttribute('data-fixed')) { c.insertAdjacentHTML('beforeend', '<div class="brand"><img src="../../logo/arabtides-mark.svg" alt=""><span>arabtides.com</span></div>'); return; }
+    c.innerHTML = '<div class="ring"><svg viewBox="0 0 200 200"><use href="#' + c.dataset.i + '"/></svg></div>' +
+      '<div class="lab">' + (c.dataset.l || '') + '</div>' +
+      '<div class="brand"><img src="../../logo/arabtides-mark.svg" alt=""><span>arabtides.com</span></div>';
+  });
+  var q = new URLSearchParams(location.search);
+  if (q.has('all')) document.body.classList.add('all');
+  else covs[Math.max(1, Math.min(covs.length, parseInt(q.get('s') || '1', 10))) - 1].classList.add('on');
+</script>
+</body>
+</html>

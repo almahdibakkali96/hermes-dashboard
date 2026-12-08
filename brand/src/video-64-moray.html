@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Moray bite</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 64 (23 Nov 2026), PLAYBOOK format C, no product: is a moray bite dangerous? Yes: the teeth curve backwards
+     (prey can't pull free, deep wound), and a second jaw in the throat (pharyngeal jaw, Mehta & Wainwright 2007) shoots
+     forward to pull prey in. If one is on your hook: hands away from the mouth, cut the line; if bitten: wash, see a
+     doctor. Real Commons footage (credits in video/video-64-moray/footage/raw/credits.json), drawn jaw diagram.
+     Light-blue brand. End card: arabtides.com/fish. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%); }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 520px; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  #brandbar { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 52px; height: 52px; } #brandbar b { color: #0d9488; }
+  .pill { display: inline-block; padding: 16px 38px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill .r { color: #fca5a5; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; } .pill.w .r { color: #dc2626; }
+  .r { color: #dc2626; } .t { color: #0d9488; }
+  .card { position: absolute; left: 70px; width: 940px; height: 560px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+          box-shadow: 0 30px 70px rgba(11,37,64,.35); background: #0b2540; opacity: 0; will-change: transform, opacity; }
+  .card img.ft { position: absolute; left: -8px; top: -8px; width: 940px; height: 560px; }
+  .card.short { height: 440px; } .card.short img.ft { height: 440px; }
+  .badge { position: absolute; width: 160px; height: 160px; border-radius: 50%; border: 8px solid #fff; box-sizing: border-box; box-shadow: 0 18px 40px rgba(0,0,0,.4);
+           display: flex; align-items: center; justify-content: center; color: #fff; font-size: 100px; line-height: 1; opacity: 0; z-index: 3; }
+  .badge.red { background: #dc2626; } .badge.teal { background: #0d9488; }
+  .badge svg { width: 96px; height: 96px; }
+  /* hook */
+  #big { left: 30px; right: 30px; top: 220px; text-align: center; color: #0b2540; font-size: 100px; line-height: 1.2; }
+  #hcard { top: 520px; }
+  #qb { left: 50%; top: 1000px; margin-left: -80px; }
+  #names { left: 0; right: 0; top: 1200px; text-align: center; }
+  #names .pill { font-size: 44px; padding: 12px 30px; margin: 0 6px; }
+  /* diagram */
+  #h1, #h2, #h3, #h4 { left: 30px; right: 30px; top: 220px; text-align: center; color: #0b2540; font-size: 78px; line-height: 1.22; }
+  #c1 { top: 410px; } #c2 { top: 410px; }
+  #diag { left: 70px; width: 940px; top: 880px; height: 500px; box-sizing: border-box; border-radius: 40px; background: #fff; box-shadow: 0 30px 70px rgba(11,37,64,.3); }
+  #diag svg { position: absolute; inset: 20px; width: 900px; height: 460px; }
+  /* what to do */
+  #c3 { top: 400px; }
+  .rule { position: absolute; left: 70px; right: 70px; display: flex; align-items: center; gap: 24px; padding: 22px 34px; border-radius: 34px; background: #fff;
+          box-shadow: 0 22px 50px rgba(11,37,64,.25); color: #0b2540; font-size: 50px; line-height: 1.25; opacity: 0; white-space: nowrap; }
+  .rule i { flex: 0 0 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .rule i svg { width: 60px; height: 60px; }
+  #r1 { top: 880px; } #r1 i { background: #dc2626; }
+  #r2 { top: 1040px; } #r2 i { background: #0d9488; }
+  #r3 { top: 1200px; } #r3 i { background: #0284c7; }
+  /* ask */
+  #askhead { left: 30px; right: 30px; top: 240px; text-align: center; color: #0b2540; font-size: 92px; line-height: 1.22; }
+  #c4 { top: 560px; }
+  #share { left: 50%; top: 1035px; margin-left: -85px; width: 170px; height: 170px; border-radius: 50%; background: #0d9488; border: 8px solid #fff; box-sizing: border-box; box-shadow: 0 20px 50px rgba(13,148,136,.5); }
+  #share svg { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; }
+  #url { left: 0; right: 0; top: 1250px; text-align: center; }
+  /* subtitles + credit */
+  #sub { position: absolute; left: 70px; width: 940px; top: 1580px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.8); font-size: 22px; font-family: var(--font-num); direction: ltr; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><svg id="sea" viewBox="0 0 1080 520"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="big" class="el d">المورينا تعضّ…<br>هل عضّتها <span class="r">خطيرة</span>؟</div>
+  <div id="hcard" class="card"><img class="ft" id="ftHead" alt=""></div>
+  <div id="qb" class="badge red d">؟</div>
+  <div id="names" class="el"><span class="pill w d">مورينا</span><span class="pill w d">موراي</span></div>
+
+  <div id="h1" class="el d">أسنان <span class="r">معقوفة</span><br>إلى الخلف</div>
+  <div id="c1" class="card short"><img class="ft" id="ftHead2" alt=""></div>
+  <div id="h2" class="el d">وفي حلقها<br><span class="r">فكّ ثانٍ</span>!</div>
+  <div id="c2" class="card short"><img class="ft" id="ftNight" alt=""></div>
+  <div id="diag" class="el"><svg viewBox="0 0 900 500"></svg></div>
+
+  <div id="h3" class="el d">علقت في صنارتك؟</div>
+  <div id="c3" class="card short"><img class="ft" id="ftReef" alt=""></div>
+  <div id="r1" class="rule d"><i><svg viewBox="0 0 100 100"><path d="M24 24 L76 76 M76 24 L24 76" stroke="#fff" stroke-width="15" stroke-linecap="round"/></svg></i>لا تمدّ يدك إلى فمها</div>
+  <div id="r2" class="rule d"><i><svg viewBox="0 0 100 100"><path d="M16 54 L40 78 L86 26" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></i>اقطع الخيط</div>
+  <div id="r3" class="rule d"><i><svg viewBox="0 0 100 100"><path d="M50 14 V86 M14 50 H86" stroke="#fff" stroke-width="15" stroke-linecap="round"/></svg></i>عضّتك؟ اغسل الجرح، ثم الطبيب</div>
+
+  <div id="askhead" class="el d">أرسلها لصاحبك الذي<br>يصطاد <span class="t">بين الصخور</span></div>
+  <div id="c4" class="card"><img class="ft" id="ftHead3" alt=""></div>
+  <div id="share" class="el"><svg viewBox="0 0 100 100"><path d="M56 22 L86 48 L56 74 V60 C36 60 22 66 12 82 C14 58 28 40 56 36 Z" fill="#fff"/></svg></div>
+  <div id="url" class="el"><span class="pill w"><span class="t k">arabtides.com/fish</span></span></div>
+
+  <div id="sub"></div>
+  <div id="credit"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 3.6, 10.5, 15.0, 25.0, 28.5]; // stretched to the voice by voiceover.mjs (timeline.json)
+  var REAL = DESIGN.slice(), TL = null;
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var eio = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function pop(e, lt, a, dy) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')';
+  }
+  function slam(e, lt, a, rot) {
+    var p = clamp((lt - a) / 0.28);
+    e.style.opacity = lt < a ? 0 : Math.min(1, p * 2);
+    e.style.transform = 'scale(' + (2.3 - 1.3 * back(p)) + ') rotate(' + (rot || 0) + 'deg)';
+  }
+
+  var SUBS = [
+    ['سمكة المورينا تعضّ اليد…', 'فهل عضّتها خطيرة؟'],
+    ['نعم: أسنانها معقوفة إلى الخلف،', 'فلا تُفلت ما تعضّه،', 'ويكون الجرح عميقاً.'],
+    ['وفي حلقها فكّ ثانٍ،', 'يندفع إلى الأمام ليسحب الفريسة.'],
+    ['إذا علقت في صنارتك،', 'لا تمدّ يدك إلى فمها… اقطع الخيط.', 'وإن عضّتك،', 'فاغسل الجرح واذهب إلى الطبيب.'],
+    ['أرسلها لصاحبك', 'الذي يصطاد بين الصخور.'],
+  ];
+
+  var FT = { head: 180, reef: 142, night: 150 };
+  function frame(el, clip, p, a, b) {
+    var n = FT[clip], i = 1 + Math.round((a + clamp(p) * (b - a)) * (n - 1));
+    var src = '../video/video-64-moray/footage/frames/' + clip + '/f' + String(i).padStart(3, '0') + '.jpg';
+    if (el.getAttribute('src') === src && el.complete) return Promise.resolve();
+    return new Promise(function (res) { el.onload = el.onerror = function () { res(); }; el.setAttribute('src', src); });
+  }
+
+  // the jaw diagram: a moray head in profile (snout on the left), mouth open, hinge at (430,236).
+  // teeth along both lips lean back toward the throat; the pharyngeal jaw sits in the throat (x 600) and can shoot
+  // forward to the mouth. state: tg = teeth glow 0..1, pull = prey tug 0..1, ph = pharyngeal jaw shown 0..1,
+  // px = its position 0 (throat) .. 1 (mouth), prey = prey x position.
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function diagram(st) {
+    var s = '<g transform="translate(0 236) scale(1 1.7) translate(0 -236)">';
+    // body
+    s += '<path d="M900 150 C700 136 520 138 380 152 C270 164 170 186 112 212 L430 236 L124 262 C170 292 270 314 360 322 C520 334 720 330 900 318 Z" fill="#5b5f4a"/>';
+    s += '<path d="M900 150 C700 136 520 138 380 152 C270 164 170 186 112 212 L430 236 L124 262 C170 292 270 314 360 322 C520 334 720 330 900 318" fill="none" stroke="#3f4233" stroke-width="5"/>';
+    // spots
+    [[520, 190, 14], [600, 280, 18], [700, 200, 16], [780, 290, 14], [640, 230, 10], [820, 220, 15], [470, 290, 12], [350, 180, 10]].forEach(function (p) {
+      s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="' + p[2] + '" ry="' + (p[2] * 0.7) + '" fill="#e9e2b6" opacity=".55"/>'; });
+    // mouth interior
+    s += '<path d="M112 212 L430 236 L124 262 Z" fill="#b91c1c" opacity=".55"/>';
+    // throat window (dashed) where the second jaw lives
+    if (st.ph > 0) s += '<g opacity="' + st.ph + '"><path d="M430 236 C520 214 640 212 720 236 C640 260 520 258 430 236 Z" fill="#7f1d1d" opacity=".35"/>' +
+      '<path d="M430 236 C520 214 640 212 720 236 C640 260 520 258 430 236 Z" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/></g>';
+    var prey = '';
+    if (st.prey !== null) {
+      var fx = st.prey, fy = 236;
+      prey = '<g transform="translate(' + fx.toFixed(1) + ' ' + fy + ')"><path d="M-70 0 C-40 -26 20 -26 40 0 C20 26 -40 26 -70 0 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>' +
+        '<path d="M40 0 L72 -22 L66 0 L72 22 Z" fill="#94a3b8"/><circle cx="-48" cy="-5" r="6" fill="#0b2540"/></g>';
+    }
+    // teeth: upper lip from (112,212) to (430,236); lower from (124,262) to (430,236)
+    var col = 'rgb(' + Math.round(lerp(255, 239, st.tg)) + ',' + Math.round(lerp(255, 68, st.tg)) + ',' + Math.round(lerp(255, 68, st.tg)) + ')';
+    for (var k = 0; k < 8; k++) {
+      var u = 0.08 + k * 0.11;
+      var ux = lerp(112, 430, u), uy = lerp(212, 236, u), lx = lerp(124, 430, u), ly = lerp(262, 236, u), h = 30 - k * 2.4;
+      s += '<path d="M' + (ux - 9) + ' ' + uy + ' L' + (ux + 9) + ' ' + uy + ' L' + (ux + h * 0.7) + ' ' + (uy + h) + ' Z" fill="' + col + '" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>';
+      s += '<path d="M' + (lx - 9) + ' ' + ly + ' L' + (lx + 9) + ' ' + ly + ' L' + (lx + h * 0.7) + ' ' + (ly - h) + ' Z" fill="' + col + '" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>';
+    }
+    // pharyngeal jaw
+    if (st.ph > 0) {
+      var jx = lerp(610, 300, st.px), open = 1 - Math.abs(st.px - 0.85) * 1.6;
+      open = clamp(open, 0.15, 1);
+      s += '<g transform="translate(' + jx.toFixed(1) + ' 236)" opacity="' + st.ph + '">' +
+        '<path d="M0 0 L-80 ' + (-26 * open).toFixed(1) + ' L-86 ' + (-14 * open).toFixed(1) + ' L-10 4 Z" fill="#fca5a5" stroke="#7f1d1d" stroke-width="4" stroke-linejoin="round"/>' +
+        '<path d="M0 0 L-80 ' + (26 * open).toFixed(1) + ' L-86 ' + (14 * open).toFixed(1) + ' L-10 -4 Z" fill="#fca5a5" stroke="#7f1d1d" stroke-width="4" stroke-linejoin="round"/>';
+      for (var j = 0; j < 4; j++) { var x = -22 - j * 16; s += '<path d="M' + x + ' ' + (-(8 + j * 5) * open).toFixed(1) + ' l8 12 l6 -12z M' + x + ' ' + ((8 + j * 5) * open).toFixed(1) + ' l8 -12 l6 12z" fill="#fff"/>'; }
+      s += '<rect x="0" y="-8" width="110" height="16" rx="8" fill="#7f1d1d"/></g>';
+    }
+    s += '</g>' + prey;
+    s += '<circle cx="230" cy="151" r="22" fill="#fef3c7" stroke="#3f4233" stroke-width="4"/><circle cx="226" cy="151" r="10" fill="#0b2540"/>';
+    // arrows / labels
+    if (st.arrow > 0) {
+      // the prey tries to pull out (left) and the teeth hold it
+      s += '<g opacity="' + st.arrow + '"><path d="M150 462 H40" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/><path d="M40 462 l26 -18 v36z" fill="#dc2626"/>' +
+        '<path d="M60 436 L130 488 M130 436 L60 488" stroke="#0b2540" stroke-width="9" stroke-linecap="round"/>' +
+        '<text x="430" y="476" font-size="42" fill="#0b2540" font-family="Noto Kufi Arabic" font-weight="800">لا تُفلت</text></g>';
+    }
+    if (st.arrow2 > 0) {
+      s += '<g opacity="' + st.arrow2 + '"><path d="M720 462 H380" stroke="#dc2626" stroke-width="10" stroke-linecap="round" stroke-dasharray="20 14"/><path d="M360 462 l28 -20 v40z" fill="#dc2626"/>' +
+        '<text x="335" y="476" font-size="42" fill="#0b2540" font-family="Noto Kufi Arabic" font-weight="800">الفك الثاني</text></g>';
+    }
+    $('#diag svg').innerHTML = s;
+  }
+
+  function seaAt(t) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 520'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp)).toFixed(1); return '<path d="' + p + ' L1080 520Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    $('#sea').innerHTML = w(250, 22, 130, 1.1, '#38bdf8', .35) + w(310, 18, 100, -1.4, '#0ea5e9', .35) + w(380, 14, 80, 0.9, '#0b2540', .9);
+  }
+  function subAt(t) {
+    var el = $('#sub'), i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i];
+    var lead = TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35), dur = TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8);
+    var s0 = REAL[i] + lead, len = ch.map(function (c) { return c.length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    el.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    el.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.25) ? 1 : 0;
+  }
+  function vt(i, lt) { return lt - (TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35)); }
+  function vlen(i) { return TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8); }
+
+  var all = ['#big', '#hcard', '#qb', '#names', '#h1', '#c1', '#h2', '#c2', '#diag', '#h3', '#c3', '#r1', '#r2', '#r3', '#askhead', '#c4', '#share', '#url'];
+  function drawAt(t) {
+    var wait = [];
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], v = vt(i, lt), V = vlen(i);
+    all.forEach(function (s) { $(s).style.opacity = 0; });
+    seaAt(t);
+    $('#flash').style.opacity = lt < 0.16 && i > 0 ? 0.35 * (1 - lt / 0.16) : 0;
+    if (i === 0) {
+      var b = $('#big'); b.style.opacity = 1; b.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      pop($('#hcard'), lt, 0, 110);
+      $('#ftHead').style.transform = 'scale(' + (1.05 + 0.12 * lt / L) + ')';
+      wait.push(frame($('#ftHead'), 'head', lt / L, 0.05, 0.35));
+      slam($('#qb'), lt, V * 0.55, -8);
+      pop($('#names'), lt, 1.0, 40);
+    } else if (i === 1) {
+      // teeth: the prey tugs out and is held; the teeth glow red on «معقوفة»
+      pop($('#h1'), lt, 0); pop($('#c1'), lt, 0.1, 110); pop($('#diag'), lt, 0.35, 110);
+      $('#ftHead2').style.transform = 'scale(' + (1.3 + 0.08 * lt / L) + ') translate(-40px, 30px)';
+      wait.push(frame($('#ftHead2'), 'head', lt / L, 0.4, 0.75));
+      var tug = Math.max(0, Math.sin(Math.max(0, v - 1.6) * 5)) * clamp((v - 1.6) / 0.3) * (v < V * 0.85 ? 1 : 0);
+      diagram({ tg: eout((v - 0.9) / 0.4), prey: 250 - 26 * tug, ph: 0, px: 0, arrow: clamp((v - 2.0) / 0.3), arrow2: 0 });
+    } else if (i === 2) {
+      // the second jaw appears in the throat, shoots to the mouth on «يندفع», then pulls the prey in on «ليسحب»
+      pop($('#h2'), lt, 0); pop($('#c2'), lt, 0.1, 110);
+      $('#diag').style.opacity = 1;
+      wait.push(frame($('#ftNight'), 'night', lt / L, 0, 1));
+      var shoot = eio((v - V * 0.4) / 0.35), pull = eio((v - V * 0.72) / 0.6);
+      var px = shoot * (1 - pull);
+      var prey = pull > 0 ? lerp(250, 640, pull) : 250;
+      diagram({ tg: 1, prey: pull > 0.98 ? null : prey, ph: clamp((v - 0.4) / 0.4), px: px, arrow: 0, arrow2: clamp((v - V * 0.4) / 0.3) * (1 - clamp((v - V * 0.72) / 0.3)) });
+    } else if (i === 3) {
+      pop($('#h3'), lt, 0); pop($('#c3'), lt, 0.1, 110);
+      wait.push(frame($('#ftReef'), 'reef', lt / L, 0, 1));
+      pop($('#r1'), lt, V * 0.2, 60); pop($('#r2'), lt, V * 0.45, 60); pop($('#r3'), lt, V * 0.62, 60);
+    } else {
+      pop($('#askhead'), lt, 0);
+      pop($('#c4'), lt, 0.2, 120);
+      $('#c4').style.transform += ' rotate(' + (-2 * eout((lt - 0.2) / 0.6)) + 'deg)';
+      wait.push(frame($('#ftHead3'), 'head', lt / L, 0.78, 1));
+      pop($('#share'), lt, 0.9, 40);
+      if (lt > 1.5) $('#share').style.transform = 'scale(' + (1 + 0.06 * Math.sin((lt - 1.5) * 6)) + ')';
+      pop($('#url'), lt, 1.3, 40);
+    }
+    $('#credit').textContent = i === 2 ? 'Footage: Eric Falconi · CC BY 3.0 · Wikimedia Commons'
+      : 'Footage: Amada44 · CC BY-SA ' + (i === 3 ? '4.0' : '3.0') + ' · Wikimedia Commons';
+    subAt(t);
+    return Promise.all(wait);
+  }
+
+  window.setTimeline = function (real, tl) { REAL = real; TL = tl || null; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { return drawAt(t); };
+  if (q.has('cover')) document.body.className = 'cover';
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

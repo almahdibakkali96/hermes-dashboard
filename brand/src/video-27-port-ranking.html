@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو أين ميناؤك؟</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel. Frames are rendered by calling window.renderAt(seconds). Safe area: x 90–930, y 230–1480.
+     Data: ArabTides engine (EOT20), largest daily range (highest high minus lowest low on one local day)
+     between 7 and 11 Nov 2026, the new-moon week (محاق 9 Nov). Reel version of carousel 04. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: radial-gradient(800px 500px at 50% 30%, rgba(45, 212, 191, .10), transparent 65%),
+                linear-gradient(180deg, #06162a 0%, #0b2540 45%, #0f3d5c 62%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  .fish, .star, .bubble { left: 0; top: 0; }
+  .fish { position: absolute; width: 150px; height: 75px; margin: -37px 0 0 -75px; will-change: transform; }
+  .star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .bubble { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); }
+  #sky, #shore { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #waves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 220px; }
+
+  #s1 .q { margin-top: 270px; font-size: 150px; line-height: 1.15; }
+  #s1 .a { margin-top: 30px; font-size: 62px; color: var(--sand); font-weight: 700; line-height: 1.4; }
+  #s1 .dt { margin-top: 18px; font-size: 48px; color: #cbd5e1; }
+  #s1 .pause { margin-top: 60px; font-size: 52px; font-weight: 700; padding: 18px 44px; border-radius: 999px; background: rgba(45,212,191,.16); border: 3px solid var(--lagoon); }
+
+  .h { margin-top: 250px; font-size: 92px; line-height: 1.2; }
+  .sub { margin-top: 16px; font-size: 44px; color: #cbd5e1; }
+  .pod { display: flex; align-items: flex-end; justify-content: center; gap: 28px; margin-top: 60px; height: 700px; width: 100%; direction: ltr; }
+  .pod .c { width: 280px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .pod img { width: 120px; height: 90px; border-radius: 12px; box-shadow: 0 0 0 3px rgba(255,255,255,.3); }
+  .pod .n { font-size: 50px; font-weight: 700; margin-top: 14px; line-height: 1.2; white-space: nowrap; }
+  .pod .v { font-family: var(--font-num); font-weight: 800; font-size: 60px; color: var(--lagoon); margin-top: 6px; }
+  .pod .b { width: 100%; margin-top: 18px; border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #2dd4bf, #0d9488); overflow: hidden;
+            display: flex; justify-content: center; padding-top: 14px; font-family: var(--font-num); font-weight: 800; font-size: 90px; color: #0b2540; }
+
+  #list { position: absolute; left: 70px; top: 250px; width: 940px; height: 1030px; border-radius: 44px; overflow: hidden;
+          background: rgba(6,22,42,.86); border: 3px solid rgba(255,255,255,.16); }
+  #list .hd { position: absolute; inset: 0 0 auto; height: 110px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px;
+              background: rgb(6,22,42); z-index: 2; border-bottom: 2px solid rgba(255,255,255,.12); }
+  #list .hd b { font-family: var(--font-display); font-size: 56px; }
+  #list .hd span { font-size: 34px; color: var(--sand); font-weight: 700; }
+  #rows { position: absolute; inset-inline: 0; top: 110px; will-change: transform; }
+  .row { display: grid; grid-template-columns: 64px 60px 290px 1fr 150px; align-items: center; gap: 16px; height: 74px; padding: 0 30px; font-size: 40px; }
+  .row:nth-child(odd) { background: rgba(255,255,255,.03); }
+  .row .r { font-family: var(--font-num); font-weight: 700; color: #94a3b8; font-size: 32px; text-align: center; }
+  .row img { width: 60px; height: 44px; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+  .row .nm { white-space: nowrap; overflow: hidden; font-weight: 700; }
+  .row .tr { height: 24px; border-radius: 8px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .row .fl { height: 100%; border-radius: 8px; background: linear-gradient(270deg, #2dd4bf, #0d9488); }
+  .row .v { font-family: var(--font-num); font-weight: 800; font-size: 36px; text-align: end; color: var(--lagoon); white-space: nowrap; }
+  .row .v small { font-family: var(--font-body); font-size: 26px; color: #94a3b8; font-weight: 600; }
+  .row.reg { height: 66px; display: flex; justify-content: center; font-size: 32px; color: var(--sand); font-weight: 700; background: rgba(253,230,138,.08); }
+
+  .vs { display: flex; align-items: flex-end; justify-content: center; gap: 80px; margin-top: 60px; height: 640px; direction: ltr; }
+  .vs .c { width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .vs .bar { width: 100%; border-radius: 26px 26px 6px 6px; background: linear-gradient(180deg, #2dd4bf, #0d9488); }
+  .vs .v { font-family: var(--font-num); font-weight: 800; font-size: 80px; margin-bottom: 14px; }
+  .vs .n { font-size: 54px; font-weight: 700; margin-top: 18px; display: flex; gap: 16px; align-items: center; direction: rtl; }
+  .vs .n img { width: 66px; height: 49px; border-radius: 8px; }
+  .times { margin-top: 40px; font-size: 64px; font-weight: 700; color: var(--sand); }
+
+  .tips { display: flex; flex-direction: column; gap: 26px; margin-top: 70px; width: 880px; }
+  .tip { display: flex; align-items: center; gap: 30px; padding: 30px 40px; border-radius: 34px; background: rgba(6,22,42,.7); border: 3px solid rgba(255,255,255,.16); font-size: 50px; font-weight: 700; text-align: start; line-height: 1.35; }
+  .tip span { font-size: 80px; }
+  .tip.a { border-color: rgba(45,212,191,.6); } .tip.b { border-color: rgba(253,230,138,.6); }
+
+  #s6 { justify-content: flex-start; padding-top: 290px; }
+  #s6 .cm { font-size: 110px; line-height: 1.2; }
+  #s6 .cm2 { margin-top: 24px; font-size: 60px; color: var(--sand); font-weight: 700; }
+  #s6 img { width: 200px; height: 200px; margin-top: 80px; }
+  #s6 .p { font-size: 52px; margin-top: 30px; color: #cbd5e1; }
+  #s6 .url { font-family: var(--font-num); font-weight: 800; font-size: 100px; color: var(--lagoon); margin-top: 10px; direction: ltr; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="stars"></div>
+
+  <svg id="sky" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a63"/><stop offset="1" stop-color="#0e5a66"/></linearGradient></defs>
+    <!-- new moon: only a faint dark disc with a thin rim -->
+    <g id="moon" transform="translate(540 1010)"><circle r="56" fill="#0b2540" stroke="rgba(253,230,138,.4)" stroke-width="3"/></g>
+    <rect x="0" y="1180" width="1080" height="740" fill="url(#sea)"/>
+    <line x1="0" x2="1080" y1="1180" y2="1180" stroke="#5eead4" stroke-width="4" opacity=".5"/>
+  </svg>
+
+  <svg id="shore" viewBox="0 0 1080 1920" aria-hidden="true">
+    <path d="M0 1172 C120 1172 250 1190 330 1235 C400 1275 430 1330 470 1420 L0 1420 Z" fill="#c9b27a" opacity=".85"/>
+    <path d="M0 1186 C110 1186 230 1204 300 1244 C360 1280 392 1330 424 1420" fill="none" stroke="#f4f8f9" stroke-width="5" opacity=".5"/>
+    <g fill="#16324a">
+      <rect x="720" y="1150" width="360" height="34" rx="6"/>
+      <path d="M700 1184 l22 -34 h18 v34z"/>
+      <rect x="760" y="1184" width="16" height="70"/><rect x="860" y="1184" width="16" height="70"/><rect x="960" y="1184" width="16" height="70"/>
+      <path d="M985 1150 L995 1068 H1035 L1045 1150 Z"/>
+      <rect x="988" y="1052" width="54" height="18" rx="4"/>
+    </g>
+    <path d="M995 1110 H1035 M992 1130 H1040" stroke="#f43f5e" stroke-width="9" opacity=".8"/>
+    <circle id="lamp" cx="1015" cy="1044" r="12" fill="#fde68a"/>
+  </svg>
+
+  <div class="layer" id="bubbles"></div>
+
+  <div class="scene" id="s1">
+    <div class="d q">أين<br>ميناؤك؟</div>
+    <div class="a">ترتيب <span class="k">53</span> ميناءً عربياً<br>من أقوى مدّ إلى أهدئه</div>
+    <div class="dt">أسبوع المحاق · <span class="k">7–11</span> نوفمبر</div>
+    <div class="pause">⏸️ توقّف حين ترى ميناءك</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="d h">الأقوى</div>
+    <div class="sub">أكبر فرق بين المدّ والجزر في يوم واحد</div>
+    <div class="pod" id="pod"></div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div id="list"><div class="hd"><b>الترتيب</b><span>أسبوع المحاق</span></div><div id="rows"></div></div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="d h">الأول والأخير</div>
+    <div class="vs">
+      <div class="c"><div class="v" style="direction:rtl"><span class="k">6</span> سم</div><div class="bar" id="barB" style="height:0"></div><div class="n"><img src="../../public/flags/ly.svg" alt="">طبرق</div></div>
+      <div class="c"><div class="v" style="direction:rtl"><span class="k">3.40</span> م</div><div class="bar" id="barA" style="height:0"></div><div class="n"><img src="../../public/flags/km.svg" alt="">موروني</div></div>
+    </div>
+    <div class="times">أقوى بأكثر من <span class="k">50</span> مرة</div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="d h" style="font-size:84px">ماذا يعني هذا<br>للصيد؟</div>
+    <div class="tips">
+      <div class="tip a"><span>🌊</span><div>مدّ قوي: الماء يتحرّك<br>والطعام يتقلّب</div></div>
+      <div class="tip b"><span>🌅</span><div>ميناء هادئ: راقب الريح<br>والتيار، والفجر والغروب</div></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="d cm">ما ترتيب<br>ميناءك؟</div>
+    <div class="cm2">اكتبه في التعليقات 👇</div>
+    <img src="../logo/arabtides-mark.svg" alt="">
+    <div class="p">أوقات المدّ في ميناءك بالدقيقة</div>
+    <div class="url">arabtides.com</div>
+  </div>
+
+  <div class="layer" id="fishLayer"></div>
+
+  <svg id="waves" viewBox="0 0 3240 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90c135-45 270-45 405 0s270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0v130H0z" fill="rgba(45,212,191,.10)"/>
+    <path id="w2" d="M0 140c135-36 270-36 405 0s270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0v80H0z" fill="rgba(45,212,191,.16)"/>
+  </svg>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var seed = 27, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 7, 15, 35, 42, 48, 55];
+  var D = DESIGN;
+
+  // [name, country code, largest daily range in cm, day of Nov], sorted high to low
+  var RANK = [["موروني","km",340,9],["مدينة الكويت","kw",339,11],["أم قصر","iq",320,11],["الدار البيضاء","ma",257,9],["الرباط (سلا)","ma",255,9],["الجديدة","ma",253,7],["آسفي","ma",252,7],["الصويرة","ma",250,7],["مقديشو","so",247,9],["الفجيرة","ae",247,9],["أكادير","ma",243,7],["مسقط","om",238,9],["جيبوتي","dj",206,9],["بربرة","so",201,9],["عدن","ye",201,9],["الدمام","sa",197,10],["أبوظبي","ae",186,11],["رأس الخيمة","ae",184,10],["الداخلة","ma",178,7],["قابس","tn",161,9],["دبي","ae",161,11],["طنجة","ma",155,7],["المنامة","bh",153,10],["الدوحة","qa",150,11],["نواذيبو","mr",147,9],["صلالة","om",145,9],["نواكشوط","mr",110,9],["جربة (حومة السوق)","tn",93,9],["صفاقس","tn",87,8],["العقبة","jo",86,8],["الحديدة","ye",79,7],["الغردقة","eg",67,7],["الحسيمة","ma",53,9],["زوارة","ly",46,8],["طرطوس","sy",42,9],["طرابلس (لبنان)","lb",42,9],["اللاذقية","sy",41,9],["بيروت","lb",40,9],["طرابلس (ليبيا)","ly",37,8],["غزة","ps",37,9],["جدة","sa",29,7],["تونس (حلق الوادي)","tn",27,11],["بنزرت","tn",27,11],["الخمس","ly",26,8],["وهران","dz",24,8],["مصراتة","ly",24,9],["الإسكندرية","eg",24,9],["سوسة","tn",22,10],["سرت","ly",22,9],["بورتسودان","sd",16,10],["الجزائر العاصمة","dz",15,11],["بنغازي","ly",14,7],["طبرق","ly",6,7]];
+  var fmt = function (cm) { return cm >= 100 ? (cm / 100).toFixed(2) + ' <small>م</small>' : cm + ' <small>سم</small>'; };
+  var nm = function (n) { return n.replace(/ \((?!لبنان|ليبيا)[^)]*\)/, ''); };
+
+  // Podium, left to right: 2nd, 1st, 3rd
+  $('#pod').innerHTML = [1, 0, 2].map(function (i) {
+    var r = RANK[i];
+    return '<div class="c"><img src="../../public/flags/' + r[1] + '.svg" alt=""><div class="n">' + nm(r[0]) + '</div><div class="v">' + (r[2] / 100).toFixed(2) + ' م</div>' +
+      '<div class="b" data-h="' + [420, 320, 230][i] + '" style="height:0">' + (i + 1) + '</div></div>';
+  }).join('');
+  var podCols = [].slice.call(document.querySelectorAll('#pod .c'));
+
+  // Scrolling list 1–53, with a heading where the ranking crosses into calmer seas
+  var REG = { 3: 'المحيط الأطلسي · بحر العرب · الخليج', 27: 'البحر الأحمر · المتوسط', 40: 'الأهدأ' };
+  var html = '';
+  RANK.forEach(function (r, i) {
+    if (REG[i]) html += '<div class="row reg">' + REG[i] + '</div>';
+    html += '<div class="row"><span class="r">' + (i + 1) + '</span><img src="../../public/flags/' + r[1] + '.svg" alt=""><span class="nm">' + nm(r[0]) + '</span>' +
+      '<div class="tr"><div class="fl" style="width:' + Math.max(r[2] / RANK[0][2] * 100, 2) + '%"></div></div><span class="v">' + fmt(r[2]) + '</span></div>';
+  });
+  $('#rows').innerHTML = html;
+  var listH = RANK.length * 74 + 3 * 66, viewH = 1030 - 110;
+
+  // Fish
+  var COLORS = [['#2dd4bf', '#14b8a6'], ['#fde68a', '#f5c94a'], ['#5eead4', '#0d9488'], ['#fca5a5', '#f87171'], ['#93c5fd', '#60a5fa']];
+  var fish = [];
+  for (var i = 0; i < 8; i++) {
+    var c = COLORS[i % COLORS.length], el = document.createElement('div');
+    el.className = 'fish';
+    el.innerHTML = '<svg viewBox="0 0 150 75" width="150" height="75">' +
+      '<path class="tail" d="M108 37 L146 12 L138 37 L146 62 Z" fill="' + c[1] + '"/>' +
+      '<path d="M58 14 Q72 -2 88 16 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="62" cy="37" rx="54" ry="25" fill="' + c[0] + '"/>' +
+      '<path d="M70 40 Q82 50 92 42" fill="none" stroke="' + c[1] + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="31" r="6.5" fill="#0b2540"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>';
+    $('#fishLayer').appendChild(el);
+    fish.push({ el: el, tail: el.querySelector('.tail'), ph: rnd() * 6.28, sc: .65 + rnd() * .4 });
+  }
+  function putFish(f, x, y, dir, t, w, o) {
+    var bob = Math.sin(t * 2.2 + f.ph) * 8;
+    f.el.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px) scale(' + (dir > 0 ? -f.sc : f.sc) + ',' + f.sc + ')';
+    f.el.style.opacity = o;
+    f.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * w + f.ph) * 14) + ' 108 37)');
+  }
+  var stars = [], bubbles = [];
+  for (var j = 0; j < 70; j++) { var s = document.createElement('div'); s.className = 'star'; $('#stars').appendChild(s); var r = .5 + rnd(); s.style.transform = 'translate(' + (rnd() * 1080) + 'px,' + (rnd() * 1120) + 'px) scale(' + r + ')'; stars.push({ el: s, ph: rnd() * 6.28, sp: 1 + rnd() * 2 }); }
+  for (var b = 0; b < 12; b++) { var e = document.createElement('div'); e.className = 'bubble'; var sz = 10 + rnd() * 20; e.style.width = e.style.height = sz + 'px'; $('#bubbles').appendChild(e); bubbles.push({ el: e, x: 480 + rnd() * 560, y0: rnd() * 600, v: 50 + rnd() * 60 }); }
+
+  function drawAt(t) {
+    $('#waves').style.transform = 'translateX(' + ((t * 50) % 810) + 'px)';
+    $('#w2').style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)';
+    bubbles.forEach(function (q) { var y = 1260 + ((q.y0 - t * q.v) % 600 + 600) % 600; q.el.style.transform = 'translate(' + (q.x + Math.sin(t * 1.5 + q.y0) * 12) + 'px,' + y + 'px)'; q.el.style.opacity = .45; });
+    stars.forEach(function (q) { q.el.style.opacity = .35 + .45 * (.5 + .5 * Math.sin(t * q.sp + q.ph)); });
+    $('#lamp').style.opacity = .6 + .4 * Math.sin(t * 3);
+
+    var sv = [1 - seg(t, D[1] - .4, D[1])];
+    for (var n = 1; n < 5; n++) sv.push(vis(t, D[n], D[n + 1]));
+    sv.push(seg(t, D[5], D[5] + .5, out));
+    sv.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+    $('#moon').style.opacity = sv[0];
+
+    // 1: hook is up at frame 1
+    show($('#s1 .q'), 1, 0);
+    show($('#s1 .a'), seg(t, .5, 1), 30 * (1 - seg(t, .5, 1.1, out)));
+    show($('#s1 .dt'), seg(t, 1, 1.5), 30 * (1 - seg(t, 1, 1.6, out)));
+    var pz = seg(t, 2.2, 2.7); $('#s1 .pause').style.opacity = pz;
+    $('#s1 .pause').style.transform = 'scale(' + (.8 + .2 * seg(t, 2.2, 2.8, out) + .03 * Math.sin(t * 5) * pz) + ')';
+
+    // 2: podium rises, 3rd, then 2nd, then 1st
+    [2, 0, 1].forEach(function (idx, k) {
+      var a = D[1] + .6 + k * .9, col = podCols[idx], bar = col.querySelector('.b');
+      bar.style.height = bar.dataset.h * seg(t, a, a + .8, out) + 'px';
+      col.querySelectorAll('img,.n,.v').forEach(function (x) { x.style.opacity = seg(t, a + .5, a + .9); });
+    });
+
+    // 3: the list slides in, then scrolls from 1 to 53 at an even pace
+    $('#list').style.transform = 'translateY(' + (80 * (1 - seg(t, D[2], D[2] + .6, out))) + 'px)';
+    var sc = clamp((t - (D[2] + 1.2)) / (D[3] - D[2] - 2.6));
+    $('#rows').style.transform = 'translateY(' + (-(listH - viewH + 20) * sc) + 'px)';
+
+    // 4: first vs last
+    $('#barA').style.height = 440 * seg(t, D[3] + .5, D[3] + 1.4, out) + 'px';
+    $('#barB').style.height = 8 * seg(t, D[3] + 1.4, D[3] + 1.8, out) + 'px';
+    $('#s4 .times').style.opacity = seg(t, D[3] + 2.2, D[3] + 2.6);
+
+    // 5: two tips
+    document.querySelectorAll('#s5 .tip').forEach(function (el, k) { var a = D[4] + .6 + k * 1.6; show(el, seg(t, a, a + .4), 40 * (1 - seg(t, a, a + .5, out))); });
+
+    // 6: end card
+    show($('#s6 .cm2'), seg(t, D[5] + .6, D[5] + 1), 20 * (1 - seg(t, D[5] + .6, D[5] + 1.1, out)));
+    $('#s6 img').style.transform = 'scale(' + (.6 + .4 * seg(t, D[5] + 1.2, D[5] + 2, out)) + ')';
+    show($('#s6 .p'), seg(t, D[5] + 1.6, D[5] + 2), 0);
+    show($('#s6 .url'), seg(t, D[5] + 1.9, D[5] + 2.3), 20 * (1 - seg(t, D[5] + 1.9, D[5] + 2.4, out)));
+
+    // Fish: lazy lanes; they rush during the "strong tide" scene
+    fish.forEach(function (f, i) {
+      var dir = i % 2 ? 1 : -1, sp = 45 + i * 8 + (t > D[4] && t < D[5] ? 70 : 0);
+      var lane = t * sp + i * 210, x = dir > 0 ? 480 + (lane % 700) - 60 : 1140 - (lane % 700);
+      putFish(f, x, 1290 + (i % 4) * 62, dir, t, 8, clamp(t / .5));
+    });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

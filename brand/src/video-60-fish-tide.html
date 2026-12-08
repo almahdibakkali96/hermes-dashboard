@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Fish and the tide</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 60, evergreen (no date): three shore fish, the tide moment each one feeds, and what they share (moving water).
+     Fish facts follow the site's fish guide (src/lib/fish.ts, field "tide"). Real photos: Commons, credited on screen. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg { position: absolute; inset: 0; background: url(../series/golden-hour/photos/casablanca/bg.jpg) 62% 50% / cover; will-change: transform; }
+  #shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,20,36,.66) 0%, rgba(6,20,36,.30) 30%, rgba(6,20,36,.30) 60%, rgba(6,20,36,.82) 100%); }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  #brandbar { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 52px; height: 52px; } #brandbar b { color: #0d9488; }
+  .pill { display: inline-block; padding: 16px 38px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; }
+  /* hook */
+  #big { left: 40px; right: 40px; top: 290px; text-align: center; color: #fff; font-size: 120px; line-height: 1.15; text-shadow: 0 8px 40px rgba(0,0,0,.55); }
+  #big .t { color: #5eead4; }
+  #hookline { left: 0; right: 0; top: 590px; text-align: center; }
+  .thumb { position: absolute; width: 300px; height: 210px; border-radius: 30px; overflow: hidden; opacity: 0; border: 7px solid #fff;
+           box-shadow: 0 24px 50px rgba(0,0,0,.45); background: #0b2540; }
+  .thumb b { position: absolute; inset: -30px; background: center / cover; filter: blur(18px) brightness(.8); }
+  .thumb i { position: absolute; inset: 0; background: center / contain no-repeat; }
+  /* fish card */
+  #card { left: 70px; width: 940px; top: 250px; box-sizing: border-box; border-radius: 44px; background: #fff; overflow: hidden;
+          box-shadow: 0 40px 90px rgba(0,0,0,.45); color: #0b2540; transform-origin: 50% 0; }
+  #photo { position: relative; height: 440px; overflow: hidden; background: #0b2540; }
+  #photo .blur { position: absolute; inset: -40px; background: center / cover; filter: blur(28px) brightness(.8); }
+  #photo .img { position: absolute; inset: 0; background: center / contain no-repeat; }
+  #fname { padding: 22px 40px 0; text-align: center; font-size: 92px; line-height: 1.2; }
+  #curve { display: block; width: 860px; height: 280px; margin: 0 auto 16px; }
+  .chip { position: absolute; left: 110px; width: 860px; box-sizing: border-box; opacity: 0; display: flex; align-items: center; gap: 22px; padding: 20px 30px;
+          border-radius: 30px; background: #fff; color: #0b2540; font-size: 48px; box-shadow: 0 22px 46px rgba(0,0,0,.3); }
+  .chip svg { width: 64px; height: 64px; flex: none; }
+  /* the secret */
+  #shead { left: 40px; right: 40px; top: 270px; text-align: center; color: #fff; font-size: 70px; line-height: 1.3; text-shadow: 0 8px 40px rgba(0,0,0,.6); }
+  #shead .t { color: #5eead4; font-size: 104px; display: block; }
+  #sbox { left: 70px; width: 940px; top: 610px; height: 560px; border-radius: 44px; background: rgba(255,255,255,.96); box-shadow: 0 40px 90px rgba(0,0,0,.4); }
+  #big2 { width: 900px; height: 520px; margin: 20px; display: block; }
+  #url { left: 0; right: 0; top: 1240px; text-align: center; }
+  #ask { left: 60px; right: 60px; top: 520px; text-align: center; color: #fff; font-size: 84px; line-height: 1.3; text-shadow: 0 8px 40px rgba(0,0,0,.6); }
+  #ask .t { color: #5eead4; }
+  #url2 { left: 0; right: 0; top: 960px; text-align: center; }
+  /* subtitles + credit */
+  #sub { position: absolute; left: 70px; width: 940px; top: 1580px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.75); font-size: 21px; font-family: var(--font-num); direction: ltr; line-height: 1.4; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="shade"></div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+  <div id="big" class="el d"></div>
+  <div id="hookline" class="el"></div>
+  <div id="card" class="el">
+    <div id="photo"><div class="blur"></div><div class="img"></div></div>
+    <div id="fname" class="d"></div>
+    <svg id="curve" viewBox="0 0 860 280"></svg>
+  </div>
+  <div id="shead" class="el d">السر المشترك<span class="t">الماء المتحرك</span></div>
+  <div id="sbox" class="el"><svg id="big2" viewBox="0 0 900 520"></svg></div>
+  <div id="url" class="el"><span class="pill w d">موعد المد في مدينتك: <span class="t k">arabtides.com</span></span></div>
+  <div id="ask" class="el d">أرسلها لصاحبك الذي <span class="t">يرجع دائماً بلا سمك</span></div>
+  <div id="url2" class="el"><span class="pill w"><span class="t k">arabtides.com</span></span></div>
+  <div id="sub"></div>
+  <div id="credit"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 3.0, 8.6, 12.6, 17.2, 23.4, 27.4];
+  var REAL = DESIGN.slice(), TL = null;
+  var q = new URLSearchParams(location.search), HOOK = Math.max(1, +(q.get('hook') || 1)) - 1;
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  function pop(e, lt, a, dy) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')';
+  }
+
+  var FP = '../../public/fish/';
+  var SHORE = 'Shore: Achalhikarim · CC BY-SA 4.0';
+  var FISH = [
+    { id: 'seabass', name: 'القاروص', from: 120, to: 330, sky: '#f59e0b', skyLabel: 'الغروب', credit: 'Sea bass: Miguel Mendez · CC BY 2.0',
+      chips: [['tide', 'المد الصاعد'], ['sunset', 'عند الغروب'], ['foam', 'موج يتكسر وماء أبيض']] },
+    { id: 'dorade', name: 'الدنيس', from: 120, to: 330, sky: '#f472b6', skyLabel: 'الفجر', credit: 'Gilthead seabream: Julien Renoult · CC BY 4.0',
+      chips: [['tide', 'المد الصاعد'], ['sunrise', 'في الفجر'], ['calm', 'بحر هادئ']] },
+    { id: 'sar', name: 'الشرغوش', from: 120, to: 330, from2: 530, to2: 740, sky: '', skyLabel: '', credit: 'White seabream: Diego Delso · CC BY-SA 4.0',
+      chips: [['rock', 'بين الصخور'], ['storm', 'بعد هياج البحر'], ['murk', 'ماء معكّر']] },
+  ];
+  var HOOKS = [
+    { big: 'القاروص <span class="t">و</span>الدنيس', line: 'لا يأكلان في <span class="t">نفس الساعة</span>' },
+    { big: '<span class="k">3</span> أسماك', line: 'ولكل واحدة <span class="t">ساعتها</span>' },
+    { big: 'القاروص', line: 'لماذا يصطاده <span class="t">صاحبك</span> وأنت لا؟' },
+  ];
+  var SUBS = [
+    [['القاروص والدنيس لا يأكلان في نفس الساعة.'], ['ثلاث أسماك… ولكل واحدة ساعتها.'], ['لماذا يصطاد صاحبك القاروص وأنت لا؟']],
+    ['القاروص: مع المد الصاعد عند الغروب،', 'حين يتكسر الموج ويبيض الماء.'],
+    ['الدنيس: مع المد الصاعد في الفجر،', 'حين يهدأ البحر.'],
+    ['الشرغوش: بين الصخور،', 'بعد أن يهيج البحر ويتعكر الماء.'],
+    ['والسر المشترك؟ الماء المتحرك.', 'اعرف موعد المد في مدينتك قبل أن تخرج.'],
+    ['أرسلها لصاحبك الذي يرجع دائماً بلا سمك.'],
+  ];
+
+  var ICONS = {
+    tide: '<svg viewBox="0 0 64 64" fill="none" stroke="#0d9488" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40c6 0 6-6 13-6s7 6 13 6 7-6 13-6 7 6 13 6"/><path d="M6 52c6 0 6-6 13-6s7 6 13 6 7-6 13-6 7 6 13 6"/><path d="M32 8v20M24 16l8-8 8 8"/></svg>',
+    sunset: '<svg viewBox="0 0 64 64" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"><path d="M14 44a18 18 0 0 1 36 0"/><path d="M6 50h52M32 10v8M12 22l5 5M52 22l-5 5"/><path d="M26 30l6 6 6-6"/></svg>',
+    sunrise: '<svg viewBox="0 0 64 64" fill="none" stroke="#db2777" stroke-width="5" stroke-linecap="round"><path d="M14 44a18 18 0 0 1 36 0"/><path d="M6 50h52M32 10v8M12 22l5 5M52 22l-5 5"/><path d="M26 34l6-6 6 6"/></svg>',
+    foam: '<svg viewBox="0 0 64 64" fill="none" stroke="#0b2540" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 46c8-20 26-30 40-22-8 0-12 6-10 12 3 6 12 6 16 2"/><circle cx="50" cy="16" r="3"/><circle cx="58" cy="26" r="2"/></svg>',
+    calm: '<svg viewBox="0 0 64 64" fill="none" stroke="#0d9488" stroke-width="5" stroke-linecap="round"><path d="M6 30h52M6 42h52"/></svg>',
+    rock: '<svg viewBox="0 0 64 64" fill="#64748b" stroke="#0b2540" stroke-width="4" stroke-linejoin="round"><path d="M6 52l10-22 12 6 8-16 22 32z"/></svg>',
+    storm: '<svg viewBox="0 0 64 64" fill="none" stroke="#0b2540" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24c8 0 8-8 16-8s8 8 16 8 8-8 16-8"/><path d="M6 40c8 0 8-8 16-8s8 8 16 8 8-8 16-8"/><path d="M6 56c8 0 8-8 16-8s8 8 16 8 8-8 16-8"/></svg>',
+    murk: '<svg viewBox="0 0 64 64" stroke="none" fill="#a16207"><circle cx="18" cy="22" r="6"/><circle cx="40" cy="16" r="4"/><circle cx="30" cy="38" r="7"/><circle cx="50" cy="40" r="5"/><circle cx="16" cy="50" r="4"/></svg>',
+  };
+
+  // one tide cycle: low at the edges, high in the middle
+  function curvePts(w, h, top, amp, x0, x1, n) {
+    var pts = []; for (var j = 0; j <= n; j++) { var x = x0 + (x1 - x0) * j / n; pts.push([x, top + amp + amp * Math.cos(2 * Math.PI * x / w)]); }
+    return pts;
+  }
+  var path = function (pts) { return pts.map(function (p, j) { return (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''); };
+  function curveSVG(f) {
+    var W = 860, top = 70, amp = 70;
+    var s = '<line x1="0" y1="' + (top + 2 * amp + 20) + '" x2="' + W + '" y2="' + (top + 2 * amp + 20) + '" stroke="#e2e8f0" stroke-width="3"/>';
+    s += '<path d="' + path(curvePts(W, 0, top, amp, 0, W, 80)) + '" fill="none" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>';
+    s += '<path class="hl" d="' + path(curvePts(W, 0, top, amp, f.from, f.to, 40)) + '" fill="none" stroke="#0d9488" stroke-width="18" stroke-linecap="round"/>';
+    if (f.from2) s += '<path class="hl" d="' + path(curvePts(W, 0, top, amp, f.from2, f.to2, 40)) + '" fill="none" stroke="#0d9488" stroke-width="18" stroke-linecap="round"/>';
+    s += '<text x="60" y="' + (top + 2 * amp + 62) + '" font-size="34" fill="#94a3b8" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="middle">جزر</text>';
+    s += '<text x="430" y="' + (top - 22) + '" font-size="34" fill="#94a3b8" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="middle">مد عالٍ</text>';
+    if (f.sky) s += '<g class="sky"><circle cx="225" cy="70" r="26" fill="' + f.sky + '"/><text x="225" y="40" font-size="36" fill="' + f.sky + '" font-family="Noto Kufi Arabic" font-weight="800" text-anchor="middle" dy="-8">' + f.skyLabel + '</text></g>';
+    return s;
+  }
+  function bigSVG() {
+    var W = 900, top = 90, amp = 140, s = '';
+    s += '<path d="' + path(curvePts(W, 0, top, amp, 0, W, 90)) + '" fill="none" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round"/>';
+    [[120, 340], [560, 780]].forEach(function (r) { s += '<path class="hl2" d="' + path(curvePts(W, 0, top, amp, r[0], r[1], 40)) + '" fill="none" stroke="#0d9488" stroke-width="20" stroke-linecap="round"/>'; });
+    [[0, 'ماء راكد'], [450, 'ماء راكد'], [900, '']].forEach(function (p) {
+      if (!p[1]) return; var y = top + amp + amp * Math.cos(2 * Math.PI * p[0] / W), x = Math.min(Math.max(p[0], 110), 790);
+      s += '<g class="slack"><text x="' + x + '" y="' + (p[0] === 450 ? y - 34 : y + 62) + '" font-size="36" fill="#94a3b8" font-family="Noto Kufi Arabic" font-weight="700" text-anchor="middle">' + p[1] + '</text></g>';
+    });
+    // the three fish sit on the moving water
+    [[200, 'seabass'], [300, 'dorade'], [680, 'sar']].forEach(function (p, j) {
+      var y = top + amp + amp * Math.cos(2 * Math.PI * p[0] / W);
+      s += '<g class="fd" data-j="' + j + '" transform="translate(' + p[0] + ' ' + y.toFixed(1) + ')"><circle r="74" fill="#fff" stroke="#0d9488" stroke-width="7"/>' +
+           '<clipPath id="c' + j + '"><circle r="68"/></clipPath><image href="' + FP + 'sm/' + p[1] + '.webp" x="-66" y="-46" width="132" height="92" preserveAspectRatio="xMidYMid meet" clip-path="url(#c' + j + ')"/></g>';
+    });
+    return s;
+  }
+
+  // static content
+  var hk = HOOKS[Math.min(HOOK, HOOKS.length - 1)];
+  $('#big').innerHTML = hk.big;
+  $('#hookline').innerHTML = '<span class="pill d">' + hk.line + '</span>';
+  var thumbs = FISH.map(function (f, j) {
+    var e = document.createElement('div'); e.className = 'thumb';
+    var u = 'url(' + FP + f.id + '.webp)';
+    e.innerHTML = '<b style="background-image:' + u + '"></b><i style="background-image:' + u + '"></i>';
+    e.style.left = (50 + j * 340) + 'px'; e.style.top = (j === 1 ? 900 : 860) + 'px';
+    $('#stage').appendChild(e); return e;
+  });
+  var chipEls = [0, 1, 2].map(function (j) {
+    var e = document.createElement('div'); e.className = 'chip d'; e.style.top = (1160 + j * 132) + 'px'; $('#stage').appendChild(e); return e;
+  });
+  $('#big2').innerHTML = bigSVG();
+  var shown = -1;
+  function setFish(k) {
+    if (shown === k) return; shown = k; var f = FISH[k];
+    $('#photo .blur').style.backgroundImage = $('#photo .img').style.backgroundImage = 'url(' + FP + f.id + '.webp)';
+    $('#fname').textContent = f.name;
+    $('#curve').innerHTML = curveSVG(f);
+    chipEls.forEach(function (e, j) { e.innerHTML = ICONS[f.chips[j][0]] + '<span>' + f.chips[j][1] + '</span>'; });
+  }
+  function dash(sel, root, f) {
+    root.querySelectorAll(sel).forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - f); });
+  }
+
+  function subAt(t) {
+    var el = $('#sub'), i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i]; if (i === 0) ch = ch[Math.min(HOOK, ch.length - 1)];
+    var lead = TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35), dur = TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8);
+    var s0 = REAL[i] + lead, len = ch.map(function (c) { return c.length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    el.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    el.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.25) ? 1 : 0;
+  }
+
+  var all = ['#big', '#hookline', '#card', '#shead', '#sbox', '#url', '#ask', '#url2'];
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], total = REAL[REAL.length - 1];
+    all.forEach(function (s) { $(s).style.opacity = 0; });
+    thumbs.concat(chipEls).forEach(function (e) { e.style.opacity = 0; });
+    $('#bg').style.transform = 'scale(' + (1.04 + 0.12 * t / total) + ') translateX(' + (-14 * t / total) + 'px)';
+    $('#flash').style.opacity = lt < 0.16 && i > 0 ? 0.35 * (1 - lt / 0.16) : 0;
+    var credit = SHORE;
+    if (i === 0) { // hook: the words slam in on frame 0, the three fish roll in under them
+      var b = $('#big'); b.style.opacity = 1; b.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      pop($('#hookline'), lt, 0.12, 60);
+      thumbs.forEach(function (e, j) { pop(e, lt, 0.2 + j * 0.18, 140); e.style.transform += ' rotate(' + (6 * Math.sin(lt * 2 + j)) + 'deg)'; });
+      credit = FISH.map(function (f) { return f.credit; }).join(' · ') + '<br>' + SHORE + ' · Wikimedia Commons';
+    } else if (i <= 3) { // one fish per scene: photo, its moment on the tide curve, three conditions
+      var f = FISH[i - 1]; setFish(i - 1);
+      pop($('#card'), lt, 0, 120);
+      var card = $('#card');
+      dash('.hl', card, eout((lt - 0.4) / 1.0));
+      var sky = card.querySelector('.sky'); if (sky) { sky.style.opacity = clamp((lt - 0.9) / 0.3); }
+      chipEls.forEach(function (c, j) { pop(c, lt, 0.7 + j * Math.max(0.45, (L - 1.6) / 3), 60); });
+      credit = f.credit + ' · ' + SHORE + ' · Wikimedia Commons';
+    } else if (i === 4) { // what they share: moving water; slack water is the quiet time
+      pop($('#shead'), lt, 0); pop($('#sbox'), lt, 0.3, 80);
+      dash('.hl2', $('#sbox'), eout((lt - 0.6) / 1.2));
+      document.querySelectorAll('.fd').forEach(function (g, j) {
+        var a = clamp((lt - 1.4 - j * 0.25) / 0.35); g.style.opacity = a;
+        var base = g.getAttribute('transform').replace(/ scale\([^)]*\)/, ''); g.setAttribute('transform', base + ' scale(' + (0.6 + 0.4 * back(a)) + ')');
+      });
+      document.querySelectorAll('.slack').forEach(function (g) { g.style.opacity = clamp((lt - 2.2) / 0.4); });
+      pop($('#url'), lt, Math.min(3.2, L - 2.2));
+      credit = FISH.map(function (f) { return f.credit; }).join(' · ') + '<br>' + SHORE + ' · Wikimedia Commons';
+    } else {
+      pop($('#ask'), lt, 0.05); pop($('#url2'), lt, 0.8);
+    }
+    $('#credit').innerHTML = credit;
+    subAt(t);
+  }
+
+  window.setTimeline = function (real, tl) { REAL = real; TL = tl || null; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { drawAt(t); };
+  if (q.has('cover')) document.body.className = 'cover';
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

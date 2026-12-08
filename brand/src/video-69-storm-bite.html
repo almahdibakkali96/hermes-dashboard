@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Fish before a storm</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 69 (24 Nov 2026), PLAYBOOK format C (a mystery in 30 s), no product, not tied to a city: do fish bite more
+     before a storm? Anglers say yes, when the pressure falls in the hours before it arrives; fish do sense pressure
+     (juvenile blacktip sharks left their Florida nursery for deeper water as the pressure fell before Tropical Storm
+     Gabrielle: Heupel, Simpfendorfer & Hueter 2003, J. Fish Biol. 63:1357), but more feeding is not proven. Then the
+     safety rule (lightning: go home) and what to do after the storm (wait for calm, fish near the rocks).
+     Real Commons footage (credits in video/video-69-storm-bite/footage/raw/credits.json): San Juan Islands storm surge
+     (BLM, public domain), a Mediterranean low on Meteosat (CSU/CIRA & EUMETSAT, public domain), blacktip sharks
+     (John Sanders, CC BY 3.0), Aughacasla Beach (Maoileann, CC BY-SA 4.0); end card photo from the fish guide (seabass).
+     Light-blue brand. End card: arabtides.com. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%); }
+  #dark { position: absolute; inset: 0; background: linear-gradient(180deg, #94a3b8 0%, #cbd5e1 50%, #93c5fd 100%); opacity: 0; }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 520px; }
+  #rain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 6; pointer-events: none; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .t { color: #0d9488; } .r { color: #e11d48; }
+  #brandbar { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 52px; height: 52px; } #brandbar b { color: #0d9488; }
+  .pill { display: inline-block; padding: 16px 38px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill .r { color: #fda4af; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; } .pill.w .r { color: #e11d48; }
+  .pill.red { background: #e11d48; }
+  .head { left: 30px; right: 30px; top: 220px; text-align: center; color: #0b2540; font-size: 92px; line-height: 1.2; }
+  .card { position: absolute; left: 70px; width: 940px; height: 560px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+          box-shadow: 0 30px 70px rgba(11,37,64,.35); background: #0b2540; opacity: 0; will-change: transform, opacity; }
+  .card img.ft { position: absolute; left: -8px; top: -8px; width: 940px; height: 560px; }
+  .card svg.bolt { position: absolute; left: -8px; top: -8px; width: 940px; height: 560px; }
+  .card .cflash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  /* hook */
+  #big { font-size: 86px; }
+  #hcard { top: 660px; }
+  /* payoff: the barometer */
+  #pcard { top: 520px; height: 520px; }
+  #gauge { left: 190px; top: 1080px; width: 700px; height: 420px; }
+  #gauge svg { width: 700px; height: 420px; overflow: visible; }
+  #ptag { left: 0; right: 0; top: 950px; text-align: center; z-index: 5; }
+  #ptag .pill { font-size: 48px; }
+  /* why */
+  #wcard { top: 520px; }
+  #wtag { left: 0; right: 0; top: 1130px; text-align: center; }
+  #wtag .pill { font-size: 46px; }
+  #unsure { left: 50%; top: 1300px; white-space: nowrap; padding: 12px 44px; border-radius: 28px; border: 6px solid #fff; background: #e11d48; color: #fff;
+            font-size: 56px; line-height: 1.35; text-align: center; box-shadow: 0 20px 50px rgba(225,29,72,.4); }
+  #cite { left: 0; right: 0; top: 1085px; text-align: center; font-size: 24px; color: #334155; font-family: var(--font-num); direction: ltr; }
+  /* safety + after */
+  #scard { top: 560px; }
+  #stag { left: 0; right: 0; top: 1180px; text-align: center; }
+  #atag { left: 0; right: 0; top: 1180px; text-align: center; }
+  /* ask */
+  #askhead { font-size: 78px; top: 250px; }
+  #askcard { left: 140px; width: 800px; top: 560px; height: 373px; border-radius: 40px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+             box-shadow: 0 30px 70px rgba(11,37,64,.35); background: url(../../public/fish/seabass.webp) center / cover; }
+  #share { left: 50%; top: 990px; margin-left: -85px; width: 170px; height: 170px; border-radius: 50%; background: #0d9488; border: 8px solid #fff; box-sizing: border-box; box-shadow: 0 20px 50px rgba(13,148,136,.5); }
+  #share svg { position: absolute; inset: 0; margin: auto; width: 92px; height: 92px; }
+  #url { left: 0; right: 0; top: 1215px; text-align: center; }
+  /* subtitles + credit */
+  #sub { position: absolute; left: 70px; width: 940px; top: 1580px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #credit { position: absolute; left: 30px; right: 30px; bottom: 30px; text-align: center; z-index: 9; color: rgba(255,255,255,.8); font-size: 22px; font-family: var(--font-num); direction: ltr; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="dark"></div><svg id="sea" viewBox="0 0 1080 520"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="big" class="el head d">هل يأكل السمك أكثر<br>قبل <span class="r">العاصفة</span>؟</div>
+  <div id="hcard" class="card"><img class="ft" id="ftStorm" alt=""><div class="cflash" id="hfl"></div><svg class="bolt" id="hbolt" viewBox="0 0 940 560"></svg></div>
+
+  <div id="phead" class="el head d">الصيادون يقولون:<br><span class="t">نعم</span></div>
+  <div id="pcard" class="card"><img class="ft" id="ftSat" alt=""></div>
+  <div id="gauge" class="el"><svg viewBox="0 0 700 420" id="gsvg"></svg></div>
+  <div id="ptag" class="el d"><span class="pill">قبل وصولها <span class="t">بساعات</span></span></div>
+
+  <div id="whead" class="el head d">السمك <span class="t">يحسّ</span><br>بالضغط</div>
+  <div id="wcard" class="card"><img class="ft" id="ftShark" alt=""></div>
+  <div id="cite" class="el">Heupel, Simpfendorfer &amp; Hueter 2003 · J. Fish Biol. 63:1357</div>
+  <div id="wtag" class="el d"><span class="pill">فلوريدا: صغار القرش <span class="t">← إلى الأعماق</span></span></div>
+  <div id="unsure" class="el d">لكن… يأكل أكثر؟<br>لم يُثبت بعد</div>
+
+  <div id="shead1" class="el head d">رأيت <span class="r">البرق</span>؟<br>ارجع فوراً</div>
+  <div id="shead2" class="el head d">بعد العاصفة:<br>انتظر <span class="t">الهدوء</span></div>
+  <div id="scard" class="card"><img class="ft" id="ftSafe" alt=""><div class="cflash" id="sfl"></div><svg class="bolt" id="sbolt" viewBox="0 0 940 560"></svg></div>
+  <div id="stag" class="el d"><span class="pill red">السنارة تحت البرق خطر</span></div>
+  <div id="atag" class="el d"><span class="pill">واصطد <span class="t">قرب الصخور</span></span></div>
+
+  <div id="askhead" class="el head d">أرسلها لصاحبك الذي<br>يصطاد في <span class="t">كل الأجواء</span></div>
+  <div id="askcard" class="el"></div>
+  <div id="share" class="el"><svg viewBox="0 0 100 100"><path d="M56 22 L86 48 L56 74 V60 C36 60 22 66 12 82 C14 58 28 40 56 36 Z" fill="#fff"/></svg></div>
+  <div id="url" class="el"><span class="pill w"><span class="t k">arabtides.com</span></span></div>
+
+  <svg id="rain" viewBox="0 0 1080 1920"></svg>
+  <div id="sub"></div>
+  <div id="credit"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 2.97, 9.27, 19.82, 28.35, 34.37]; // stretched to the voice by voiceover.mjs (timeline.json)
+  var REAL = DESIGN.slice(), TL = null;
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var einout = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function pop(e, lt, a, dy) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')';
+  }
+  function slam(e, lt, a, pre, rot) {
+    var p = clamp((lt - a) / 0.28);
+    e.style.opacity = lt < a ? 0 : Math.min(1, p * 2);
+    e.style.transform = (pre || '') + ' scale(' + (2.3 - 1.3 * back(p)).toFixed(3) + ') rotate(' + (rot || 0) + 'deg)';
+  }
+
+  var SUBS = [
+    ['هل يأكل السمك أكثر قبل العاصفة؟'],
+    ['يقول كثير من الصيادين: نعم…', 'حين ينخفض الضغط قبل وصولها بساعات.'],
+    ['والسمك يحس بالضغط:', 'في فلوريدا، هربت صغار القرش إلى الأعماق قبل العاصفة…', 'لكن العلم لم يثبت بعد أنه يأكل أكثر.'],
+    ['وإذا رأيت البرق، فارجع فوراً.', 'وبعد العاصفة، انتظر حتى يهدأ البحر،', 'واصطد قرب الصخور.'],
+    ['أرسلها لصاحبك الذي يخرج للصيد في كل الأجواء.'],
+  ];
+
+  // footage frames (video/video-69-storm-bite/footage/extract.sh); a..b is the part of the clip used
+  var FT = { storm: 150, sat: 96, shark: 240, storm2: 120, calm: 180 };
+  function frame(el, clip, p, a, b) {
+    var n = FT[clip], i = 1 + Math.round((a + clamp(p) * (b - a)) * (n - 1));
+    var src = '../video/video-69-storm-bite/footage/frames/' + clip + '/f' + String(i).padStart(3, '0') + '.jpg';
+    if (el.getAttribute('src') === src && el.complete) return Promise.resolve();
+    return new Promise(function (res) { el.onload = el.onerror = function () { res(); }; el.setAttribute('src', src); });
+  }
+
+  // fixed-seed random numbers so every render is the same
+  var seed = 7; var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  var RAIN = []; for (var k = 0; k < 90; k++) RAIN.push([rnd() * 1300, rnd() * 1920, 900 + rnd() * 700, 30 + rnd() * 40, .25 + rnd() * .35]);
+  function rainAt(t, op) {
+    if (op <= 0) { $('#rain').innerHTML = ''; return; }
+    var s = '';
+    RAIN.forEach(function (r) {
+      var y = (r[1] + t * r[2]) % 2100 - 90, x = r[0] - (y + 90) * 0.18;
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x - r[3] * 0.18).toFixed(1) + '" y2="' + (y + r[3]).toFixed(1) +
+        '" stroke="#1e3a5f" stroke-width="3" stroke-linecap="round" opacity="' + (r[4] * op).toFixed(2) + '"/>';
+    });
+    $('#rain').innerHTML = s;
+  }
+
+  // a lightning bolt from the top of the card, with branches
+  var BOLT = (function () {
+    var s2 = 3, r2 = function () { s2 = (s2 * 9301 + 49297) % 233280; return s2 / 233280; };
+    var main = [[560, -10]], x = 560, y = -10;
+    while (y < 330) { y += 28 + r2() * 30; x += (r2() - 0.55) * 70; main.push([x, y]); }
+    var br = [];
+    [3, 6, 9].forEach(function (k) {
+      if (!main[k]) return; var bx = main[k][0], by = main[k][1], b = [[bx, by]];
+      for (var j = 0; j < 4; j++) { by += 22 + r2() * 20; bx += (k % 2 ? 1 : -1) * (18 + r2() * 30); b.push([bx, by]); }
+      br.push(b);
+    });
+    var d = function (pts) { return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L'); };
+    return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="' + d(main) + '" stroke="#bae6fd" stroke-width="26" opacity=".45"/>' +
+      br.map(function (b) { return '<path d="' + d(b) + '" stroke="#bae6fd" stroke-width="12" opacity=".4"/>'; }).join('') +
+      '<path d="' + d(main) + '" stroke="#fff" stroke-width="8"/>' +
+      br.map(function (b) { return '<path d="' + d(b) + '" stroke="#fff" stroke-width="4"/>'; }).join('') + '</g>';
+  })();
+  // strike envelope: bright at a, flickers, gone after ~0.35 s
+  function strike(lt, a) { var x = lt - a; if (x < 0 || x > 0.38) return 0; return x < 0.06 ? 1 : x < 0.12 ? 0.3 : x < 0.2 ? 0.9 : 1 - (x - 0.2) / 0.18; }
+
+  // barometer: needle from 1018 to 1000 hPa
+  var G = { cx: 350, cy: 330, r: 270, lo: 980, hi: 1040 };
+  function gaugeAt(p) {
+    var ang = function (v) { return Math.PI * (1 - (v - G.lo) / (G.hi - G.lo)); };
+    var pt = function (v, rr) { var a = ang(v); return [G.cx + rr * Math.cos(a), G.cy - rr * Math.sin(a)]; };
+    var s = '<path d="M' + (G.cx - G.r - 34) + ' ' + G.cy + ' A' + (G.r + 34) + ' ' + (G.r + 34) + ' 0 0 1 ' + (G.cx + G.r + 34) + ' ' + G.cy + ' Z" fill="#fff" stroke="#0b2540" stroke-width="6"/>';
+    // low zone (red) 980..1005, high zone (teal) 1020..1040
+    var arc = function (a, b, col) { var p1 = pt(a, G.r - 10), p2 = pt(b, G.r - 10); return '<path d="M' + p1[0] + ' ' + p1[1] + ' A' + (G.r - 10) + ' ' + (G.r - 10) + ' 0 0 1 ' + p2[0] + ' ' + p2[1] + '" stroke="' + col + '" stroke-width="22" fill="none"/>'; };
+    s += arc(980, 1005, '#fda4af') + arc(1020, 1040, '#99f6e4');
+    for (var v = 980; v <= 1040; v += 5) {
+      var a1 = pt(v, G.r - 26), a2 = pt(v, G.r - (v % 10 ? 46 : 62));
+      s += '<line x1="' + a1[0] + '" y1="' + a1[1] + '" x2="' + a2[0] + '" y2="' + a2[1] + '" stroke="#0b2540" stroke-width="' + (v % 10 ? 3 : 5) + '"/>';
+      if (v === 980 || v === 1040) { var lb = pt(v, G.r - 100); s += '<text x="' + lb[0] + '" y="' + (lb[1] - 22) + '" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="34" fill="#475569">' + v + '</text>'; }
+    }
+    var val = 1018 - 18 * einout(p), tip = pt(val, G.r - 40), tail = pt(val, -30);
+    var col = val < 1006 ? '#e11d48' : '#0b2540';
+    s += '<line x1="' + tail[0] + '" y1="' + tail[1] + '" x2="' + tip[0] + '" y2="' + tip[1] + '" stroke="' + col + '" stroke-width="12" stroke-linecap="round"/>';
+    s += '<circle cx="' + G.cx + '" cy="' + G.cy + '" r="22" fill="' + col + '"/>';
+    s += '<text x="' + (G.cx - 10) + '" y="' + (G.cy + 82) + '" text-anchor="end" direction="ltr" font-family="Inter, sans-serif" font-weight="800" font-size="58" fill="' + col + '">' + Math.round(val) + ' hPa</text>';
+    s += '<text x="' + (G.cx + 20) + '" y="' + (G.cy + 80) + '" text-anchor="start" direction="ltr" font-family="Noto Kufi Arabic" font-weight="800" font-size="44" fill="#0b2540">الضغط' + (p > 0.15 ? ' <tspan fill="#e11d48">ينخفض</tspan>' : '') + '</text>';
+    $('#gsvg').innerHTML = s;
+  }
+
+  function seaAt(t, rough) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 520'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp) + rough * 0.5 * a * Math.sin(x / 37 - t * sp * 2.3)).toFixed(1); return '<path d="' + p + ' L1080 520Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    var g = 1 + rough;
+    $('#sea').innerHTML = w(250, 22 * g, 130, 1.1 * g, '#38bdf8', .35) + w(310, 18 * g, 100, -1.4 * g, '#0ea5e9', .35) + w(380, 14 * g, 80, 0.9 * g, '#0b2540', .9);
+  }
+
+  function subAt(t) {
+    var el = $('#sub'), i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i];
+    var lead = TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35), dur = TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8);
+    var s0 = REAL[i] + lead, len = ch.map(function (c) { return c.length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    el.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    el.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.25) ? 1 : 0;
+  }
+  function vt(i, lt) { return lt - (TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35)); }
+  function vlen(i) { return TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8); }
+
+  var all = ['#big', '#hcard', '#phead', '#pcard', '#gauge', '#ptag', '#whead', '#wcard', '#cite', '#wtag', '#unsure',
+             '#shead1', '#shead2', '#scard', '#stag', '#atag', '#askhead', '#askcard', '#share', '#url'];
+  function drawAt(t) {
+    var wait = [];
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], v = vt(i, lt), V = vlen(i);
+    all.forEach(function (s) { $(s).style.opacity = 0; });
+    $('#hbolt').innerHTML = ''; $('#sbolt').innerHTML = ''; $('#hfl').style.opacity = 0; $('#sfl').style.opacity = 0;
+    var stormy = 0, rain = 0, fl = lt < 0.16 && i > 0 ? 0.35 * (1 - lt / 0.16) : 0;
+    if (i === 0) {
+      // the question on frame 0, the storm on the card, lightning at once
+      stormy = 1; rain = 1;
+      var b = $('#big'); b.style.opacity = 1; b.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      var c = $('#hcard'); c.style.opacity = 1; c.style.transform = 'translateY(' + ((1 - eout(lt / 0.3)) * 80).toFixed(1) + 'px)';
+      $('#ftStorm').style.transform = 'scale(' + (1.04 + 0.08 * lt / L) + ')';
+      wait.push(frame($('#ftStorm'), 'storm', lt / L, 0, 0.6));
+      var s = Math.max(strike(lt, 0.25), strike(lt, 1.6) * 0.8);
+      if (s > 0) { $('#hbolt').innerHTML = BOLT; $('#hbolt').style.opacity = s; $('#hfl').style.opacity = 0.5 * s; fl = Math.max(fl, 0.25 * s); }
+    } else if (i === 1) {
+      // the storm comes in over the sea, the barometer falls
+      stormy = 0.4;
+      pop($('#phead'), lt, 0);
+      pop($('#pcard'), lt, 0.1, 110);
+      wait.push(frame($('#ftSat'), 'sat', lt / L, 0, 1));
+      pop($('#gauge'), lt, 0.35, 80);
+      gaugeAt(clamp((v - V * 0.35) / (V * 0.5)));
+      pop($('#ptag'), v, V * 0.78, 30);
+    } else if (i === 2) {
+      // sharks leave for deeper water; then «not proven»
+      pop($('#whead'), lt, 0);
+      pop($('#wcard'), lt, 0.1, 110);
+      wait.push(frame($('#ftShark'), 'shark', lt / L, 0, 1));
+      pop($('#cite'), v, V * 0.22, 20);
+      pop($('#wtag'), v, V * 0.3, 40);
+      slam($('#unsure'), v, V * 0.68, 'translateX(-50%)', -2);
+    } else if (i === 3) {
+      // lightning: go home; after the storm: calm sea, near the rocks
+      var cut = V * 0.32;
+      pop($('#scard'), lt, 0.1, 110);
+      if (v < cut) {
+        stormy = 1; rain = 1;
+        pop($('#shead1'), lt, 0);
+        wait.push(frame($('#ftSafe'), 'storm2', lt / (cut + 0.4), 0, 1));
+        var s3 = Math.max(strike(v, 0.15), strike(v, cut * 0.7) * 0.9);
+        if (s3 > 0) { $('#sbolt').innerHTML = BOLT; $('#sbolt').style.opacity = s3; $('#sfl').style.opacity = 0.5 * s3; fl = Math.max(fl, 0.3 * s3); }
+        slam($('#stag'), v, cut * 0.45, '', -2);
+      } else {
+        var u = v - cut;
+        rain = clamp(1 - u / 0.6); stormy = rain;
+        var h2 = $('#shead2'); pop(h2, u, 0, 30);
+        wait.push(frame($('#ftSafe'), 'calm', u / (L - cut), 0, 1));
+        $('#sfl').style.opacity = u < 0.2 ? 0.6 * (1 - u / 0.2) : 0;
+        pop($('#atag'), u, (V - cut) * 0.7, 30);
+      }
+    } else {
+      pop($('#askhead'), lt, 0);
+      pop($('#askcard'), lt, 0.2, 120);
+      $('#askcard').style.transform += ' rotate(' + (-2 * eout((lt - 0.2) / 0.6)) + 'deg)';
+      pop($('#share'), lt, 0.8, 40);
+      if (lt > 1.4) $('#share').style.transform = 'scale(' + (1 + 0.06 * Math.sin((lt - 1.4) * 6)) + ')';
+      pop($('#url'), lt, 1.2, 40);
+    }
+    $('#dark').style.opacity = 0.85 * stormy;
+    seaAt(t, stormy);
+    rainAt(t, rain);
+    $('#flash').style.opacity = fl;
+    $('#credit').textContent = i === 0 ? 'Footage: BLM Oregon & Washington · public domain · Wikimedia Commons'
+      : i === 1 ? 'Meteosat imagery: CSU/CIRA & EUMETSAT · public domain · Wikimedia Commons'
+      : i === 2 ? 'Footage: John Sanders · CC BY 3.0 · Wikimedia Commons'
+      : i === 3 ? (v < V * 0.32 ? 'Footage: BLM Oregon & Washington · public domain · Wikimedia Commons' : 'Footage: Maoileann · CC BY-SA 4.0 · Wikimedia Commons')
+      : 'Photo: fish guide, arabtides.com/fish/credits';
+    subAt(t);
+    return Promise.all(wait);
+  }
+
+  window.setTimeline = function (real, tl) { REAL = real; TL = tl || null; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { return drawAt(t); };
+  if (q.has('cover')) document.body.className = 'cover';
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

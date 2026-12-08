@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Plan the month</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Video 70 (25 Nov 2026), a soft calendar Reel (campaign 10K, the plan's "how to read a month page"): a practical
+     method first (look at the moon: the days around the full and new moon are the strong-tide days; pick your day
+     off among them and go out in the major period), shown on a real page of the 2027 calendar (Dubai, January 2027,
+     products/tide-calendar-2027/dist/previews/month.png, copied to video/video-70-plan-month/img/): new moon 8 Jan →
+     rows 6–9 excellent, full moon 22 Jan → rows 21–24, best day off Sat 23 Jan, major 11:00–13:00. Then "one page per
+     month, for your port", the covers fanned out. Posted as a video Story with a link sticker (arabtides.com/calendar):
+     y 1330–1660 stays empty in every scene for it (?zone shows it); the end asks to tap the link, launch price on screen.
+     Light-blue brand. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; margin: 0; background: #0b2540; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 100%); }
+  #sea { position: absolute; left: 0; bottom: 0; width: 1080px; height: 520px; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .el { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .t { color: #0d9488; } .r { color: #e11d48; }
+  #brandbar { position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 34px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 52px; height: 52px; } #brandbar b { color: #0d9488; }
+  .pill { display: inline-block; padding: 16px 38px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 54px; box-shadow: 0 18px 40px rgba(0,0,0,.35); white-space: nowrap; }
+  .pill .t { color: #5eead4; } .pill .r { color: #fda4af; } .pill.w { background: #fff; color: #0b2540; } .pill.w .t { color: #0d9488; }
+  .pill.red { background: #e11d48; }
+  .head { left: 30px; right: 30px; top: 210px; text-align: center; color: #0b2540; font-size: 84px; line-height: 1.2; }
+  .num { display: inline-block; width: 92px; height: 92px; line-height: 96px; border-radius: 50%; background: #0d9488; color: #fff; font-size: 58px; margin-inline-end: 18px; vertical-align: 6px; }
+  /* the page window */
+  #win { position: absolute; left: 60px; top: 440px; width: 960px; height: 860px; border-radius: 36px; overflow: hidden; border: 8px solid #fff; box-sizing: border-box;
+         box-shadow: 0 30px 70px rgba(11,37,64,.35); background: #fff; opacity: 0; will-change: transform, opacity; }
+  #paper { position: absolute; left: 0; top: 0; width: 1588px; height: 2246px; transform-origin: 0 0; }
+  #paper img, #paper svg { position: absolute; left: 0; top: 0; width: 1588px; height: 2246px; }
+  #timer { left: 50%; top: 1060px; margin-left: -110px; width: 220px; height: 220px; z-index: 5; }
+  #timer svg { width: 220px; height: 220px; }
+  #tag2 { left: 0; right: 0; top: 1180px; text-align: center; z-index: 5; }
+  /* the fan of pages */
+  .pg { position: absolute; width: 476px; height: 674px; left: 302px; top: 500px; border-radius: 14px; box-shadow: 0 30px 60px rgba(11,37,64,.35); opacity: 0;
+        background: #fff center / cover; transform-origin: 50% 100%; will-change: transform, opacity; }
+  #pgA { background-image: url(../video/video-70-plan-month/img/cover-casablanca.png); }
+  #pgB { background-image: url(../video/video-70-plan-month/img/cover-kuwait.png); }
+  #pgC { background-image: url(../video/video-70-plan-month/img/month.png); }
+  #fan1 { left: 0; right: 0; top: 1200px; text-align: center; }
+  /* ask */
+  #askhead { font-size: 80px; top: 240px; }
+  #price { left: 0; right: 0; top: 1010px; text-align: center; }
+  #arrow { left: 0; right: 0; top: 1100px; text-align: center; }
+  #arrow svg { width: 130px; height: 210px; }
+  /* the link sticker sits here for the whole Story: nothing is drawn in it (?zone shows it) */
+  #zone { position: absolute; left: 90px; right: 90px; top: 1330px; height: 330px; border: 6px dashed #e11d48; border-radius: 30px; display: none; z-index: 20; }
+  .showzone #zone { display: block; }
+  #price .pill { font-size: 44px; padding: 12px 34px; }
+  /* subtitles */
+  #sub { position: absolute; left: 70px; width: 940px; top: 1690px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(11,37,64,.88); color: #fff; }
+  #flash { position: absolute; inset: 0; z-index: 10; background: #fff; opacity: 0; pointer-events: none; }
+  body.cover #sub { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><svg id="sea" viewBox="0 0 1080 520"></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+
+  <div id="big" class="el head d">خطّط صيد <span class="t">الشهر كله</span><br>في <span class="k">10</span> ثوانٍ</div>
+  <div id="h1" class="el head d"><span class="num k">1</span>انظر إلى <span class="t">القمر</span></div>
+  <div id="h2" class="el head d"><span class="num k">2</span>يوم عطلتك<br>+ <span class="t">الفترة الكبرى</span></div>
+
+  <div id="win"><div id="paper"><img src="../video/video-70-plan-month/img/month.png" alt=""><svg id="ov" viewBox="0 0 1588 2246"></svg></div></div>
+  <div id="timer" class="el"><svg viewBox="0 0 220 220" id="tsvg"></svg></div>
+  <div id="tag2" class="el d"><span class="pill">السبت · <span class="t k">11:00–13:00</span></span></div>
+
+  <div id="h3" class="el head d">شهر في كل صفحة<br>لميناءك <span class="t">أنت</span></div>
+  <div class="pg" id="pgA"></div><div class="pg" id="pgB"></div><div class="pg" id="pgC"></div>
+  <div id="fan1" class="el d"><span class="pill">تقويم الصيد والمد والجزر <span class="t k">2027</span></span></div>
+
+  <div id="askhead" class="el head d">اضغط <span class="t">الرابط</span><br>واختر ميناءك</div>
+  <div id="arrow" class="el"><svg viewBox="0 0 150 230"><path d="M75 10 V190 M20 140 L75 200 L130 140" stroke="#e11d48" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+  <div id="zone"></div>
+  <div id="price" class="el d"><span class="pill">سعر الإطلاق <span class="t k">4.99$</span> حتى 6 ديسمبر</span></div>
+
+  <div id="sub"></div>
+  <div id="flash"></div>
+</div>
+<script>
+(function () {
+  var DESIGN = [0, 3.67, 10.12, 17.82, 25.93, 32.82]; // stretched to the voice by voiceover.mjs (timeline.json)
+  var REAL = DESIGN.slice(), TL = null;
+  var q = new URLSearchParams(location.search);
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var einout = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  function pop(e, lt, a, dy) {
+    var i = eout((lt - a) / 0.4);
+    e.style.opacity = lt < a ? 0 : i;
+    e.style.transform = 'translateY(' + ((1 - i) * (dy === undefined ? 40 : dy)) + 'px) scale(' + (0.9 + 0.1 * back((lt - a) / 0.45)) + ')';
+  }
+
+  var SUBS = [
+    ['خطط صيد الشهر كله في عشر ثوانٍ.'],
+    ['انظر إلى القمر:', 'الأيام حول البدر والمحاق هي أيام المد القوي.'],
+    ['ثم اختر منها يوم عطلتك،', 'واخرج في الفترة الكبرى…', 'هنا: السبت، حول الظهر.'],
+    ['وهذه صفحة من تقويم 2027:', 'شهر في كل صفحة، لميناءك أنت.'],
+    ['اضغط الرابط هنا، واختر ميناءك…'],
+  ];
+
+  // the page (month.png, 1588 x 2246): row n of the table is centred at y = ROW(n)
+  var ROW = function (n) { return 295 + (n - 1) * 50.2; };
+  var WIN = { w: 944, h: 844 }; // inside the border
+  function cam(cx, cy, s) {
+    $('#paper').style.transform = 'translate(' + (WIN.w / 2 - cx * s).toFixed(1) + 'px,' + (WIN.h / 2 - cy * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+  }
+  function band(n0, n1, p, col, label, lx) {
+    var y0 = ROW(n0) - 25, y1 = ROW(n1) + 25, w = 1416 * eout(p), s = '';
+    if (p <= 0) return '';
+    s += '<rect x="' + (1500 - w).toFixed(1) + '" y="' + y0 + '" width="' + w.toFixed(1) + '" height="' + (y1 - y0) + '" rx="14" fill="' + col + '" fill-opacity=".16" stroke="' + col + '" stroke-width="9"/>';
+    if (label && p > 0.5) {
+      var a = clamp((p - 0.5) * 3), cy = (y0 + y1) / 2;
+      s += '<g opacity="' + a.toFixed(2) + '"><rect x="' + (lx - 120) + '" y="' + (cy - 46) + '" width="240" height="92" rx="46" fill="' + col + '"/>' +
+        '<text x="' + lx + '" y="' + (cy + 20) + '" text-anchor="middle" font-family="Noto Kufi Arabic" font-weight="800" font-size="54" fill="#fff">' + label + '</text></g>';
+    }
+    return s;
+  }
+
+  function timerAt(p) {
+    var r = 92, c = 2 * Math.PI * r, left = Math.max(0, Math.ceil(10 * (1 - p)));
+    $('#tsvg').innerHTML = '<circle cx="110" cy="110" r="104" fill="#fff"/><circle cx="110" cy="110" r="' + r + '" fill="none" stroke="#e0f2fe" stroke-width="16"/>' +
+      '<circle cx="110" cy="110" r="' + r + '" fill="none" stroke="#0d9488" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + (c * (1 - p)).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 110 110)"/>' +
+      '<text x="110" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="76" fill="#0b2540">' + left + '</text>';
+  }
+
+  function seaAt(t) {
+    var w = function (y, a, k, sp, col, op) { var p = 'M0 520'; for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (y + a * Math.sin(x / k + t * sp)).toFixed(1); return '<path d="' + p + ' L1080 520Z" fill="' + col + '" opacity="' + op + '"/>'; };
+    $('#sea').innerHTML = w(250, 22, 130, 1.1, '#38bdf8', .35) + w(310, 18, 100, -1.4, '#0ea5e9', .35) + w(380, 14, 80, 0.9, '#0b2540', .9);
+  }
+
+  function subAt(t) {
+    var el = $('#sub'), i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i];
+    var lead = TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35), dur = TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8);
+    var s0 = REAL[i] + lead, len = ch.map(function (c) { return c.length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    el.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    el.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.25) ? 1 : 0;
+  }
+  function vt(i, lt) { return lt - (TL && TL.lead ? TL.lead[i] : (i === 0 ? 0.15 : 0.35)); }
+  function vlen(i) { return TL ? TL.voiceLen[i] : (REAL[i + 1] - REAL[i] - 0.8); }
+
+  var all = ['#big', '#h1', '#h2', '#h3', '#timer', '#tag2', '#fan1', '#askhead', '#arrow', '#price', '#pgA', '#pgB', '#pgC'];
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], v = vt(i, lt), V = vlen(i);
+    all.forEach(function (s) { $(s).style.opacity = 0; });
+    var win = $('#win'), ov = '';
+    win.style.opacity = 0;
+    seaAt(t);
+    $('#flash').style.opacity = lt < 0.16 && i > 0 && i < 3 ? 0 : (lt < 0.16 && i > 0 ? 0.35 * (1 - lt / 0.16) : 0);
+    if (i === 0) {
+      // the promise on frame 0; the page drops in and the 10-second timer runs
+      var b = $('#big'); b.style.opacity = 1; b.style.transform = 'scale(' + (0.7 + 0.3 * back(lt / 0.35)) + ')';
+      win.style.opacity = 1;
+      win.style.transform = 'translateY(' + ((1 - eout(lt / 0.4)) * 160).toFixed(1) + 'px) rotate(' + (-4 * (1 - eout(lt / 0.5)) + 1.5).toFixed(2) + 'deg)';
+      cam(794, 1123, lerp(0.37, 0.4, lt / L));
+      $('#timer').style.opacity = clamp((lt - 0.3) / 0.3);
+      timerAt(clamp((lt - 0.3) / (L - 0.3)) * 0.25);
+    } else if (i === 1) {
+      // step 1: the moon; the new-moon rows and the full-moon rows light up
+      pop($('#h1'), lt, 0);
+      win.style.opacity = 1; win.style.transform = 'none';
+      var p = einout(lt / 0.8);
+      cam(lerp(794, 800, p), lerp(1123, 1050, p), lerp(0.4, 0.55, p));
+      // the moon column flashes first
+      var mc = clamp((v - V * 0.05) / 0.4) * (1 - clamp((v - V * 0.45) / 0.3));
+      if (mc > 0) ov += '<rect x="1170" y="' + (ROW(1) - 30) + '" width="56" height="' + (ROW(31) - ROW(1) + 60) + '" rx="28" fill="none" stroke="#f59e0b" stroke-width="10" opacity="' + mc.toFixed(2) + '"/>';
+      ov += band(6, 9, (v - V * 0.4) / 0.6, '#0d9488', 'محاق', 1198);
+      ov += band(21, 24, (v - V * 0.6) / 0.6, '#0d9488', 'بدر', 1198);
+      $('#timer').style.opacity = 1; timerAt(0.25 + 0.3 * clamp(lt / L));
+    } else if (i === 2) {
+      // step 2: Saturday 23 among the full-moon days, then its major period
+      pop($('#h2'), lt, 0);
+      win.style.opacity = 1; win.style.transform = 'none';
+      var p1 = einout(lt / 1.0), p2 = einout((v - V * 0.5) / 0.9);
+      var cx = lerp(lerp(800, 800, p1), 360, p2), cy = lerp(lerp(1050, 1399, p1), 1399, p2), s = lerp(lerp(0.55, 0.95, p1), 1.45, p2);
+      cam(cx, cy, s);
+      ov += band(21, 24, 1, '#0d9488', '', 0);
+      var r = clamp((v - V * 0.15) / 0.4);
+      if (r > 0) ov += '<rect x="' + (1500 - 1416 * eout(r)).toFixed(1) + '" y="' + (ROW(23) - 27) + '" width="' + (1416 * eout(r)).toFixed(1) + '" height="54" rx="10" fill="none" stroke="#e11d48" stroke-width="8"/>';
+      var e = clamp((v - V * 0.62) / 0.5);
+      if (e > 0) {
+        var c = 2 * Math.PI * 100;
+        ov += '<ellipse cx="360" cy="' + ROW(23) + '" rx="92" ry="44" fill="none" stroke="#e11d48" stroke-width="8" stroke-dasharray="' + (c * eout(e) * 1.1).toFixed(1) + ' 999"/>';
+      }
+      pop($('#tag2'), v, V * 0.72, 30);
+      $('#timer').style.opacity = clamp(1 - (v - V * 0.55) / 0.2); timerAt(0.55 + 0.45 * clamp(lt / (L * 0.85)));
+    } else if (i === 3) {
+      // one page per month, for your port: the page leaves the window and the covers fan out
+      pop($('#h3'), lt, 0);
+      var f = eout((lt - 0.1) / 0.8);
+      [['#pgA', -16, -150], ['#pgB', 16, 150], ['#pgC', 0, 0]].forEach(function (g, k) {
+        var el = $(g[0]), a = eout((lt - 0.1 - k * 0.12) / 0.6);
+        el.style.opacity = a;
+        el.style.transform = 'translate(' + (g[2] * f).toFixed(1) + 'px,' + ((1 - a) * 200).toFixed(1) + 'px) rotate(' + (g[1] * f).toFixed(2) + 'deg)';
+      });
+      pop($('#fan1'), v, V * 0.4, 30);
+    } else {
+      pop($('#askhead'), lt, 0);
+      // the fan stays, smaller, above the share button
+      var sh = eout(lt / 0.5);
+      [['#pgA', -16, -150], ['#pgB', 16, 150], ['#pgC', 0, 0]].forEach(function (g) {
+        var el = $(g[0]); el.style.opacity = 1;
+        el.style.transform = 'translateY(' + (-190 * sh).toFixed(1) + 'px) scale(' + (1 - 0.42 * sh).toFixed(3) + ') translate(' + g[2] + 'px,0) rotate(' + g[1] + 'deg)';
+      });
+      pop($('#price'), lt, 0.6, 30);
+      var a = $('#arrow'); a.style.opacity = clamp((lt - 0.4) / 0.3); a.style.transform = 'translateY(' + (22 * Math.abs(Math.sin(t * 4))) + 'px)';
+    }
+    $('#ov').innerHTML = ov;
+    subAt(t);
+    var imgs = Array.prototype.slice.call(document.images);
+    return Promise.all(imgs.map(function (im) { return im.complete ? 0 : new Promise(function (r) { im.onload = im.onerror = r; }); }));
+  }
+
+  window.setTimeline = function (real, tl) { REAL = real; TL = tl || null; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { return drawAt(t); };
+  if (q.has('cover')) document.body.className = 'cover';
+  if (q.has('zone')) document.body.classList.add('showzone');
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

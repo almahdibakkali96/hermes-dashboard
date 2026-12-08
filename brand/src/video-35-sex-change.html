@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو أسماك تغيّر جنسها</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel, trial style "nature documentary": light paper, real photos with slow zooms, chapter numbers,
+     no cartoon fish, no sales pitch. Fish that change sex: gilthead seabream and clownfish (male → female),
+     orange-spotted grouper and humphead wrasse (female → male), then why size limits matter. Photos from
+     Wikimedia Commons via public/fish (credits in src/data/fish-photos.json), credited on screen. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540; background: linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  #grain { display: none; position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply; pointer-events: none; z-index: 5; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; }
+  .red { color: #0d9488; }
+
+  .ph { position: absolute; inset-inline: 0; top: 0; height: 1060px; overflow: hidden; background: #111; }
+  /* whole fish always in frame: the photo is contained, over a blurred copy of itself */
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; will-change: transform; }
+  .ph img.bg { object-fit: cover; filter: blur(28px) brightness(.55); transform: scale(1.2); }
+  .ph::after { content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 260px; background: linear-gradient(transparent, #cfeafb); }
+  .cr { position: absolute; inset-inline-start: 40px; top: 1010px; z-index: 2; font-family: var(--font-num); font-size: 22px; color: #3b6b8a; direction: ltr; }
+
+  .chap { position: absolute; inset-inline: 90px; top: 1080px; display: flex; align-items: baseline; gap: 26px; border-bottom: 3px solid #0b2540; padding-bottom: 18px; }
+  .chap .n { font-family: var(--font-num); font-weight: 800; font-size: 64px; color: #0d9488; }
+  .chap .t { font-family: var(--font-display); font-weight: 700; font-size: 70px; }
+  .body { position: absolute; inset-inline: 90px; top: 1250px; font-size: 52px; font-weight: 700; line-height: 1.45; }
+  .body small { display: block; font-size: 36px; font-weight: 600; color: #3b6b8a; margin-top: 18px; }
+
+  /* sex-change diagram: small fish → big fish */
+  .dia { position: absolute; inset-inline: 90px; top: 1260px; display: flex; align-items: center; justify-content: space-between; }
+  .dia .f { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .dia .f span { font-size: 50px; font-weight: 700; }
+  .dia .f small { font-size: 36px; color: #3b6b8a; font-weight: 600; }
+  .sym { width: 160px; height: 160px; border-radius: 50%; border: 6px solid #0b2540; display: grid; place-items: center; font-size: 100px; line-height: 1; font-family: 'Segoe UI Symbol', sans-serif; background: #fff; }
+  .sym.fe { border-color: #0d9488; color: #0d9488; }
+  .arrow { flex: 1; height: 6px; margin: 0 30px; background: #0b2540; position: relative; transform-origin: right center; }
+  .arrow::after { content: ''; position: absolute; left: -4px; top: -15px; border: 18px solid transparent; border-right: 28px solid #0b2540; border-left: 0; }
+  .tag { position: absolute; inset-inline: 90px; top: 1620px; font-size: 48px; font-weight: 700; color: #3b6b8a; }
+  .tag b { color: #0b2540; }
+
+  #s1 .ph { height: 1240px; }
+  #s1 .cr { top: 1190px; }
+  #s1 .h1 { position: absolute; inset-inline: 80px; top: 1180px; font-size: 92px; line-height: 1.25; }
+  #s1 .h2 { position: absolute; inset-inline: 80px; top: 1440px; font-size: 150px; line-height: 1.1; }
+  #s1 .h3 { position: absolute; inset-inline: 84px; top: 1640px; font-size: 40px; color: #3b6b8a; font-weight: 700; }
+
+  #s6 .grid { position: absolute; inset-inline: 90px; top: 1270px; display: flex; flex-wrap: wrap; gap: 26px 30px; justify-content: center; }
+  #s6 .grid svg { width: 150px; height: 74px; }
+  #s6 .h { position: absolute; inset-inline: 90px; top: 1090px; font-size: 64px; line-height: 1.3; }
+  #s6 .note { position: absolute; inset-inline: 90px; top: 1560px; font-size: 44px; font-weight: 700; line-height: 1.4; }
+
+  #s7 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 90px; }
+  #s7 .q { font-size: 84px; line-height: 1.3; }
+  #s7 .a { margin-top: 50px; font-size: 120px; }
+  #s7 .row { display: flex; gap: 30px; margin-top: 80px; }
+  #s7 .row img { width: 280px; height: 280px; object-fit: cover; border-radius: 50%; border: 8px solid #0b2540; }
+  #s7 .url { margin-top: 70px; font-family: var(--font-num); font-weight: 800; font-size: 54px; direction: ltr; color: #0d9488; }
+
+  /* ArabTides light-blue rebrand: logo pill on top, brand waves along the bottom */
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+  #bwaves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 160px; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="grain" width="1080" height="1920" aria-hidden="true"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.4  0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 .9 0"/></filter><rect width="1080" height="1920" filter="url(#nz)"/></svg>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+  <svg id="bwaves" viewBox="0 0 3240 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60c135-40 270-40 405 0s270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0v100H0z" fill="rgba(13,148,136,.10)"/>
+    <path id="bw2" d="M0 100c135-30 270-30 405 0s270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0v60H0z" fill="rgba(13,148,136,.16)"/>
+  </svg>
+
+  <div class="scene" id="s1">
+    <div class="ph"><img src="../../public/fish/dorade.webp" alt=""></div>
+    <div class="cr">© Julien Renoult · CC BY 4.0</div>
+    <div class="d h1">كل دنيس كبير اصطدته…</div>
+    <div class="d h2 red">كان أنثى</div>
+    <div class="h3">على الأرجح. والقصة أغرب من ذلك.</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="ph"><img src="../../public/fish/dorade.webp" alt=""></div>
+    <div class="cr">© Julien Renoult · CC BY 4.0</div>
+    <div class="chap"><span class="n">01</span><span class="t">الدنيس</span></div>
+    <div class="dia">
+      <div class="f"><i class="sym">♂</i><span>ذكر</span><small>أول سنتين</small></div>
+      <i class="arrow"></i>
+      <div class="f"><i class="sym fe">♀</i><span>أنثى</span><small>حين يكبر</small></div>
+    </div>
+    <div class="tag">العلماء يسمّونها: <b>خنثى متعاقبة</b></div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="ph"><img src="../../public/fish/clownfish.webp" alt=""></div>
+    <div class="cr">Alexander Vasenin · CC BY-SA 3.0</div>
+    <div class="chap"><span class="n">02</span><span class="t">سمكة المهرج «نيمو»</span></div>
+    <div class="body">في كل شقيقة بحرية: أنثى واحدة كبيرة.<br>إذا ماتت، <span class="red">يتحوّل أكبر ذكر إلى أنثى</span>.<small>قصة الفيلم الحقيقية كانت ستختلف تماماً 😅</small></div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="ph"><img src="../../public/fish/hamour.webp" alt=""></div>
+    <div class="cr">Sahat Ratmuangkhwang · CC BY 3.0</div>
+    <div class="chap"><span class="n">03</span><span class="t">الهامور: <span class="red">العكس</span></span></div>
+    <div class="dia">
+      <div class="f"><i class="sym fe">♀</i><span>أنثى</span><small>وهو صغير</small></div>
+      <i class="arrow"></i>
+      <div class="f"><i class="sym">♂</i><span>ذكر</span><small>حين يكبر</small></div>
+    </div>
+    <div class="tag">يعني: <b>الهامور الكبير غالباً ذكر</b></div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="ph"><img src="../../public/fish/napoleon.webp" alt=""></div>
+    <div class="cr">R Vasconcellos · CC BY 4.0</div>
+    <div class="chap"><span class="n">04</span><span class="t">نابليون</span></div>
+    <div class="body">الإناث تتحوّل إلى <span class="red">ذكور ضخمة</span>،<br>قد يقترب طولها من <span class="k">2</span> متر.<small>وهو محميّ: لا يُصطاد.</small></div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="ph"><img src="../../public/fish/hamour.webp" alt="" style="filter: grayscale(.7) brightness(.8)"></div>
+    <div class="cr">Sahat Ratmuangkhwang · CC BY 3.0</div>
+    <div class="d h">لماذا يهمّك هذا كصيّاد؟</div>
+    <div class="grid" id="hgrid"></div>
+    <div class="note">إذا أخذنا كل هامور كبير، أخذنا <span class="red">الذكور</span>…<br>ولا يبقى من يُلقّح البيض.</div>
+  </div>
+
+  <div class="scene" id="s7">
+    <div class="d q">أرسله لصاحبك<br>اللي يصيد الهامور</div>
+    <div class="d a red">«الكبير ذكر»</div>
+    <div class="row">
+      <img src="../../public/fish/dorade.webp" alt="" style="object-position: 12% 50%">
+      <img src="../../public/fish/clownfish.webp" alt="" style="object-position: 50% 30%">
+      <img src="../../public/fish/hamour.webp" alt="" style="object-position: 10% 50%">
+    </div>
+    <div class="url">arabtides.com/fish</div>
+  </div>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 5, 13, 21, 30, 38, 47, 53];
+  var D = DESIGN;
+
+  document.querySelectorAll('.ph img').forEach(function (im) { var b = im.cloneNode(); b.className = 'bg'; b.removeAttribute('style'); im.parentNode.insertBefore(b, im); });
+
+  // ten grouper icons; the three biggest (the males) get taken in scene 6
+  var FISH = '<svg viewBox="0 0 150 74"><path d="M8 37 C30 8 92 4 118 30 L146 10 L140 37 L146 64 L118 44 C92 70 30 66 8 37 Z" fill="currentColor"/><circle cx="30" cy="31" r="5" fill="#dff1fd"/></svg>';
+  var sizes = [.55, .6, .65, .55, .7, .62, .58, 1, 1, 1];
+  sizes.forEach(function (s) { var e = document.createElement('div'); e.innerHTML = FISH; e.style.color = s === 1 ? '#0b2540' : '#8bb4cf'; e.dataset.s = s; $('#hgrid').appendChild(e); });
+
+  function drawAt(t) {
+    // hard cuts with a short dip, like a documentary
+    for (var n = 0; n < D.length - 1; n++) {
+      var a = D[n], b = D[n + 1], last = n === D.length - 2;
+      var o = Math.min(n === 0 ? 1 : seg(t, a, a + .35, out), last ? 1 : 1 - seg(t, b - .25, b));
+      $('#s' + (n + 1)).style.opacity = (t >= a - .01 && (last || t < b)) ? o : 0;
+    }
+    // slow Ken Burns on every photo
+    document.querySelectorAll('.scene').forEach(function (s, n) {
+      var img = s.querySelector('.ph img:not(.bg)'); if (!img) return;
+      var p = clamp((t - D[n]) / (D[n + 1] - D[n]));
+      img.style.transform = 'scale(' + (1 + .05 * p) + ')';
+    });
+
+    // 1: hook lines
+    show($('#s1 .h1'), seg(t, .1, .5, out), 0);
+    var h2 = seg(t, 1.3, 1.6, out); $('#s1 .h2').style.opacity = h2; $('#s1 .h2').style.transform = 'scale(' + (1.25 - .25 * h2) + ')';
+    show($('#s1 .h3'), seg(t, 3, 3.5), 0);
+
+    // 2 and 4: diagrams draw left to right (arrow grows, second symbol flips in)
+    [[2, D[1]], [4, D[3]]].forEach(function (q) {
+      var s = '#s' + q[0], a = q[1];
+      show($(s + ' .chap'), seg(t, a + .2, a + .7), 0);
+      var f = $(s + ' .dia').children;
+      show(f[0], seg(t, a + 1, a + 1.5), 20 * (1 - seg(t, a + 1, a + 1.6, out)));
+      f[1].style.transform = 'scaleX(' + seg(t, a + 2, a + 3.2) + ')';
+      var p = seg(t, a + 3.1, a + 3.8, out); f[2].style.opacity = p; f[2].style.transform = 'rotateY(' + (90 * (1 - p)) + 'deg)';
+      show($(s + ' .tag'), seg(t, a + 4.6, a + 5.2), 0);
+    });
+    // 3 and 5: chapter + text
+    [[3, D[2]], [5, D[4]]].forEach(function (q) {
+      var s = '#s' + q[0], a = q[1];
+      show($(s + ' .chap'), seg(t, a + .2, a + .7), 0);
+      show($(s + ' .body'), seg(t, a + 1, a + 1.6), 24 * (1 - seg(t, a + 1, a + 1.7, out)));
+    });
+
+    // 6: the big three (males) fade out and slide away
+    show($('#s6 .h'), seg(t, D[5] + .2, D[5] + .7), 0);
+    document.querySelectorAll('#hgrid div').forEach(function (e, k) {
+      var big = e.dataset.s === '1', s = +e.dataset.s;
+      var inn = seg(t, D[5] + .6 + k * .12, D[5] + 1 + k * .12, out);
+      var gone = big ? seg(t, D[5] + 4 + (k - 7) * .4, D[5] + 4.8 + (k - 7) * .4) : 0;
+      e.style.opacity = inn * (1 - gone);
+      e.style.transform = 'translateY(' + (-80 * gone) + 'px) scale(' + s + ')';
+    });
+    show($('#s6 .note'), seg(t, D[5] + 3.4, D[5] + 4), 0);
+
+    // 7: end card
+    var a7 = D[6];
+    show($('#s7 .q'), seg(t, a7 + .1, a7 + .5), 0);
+    var aa = seg(t, a7 + 1.2, a7 + 1.6, out); $('#s7 .a').style.opacity = aa; $('#s7 .a').style.transform = 'scale(' + (1.2 - .2 * aa) + ')';
+    document.querySelectorAll('#s7 .row img').forEach(function (e, k) { var p = seg(t, a7 + 2 + k * .25, a7 + 2.5 + k * .25, out); e.style.opacity = p; e.style.transform = 'scale(' + (.6 + .4 * p) + ')'; });
+    show($('#s7 .url'), seg(t, a7 + 3, a7 + 3.4), 0);
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+
+<script>
+  // brand waves drift with the timeline
+  (function () { var r = window.renderAt, w = document.getElementById('bwaves'), w2 = document.getElementById('bw2');
+    window.renderAt = function (t) { r(t); if (w) { w.style.transform = 'translateX(' + ((t * 50) % 810) + 'px)'; w2.style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)'; } };
+    window.renderAt(+(new URLSearchParams(location.search).get('t') || 0)); })();
+</script>
+</body>
+</html>

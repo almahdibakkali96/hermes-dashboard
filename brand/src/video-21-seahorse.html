@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو حصان البحر</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel. Frames are rendered by calling window.renderAt(seconds).
+     Reels safe area: keep text inside x 90–930, y 230–1480.
+     Content: the seahorse article (src/pages/articles/seahorse.astro). Sightings: src/data/port-species.json
+     (iNaturalist research grade, 50 km). Photos: Wikimedia Commons, credited on screen; authors and licenses in
+     video/video-21-seahorse/img/credits.json. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: radial-gradient(800px 600px at 50% 30%, rgba(45, 212, 191, .10), transparent 65%),
+                linear-gradient(180deg, #06162a 0%, #0b2540 45%, #0f3d5c 75%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  /* left/top 0: in RTL an unanchored absolute box starts at the right edge */
+  .fish, .bubble { left: 0; top: 0; }
+  .fish { position: absolute; width: 150px; height: 75px; margin: -37px 0 0 -75px; will-change: transform; }
+  .bubble { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.3); }
+  #waves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 240px; }
+
+  .t { margin-top: 230px; font-size: 76px; line-height: 1.2; min-height: 92px; }
+  .t em { font-style: normal; color: var(--sand); }
+  .frame { position: relative; margin-top: 34px; width: 900px; height: 780px; border-radius: 44px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 4px rgba(255,255,255,.12); background: #04101d; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+  .cr { margin-top: 12px; font-size: 21px; color: #94a3b8; direction: ltr; font-family: var(--font-num); }
+  .chips { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .chip { padding: 12px 28px 16px; border-radius: 999px; background: rgba(6,22,42,.8); border: 3px solid rgba(45,212,191,.55);
+    font-size: 40px; font-weight: 700; }
+  .line { margin-top: 26px; font-size: 44px; font-weight: 700; line-height: 1.45; }
+  .line b { color: var(--lagoon); }
+  .big { font-family: var(--font-num); font-weight: 800; color: var(--lagoon); }
+
+  /* Hook */
+  #s0 .frame { margin-top: 30px; height: 900px; }
+  #s0 .q { margin-top: 30px; font-size: 52px; font-weight: 700; color: var(--sand); }
+  /* Pouch ring on the pregnant male */
+  .ring { position: absolute; border: 7px solid var(--sand); border-radius: 50%; box-shadow: 0 0 30px rgba(253,230,138,.7); opacity: 0; }
+  .tag { position: absolute; padding: 8px 22px 12px; border-radius: 999px; background: var(--sand); color: #0b2540; font-size: 34px; font-weight: 700; opacity: 0; white-space: nowrap; }
+  /* Babies */
+  #babies { position: relative; margin-top: 34px; width: 900px; height: 780px; border-radius: 44px; overflow: hidden;
+    background: radial-gradient(500px 400px at 60% 70%, rgba(45,212,191,.18), transparent 70%), #071a2e; box-shadow: 0 0 0 4px rgba(255,255,255,.12); }
+  #babies svg { position: absolute; left: 0; top: 0; }
+  #babies .cnt { position: absolute; left: 0; right: 0; top: 40px; font-size: 150px; line-height: 1; }
+  #babies .cap { position: absolute; left: 0; right: 0; top: 200px; font-size: 40px; font-weight: 700; }
+  /* Species grid */
+  .grid { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 900px; }
+  .sp { position: relative; height: 470px; border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 3px rgba(255,255,255,.12); opacity: 0; }
+  .sp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sp .lb { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 12px; text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(4,16,29,.92) 45%); }
+  .sp .lb b { display: block; font-size: 34px; line-height: 1.2; }
+  .sp .lb span { display: block; font-size: 27px; color: var(--sand); font-weight: 700; }
+  .sp .lb small { display: block; font-size: 17px; color: #94a3b8; direction: ltr; font-family: var(--font-num); margin-top: 4px; }
+  /* Sightings bars */
+  .bars { margin-top: 40px; width: 900px; }
+  .bar { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 20px; height: 92px; }
+  .bar .nm { text-align: start; font-size: 40px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
+  .bar .nm img { width: 52px; height: 38px; border-radius: 7px; object-fit: cover; }
+  .bar .tr { position: relative; height: 58px; }
+  .bar .fl { position: absolute; inset-inline-start: 0; top: 0; bottom: 0; border-radius: 14px; background: linear-gradient(270deg, #2dd4bf, #0d9488); }
+  .bar .v { position: absolute; top: 4px; font-size: 40px; font-weight: 800; }
+  .more { margin-top: 18px; font-size: 38px; color: #cbd5e1; font-weight: 600; }
+  .src { margin-top: 14px; font-size: 28px; color: #94a3b8; }
+  /* Rules */
+  .rules { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; width: 900px; }
+  .rules div { display: flex; align-items: center; gap: 20px; padding: 14px 30px 18px; border-radius: 28px; background: rgba(6,22,42,.8);
+    border: 3px solid rgba(255,255,255,.14); font-size: 40px; font-weight: 700; text-align: start; opacity: 0; }
+  .rules span { font-size: 48px; }
+  /* Outro */
+  #s13 img.logo { margin-top: 380px; width: 200px; height: 200px; }
+  #s13 .p { margin-top: 30px; font-size: 52px; font-weight: 700; }
+  #s13 .url { margin-top: 10px; font-family: var(--font-num); font-weight: 800; font-size: 92px; color: var(--lagoon); }
+  #s13 .path { margin-top: 18px; padding: 12px 34px 16px; border-radius: 999px; background: rgba(255,255,255,.1); font-size: 38px; }
+  #s13 .ask { margin-top: 60px; font-size: 54px; font-weight: 700; color: var(--sand); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="bubbles"></div>
+
+  <div class="scene" id="s0">
+    <div class="t d">هذه <em>سمكة</em>!</div>
+    <div class="frame"><img src="../video/video-21-seahorse/img/kuda.jpg" alt="" style="object-position: 40% 50%"></div>
+    <div class="cr">Nick Hobgood · CC BY-SA 3.0 · Wikimedia Commons</div>
+    <div class="q">والأب فيها هو الذي يلد 🤯</div>
+  </div>
+
+  <div class="scene" id="s1">
+    <div class="t d">سمكة حقيقية</div>
+    <div class="frame"><img src="../video/video-21-seahorse/img/skeleton.jpg" alt="" style="object-position: 50% 40%"></div>
+    <div class="cr">Jon Zander (Digon3), edit by jjron · CC BY-SA 3.0 · Wikimedia Commons</div>
+    <div class="chips"><div class="chip">🫁 خياشيم</div><div class="chip">🐟 زعانف</div><div class="chip">🛡️ درع عظمي بلا قشور</div></div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="t d">يسبح <em>منتصباً</em></div>
+    <div class="frame"><img src="../video/video-21-seahorse/img/hippocampus.jpg" alt="" style="object-position: 50% 35%"></div>
+    <div class="cr">Diego Delso · CC BY-SA 4.0 · Wikimedia Commons</div>
+    <div class="line">زعنفة ظهرية تهتز <b>عشرات المرات</b> في الثانية<br>ومع ذلك هو من أبطأ الأسماك 🐢</div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="t d">ذيل <em>يمسك</em></div>
+    <div class="frame"><img src="../video/video-21-seahorse/img/tangled.jpg" alt="" style="object-position: 50% 38%"></div>
+    <div class="cr">Camillasammartino · CC BY 4.0 · Wikimedia Commons</div>
+    <div class="line">يلفّه حول عشبة أو حبل<br>ويبقى في مكانه أمام التيار</div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="t d">رقصة <em>كل صباح</em></div>
+    <div class="frame"><img src="../video/video-21-seahorse/img/pair.jpg" alt="" style="object-position: 50% 45%"></div>
+    <div class="cr">Eric Kilby · CC BY-SA 2.0 · Wikimedia Commons</div>
+    <div class="line">في موسم التكاثر يلتقي الزوجان<br>ويتغير لونهما ويسبحان معاً 💞</div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="t d">الأب <em>الحامل</em></div>
+    <div class="frame" id="pf"><img src="../video/video-21-seahorse/img/pregnant.jpg" alt="" style="object-position: 50% 50%">
+      <div class="ring" id="ring"></div><div class="tag" id="tag">جيب الحضانة</div></div>
+    <div class="cr">Sylke Rohrlach · CC BY-SA 2.0 · Wikimedia Commons</div>
+    <div class="line">تضع الأنثى البيض في جيبه<br>فيحمله <b><span class="k">2</span> إلى <span class="k">4</span> أسابيع</b></div>
+  </div>
+
+  <div class="scene" id="s6">
+    <div class="t d">ثم <em>يلد</em>!</div>
+    <div id="babies">
+      <div class="cnt big" id="cnt">0</div>
+      <div class="cap">من بضع عشرات إلى أكثر من <span class="k">1000</span> صغير</div>
+      <svg id="bsvg" width="900" height="780" viewBox="0 0 900 780"></svg>
+    </div>
+    <div class="line">طول الصغير نحو <b><span class="k">1</span> سم</b>، ويعتمد على نفسه فوراً</div>
+  </div>
+
+  <div class="scene" id="s7">
+    <div class="t d">بلا <em>معدة</em></div>
+    <div class="frame"><img src="../video/video-21-seahorse/img/guttulatus.jpg" alt="" style="object-position: 45% 50%"></div>
+    <div class="cr">jujurenoult · CC BY 4.0 · Wikimedia Commons</div>
+    <div class="chips"><div class="chip">🍽️ يأكل طوال النهار</div><div class="chip">👀 كل عين تتحرك وحدها</div></div>
+  </div>
+
+  <div class="scene" id="s8">
+    <div class="t d">سيد <em>التخفي</em></div>
+    <div class="frame"><img src="../video/video-21-seahorse/img/pygmy.jpg" alt="" style="object-position: 50% 45%"></div>
+    <div class="cr">Diego Delso · CC BY-SA 4.0 · Wikimedia Commons</div>
+    <div class="line">يغيّر لونه ليختفي بين المرجان والأعشاب<br><span style="font-size:32px;color:#94a3b8">حصان البحر القزم، على مروحة مرجانية</span></div>
+  </div>
+
+  <div class="scene" id="s9">
+    <div class="t d">في <em>بحارنا</em></div>
+    <div class="grid">
+      <div class="sp"><img src="../video/video-21-seahorse/img/kuda.jpg" alt=""><div class="lb"><b>المنقّط</b><span>الخليج وبحر العرب</span><small>Nick Hobgood · CC BY-SA 3.0</small></div></div>
+      <div class="sp"><img src="../video/video-21-seahorse/img/jayakari.jpg" alt=""><div class="lb"><b>حصان جاياكار</b><span>البحر الأحمر</span><small>prilfish · CC BY 2.0</small></div></div>
+      <div class="sp"><img src="../video/video-21-seahorse/img/fuscus.jpg" alt=""><div class="lb"><b>الداكن</b><span>البحر الأحمر ← المتوسط</span><small>opencage · CC BY-SA 2.5</small></div></div>
+      <div class="sp"><img src="../video/video-21-seahorse/img/hippocampus.jpg" alt="" style="object-position: 50% 30%"><div class="lb"><b>قصير الخطم</b><span>المتوسط والأطلسي</span><small>Diego Delso · CC BY-SA 4.0</small></div></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s10">
+    <div class="t d"><span class="k">89</span> مشاهدة قرب <span class="k">17</span> ميناءً</div>
+    <div class="bars" id="bars"></div>
+    <div class="more">و<span class="k">12</span> ميناءً آخر، من الدوحة إلى بنزرت</div>
+    <div class="src">مشاهدات موثقة بالصور على <span class="k">iNaturalist</span> · ضمن <span class="k">50</span> كم من الميناء</div>
+    <div class="frame" id="aq" style="height: 400px; margin-top: 36px"><img src="../video/video-21-seahorse/img/jayakari.jpg" alt="" style="object-position: 50% 40%">
+      <div class="tag" style="opacity: 1; right: 24px; top: 24px">العقبة: <span class="k">41</span> منها حصان جاياكار</div></div>
+    <div class="cr">prilfish · CC BY 2.0 · Wikimedia Commons</div>
+  </div>
+
+  <div class="scene" id="s11">
+    <div class="t d">لماذا <em>يتناقص</em>؟</div>
+    <div class="frame" style="height: 660px"><img src="../video/video-21-seahorse/img/dried.jpg" alt="" style="object-position: 50% 50%"></div>
+    <div class="cr">Sharat Ganapati · CC BY 2.0 · Wikimedia Commons</div>
+    <div class="rules" id="threats">
+      <div><span>🕸️</span>يعلق في شباك الجر</div>
+      <div><span>💊</span>يُباع مجففاً بالملايين بلا أي فائدة مثبتة</div>
+      <div><span>📜</span>تجارته مقيدة دولياً منذ <span class="k">2004</span></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s12">
+    <div class="t d">إذا <em>صادفته</em></div>
+    <div class="frame" style="height: 600px"><img src="../video/video-21-seahorse/img/diver.jpg" alt="" style="object-position: 55% 50%"></div>
+    <div class="cr">Olivier Dugornay (Ifremer) · CC BY 4.0 · Wikimedia Commons</div>
+    <div class="rules" id="rules">
+      <div><span>🌊</span>علق في شبكتك؟ أعده إلى الماء فوراً</div>
+      <div><span>📸</span>صوّره دون فلاش قريب</div>
+      <div><span>🚫</span>لا تلمسه ولا تفك ذيله</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s13">
+    <img class="logo" src="../logo/arabtides-mark.svg" alt="">
+    <div class="p">المقال كاملاً</div>
+    <div class="url">arabtides.com</div>
+    <div class="path">← حصان البحر <span class="k">/articles/seahorse</span></div>
+    <div class="ask">رأيت حصان البحر؟ اكتب أين 👇</div>
+  </div>
+
+  <div class="layer" id="fishLayer"></div>
+  <svg id="waves" viewBox="0 0 3240 240" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90c135-45 270-45 405 0s270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0 270-45 405 0 270 45 405 0v150H0z" fill="rgba(45,212,191,.10)"/>
+    <path d="M0 150c135-36 270-36 405 0s270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0 270-36 405 0 270 36 405 0v90H0z" fill="rgba(45,212,191,.16)"/>
+  </svg>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var seed = 21, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 6, 12, 17, 22, 27, 33, 39, 45, 50, 57, 63, 69, 75, 81];
+  var D = DESIGN;
+
+  // Sightings near our ports (src/data/port-species.json, genus Hippocampus)
+  var BARS = [['jo', 'العقبة', 55], ['dz', 'الجزائر', 7], ['ma', 'طنجة', 6], ['ae', 'دبي', 4], ['ma', 'الداخلة', 3]];
+  $('#bars').innerHTML = BARS.map(function (b) {
+    return '<div class="bar"><div class="nm"><img src="../../public/flags/' + b[0] + '.svg" alt="">' + b[1] + '</div>' +
+      '<div class="tr"><div class="fl"></div><div class="v k">' + b[2] + '</div></div></div>';
+  }).join('');
+  var bars = $$('#bars .bar');
+
+  // Newborns: the article's seahorse silhouette, small, drifting up and away
+  var HORSE = 'M168 34c-22-6-44 6-48 28l-34-6c-9-1-11 11-2 13l36 9c2 14 14 22 18 34 5 16-12 26-16 46-4 22 6 44 28 52 20 7 38-4 38-22 0-14-12-22-24-18-9 3-10 15-2 17 5 1 7-4 4-6 8 2 10 14 2 18-12 6-28-4-28-20 0-20 20-32 22-54 2-18-10-30-6-44 10 4 22 2 28-6 8-12 4-34-16-41z';
+  var bsvg = $('#bsvg'), dad, babies = [];
+  bsvg.innerHTML = '<g id="dad"><path d="' + HORSE + '" fill="#fde68a"/><circle cx="150" cy="58" r="5" fill="#0b2540"/></g>';
+  dad = $('#dad');
+  for (var i = 0; i < 46; i++) {
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    g.setAttribute('d', HORSE); g.setAttribute('fill', ['#fde68a', '#5eead4', '#fcd34d'][i % 3]);
+    bsvg.appendChild(g);
+    babies.push({ el: g, t0: i * .075, ang: -2.6 + rnd() * 2.2, sp: 140 + rnd() * 260, s: .13 + rnd() * .07, ph: rnd() * 6.28 });
+  }
+
+  // --- Fish along the bottom
+  var COLORS = [['#2dd4bf', '#14b8a6'], ['#fde68a', '#f5c94a'], ['#5eead4', '#0d9488'], ['#fca5a5', '#f87171'], ['#93c5fd', '#60a5fa']];
+  var fish = [];
+  for (var f = 0; f < 6; f++) {
+    var c = COLORS[f % COLORS.length], el = document.createElement('div');
+    el.className = 'fish';
+    el.innerHTML = '<svg viewBox="0 0 150 75" width="150" height="75">' +
+      '<path class="tail" d="M108 37 L146 12 L138 37 L146 62 Z" fill="' + c[1] + '"/>' +
+      '<path d="M58 14 Q72 -2 88 16 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="62" cy="37" rx="54" ry="25" fill="' + c[0] + '"/>' +
+      '<path d="M70 40 Q82 50 92 42" fill="none" stroke="' + c[1] + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="31" r="6.5" fill="#0b2540"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>';
+    $('#fishLayer').appendChild(el);
+    fish.push({ el: el, tail: el.querySelector('.tail'), ph: rnd() * 6.28, sc: .5 + rnd() * .25 });
+  }
+  function putFish(fi, x, y, dir, t, w, o) {
+    var bob = Math.sin(t * 2.2 + fi.ph) * 8;
+    fi.el.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px) scale(' + (dir > 0 ? -fi.sc : fi.sc) + ',' + fi.sc + ')';
+    fi.el.style.opacity = o;
+    fi.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * w + fi.ph) * 14) + ' 108 37)');
+  }
+  var bubbles = [];
+  for (var b = 0; b < 14; b++) { var be = document.createElement('div'); be.className = 'bubble'; var sz = 10 + rnd() * 20; be.style.width = be.style.height = sz + 'px'; $('#bubbles').appendChild(be); bubbles.push({ el: be, x: 40 + rnd() * 1000, y0: rnd() * 1900, v: 40 + rnd() * 50 }); }
+
+  // Ken Burns per photo scene: zoom from-to and drift (px)
+  var KB = { 0: [1.02, 1.16, 0, -20], 1: [1.08, 1.0, 0, 30], 2: [1.0, 1.12, 10, -10], 3: [1.0, 1.1, 0, 40], 4: [1.04, 1.14, -10, 0],
+    5: [1.0, 1.08, 0, 0], 7: [1.0, 1.14, -15, 0], 8: [1.15, 1.0, 0, 20], 10: [1.0, 1.1, 0, 0], 11: [1.0, 1.1, 0, 0], 12: [1.02, 1.12, 20, 0] };
+
+  function drawAt(t) {
+    var sc = 0; while (sc < D.length - 2 && t >= D[sc + 1]) sc++;
+    for (var s = 0; s < D.length - 1; s++) {
+      var el = $('#s' + s), a = D[s], z = D[s + 1];
+      show(el, vis(t, a, z, .45), (1 - seg(t, a, a + .6, out)) * 40);
+      var img = el.querySelector('.frame img');
+      if (img && KB[s]) {
+        var k = KB[s], p = seg(t, a, z, function (x) { return clamp(x); });
+        img.style.transform = 'scale(' + lerp(k[0], k[1], p) + ') translate(' + lerp(0, k[2], p) + 'px,' + lerp(0, k[3], p) + 'px)';
+      }
+      $$('#s' + s + ' .chip').forEach(function (ch, i) { var q = seg(t, a + 1.2 + i * .5, a + 1.7 + i * .5, out); ch.style.opacity = q; ch.style.transform = 'scale(' + (.8 + .2 * q) + ')'; });
+    }
+
+    // Pouch: a ring grows around it, with a label
+    var rp = seg(t, D[5] + 1.6, D[5] + 2.4, out), pulse = 1 + .04 * Math.sin(t * 5);
+    var ring = $('#ring'); ring.style.opacity = rp; ring.style.left = '330px'; ring.style.top = '330px'; ring.style.width = ring.style.height = '300px';
+    ring.style.transform = 'scale(' + (lerp(1.6, 1, rp) * pulse) + ')';
+    var tag = $('#tag'); tag.style.opacity = seg(t, D[5] + 2.2, D[5] + 2.7, out); tag.style.left = '520px'; tag.style.top = '640px';
+
+    // Birth: dad sways, babies stream out of the pouch, the counter runs to 1000+
+    var b0 = D[6] + 1.2, bt = t - b0;
+    dad.setAttribute('transform', 'translate(600 540) scale(1.6) rotate(' + (Math.sin(t * 1.4) * 4) + ' 150 130) translate(-150 -130)');
+    babies.forEach(function (bb) {
+      var u = bt - bb.t0;
+      if (u <= 0) { bb.el.setAttribute('opacity', 0); return; }
+      var x = 620 + Math.cos(bb.ang) * bb.sp * u * .9 + Math.sin(u * 3 + bb.ph) * 8, y = 580 + Math.sin(bb.ang) * bb.sp * u * .7 - u * 30;
+      bb.el.setAttribute('opacity', clamp(u * 3) * (1 - clamp((u - 3.8) / 1.2)));
+      bb.el.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + bb.s + ') rotate(' + (Math.sin(u * 4 + bb.ph) * 12) + ' 150 130) translate(-150 -130)');
+    });
+    var n = Math.round(1000 * seg(t, b0, b0 + 3.6, out));
+    $('#cnt').textContent = (n >= 1000 ? '+' : '') + n;
+
+    // Species cards pop in one by one
+    $$('#s9 .sp').forEach(function (sp, i) { var q = seg(t, D[9] + .6 + i * .9, D[9] + 1.2 + i * .9, out); sp.style.opacity = q; sp.style.transform = 'scale(' + (.85 + .15 * q) + ')'; });
+
+    // Sightings bars grow; Aqaba first and longest
+    bars.forEach(function (bar, i) {
+      var q = seg(t, D[10] + .8 + i * .5, D[10] + 2 + i * .5, out), w = BARS[i][2] / 55 * 560;
+      bar.style.opacity = clamp(q * 2);
+      bar.querySelector('.fl').style.width = Math.max(12, w * q) + 'px';
+      var v = bar.querySelector('.v'); v.textContent = Math.round(BARS[i][2] * q); v.style.right = (Math.max(12, w * q) + 16) + 'px';
+    });
+
+    $('#aq').style.opacity = seg(t, D[10] + 3.4, D[10] + 4, out);
+
+    // Threats and rules, one line at a time
+    ['#threats', '#rules'].forEach(function (id, j) {
+      var a = D[11 + j];
+      $$(id + ' div').forEach(function (r, i) { var q = seg(t, a + 1.4 + i * 1.1, a + 1.9 + i * 1.1, out); r.style.opacity = q; r.style.transform = 'translateX(' + ((1 - q) * -50) + 'px)'; });
+    });
+    $('#s13 img.logo').style.transform = 'scale(' + (.9 + .1 * seg(t, D[13], D[13] + .8, out)) + ')';
+
+    // Sea strip
+    $('#waves').style.transform = 'translateX(' + ((t * 60) % 810) + 'px)';
+    fish.forEach(function (fi, i) {
+      var dir = i % 2 ? 1 : -1, spd = 45 + i * 9, lane = (t * spd + i * 280) % 1400;
+      putFish(fi, dir > 0 ? lane - 160 : 1240 - lane, 1700 + (i % 3) * 70, dir, t, 8, 1);
+    });
+    bubbles.forEach(function (bb) { var y = 1920 - ((bb.y0 + t * bb.v) % 1950); bb.el.style.transform = 'translate(' + bb.x + 'px,' + y + 'px)'; bb.el.style.opacity = .5; });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

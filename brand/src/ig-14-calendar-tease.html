@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — قصص تقويم 2027</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Campaign 10K, phase 3 (calendar tease) Stories, 1080×1920, light-blue brand.
+     Instagram covers the top ~250 px and the bottom ~300 px, so content sits between. The empty .sticker box on story 3
+     is where the poll goes. Images are the real calendar previews (products/tide-calendar-2027/dist/previews, Dubai).
+     Dubai 2027: 106 days rated 5/5 (n5 in products/tide-calendar-2027/src/data/dubai.js). No price yet. */
+  .slide.story { width: 1080px; height: 1920px; padding: 300px 100px 400px; color: #0b2540;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.75), transparent 70%), linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  .story .waves { bottom: 0; height: 240px; }
+  .story .waves .w1 { fill: rgba(13,148,136,.10); } .story .waves .w2 { fill: rgba(13,148,136,.16); }
+  .story .foot { bottom: 300px; inset-inline: 100px; color: #3b6b8a; }
+  .story .foot .count { display: none; }
+  .nofoot .foot { display: none; }
+  .story h2 { font-size: 100px; line-height: 1.2; text-align: center; }
+  .story .lead { font-size: 48px; text-align: center; color: #3b6b8a; margin-top: 26px; font-weight: 700; line-height: 1.5; }
+  .t { color: #0d9488; }
+  .pill { align-self: center; display: flex; align-items: center; gap: 14px; padding: 10px 30px 10px 12px; border-radius: 40px;
+    background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(11,37,64,.15); direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 38px; }
+  .pill img { width: 58px; height: 58px; } .pill b { color: #0d9488; }
+  .tag { align-self: center; margin-top: 40px; padding: 12px 44px; border-radius: 999px; background: #0b2540; color: #fde68a; font-size: 46px; font-weight: 800; }
+
+  /* 1: the cover, tilted, with a "soon" ribbon */
+  .cv { position: relative; align-self: center; margin-top: 50px; width: 460px; }
+  .cv img { display: block; width: 100%; border-radius: 16px; box-shadow: 0 40px 80px rgba(11,37,64,.4); rotate: -5deg; }
+  .cv .rib { position: absolute; top: 46%; inset-inline: -90px; padding: 18px 0; background: #e11d48; color: #fff; text-align: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 68px; rotate: 8deg; box-shadow: 0 16px 36px rgba(225,29,72,.35); }
+
+  /* 2: year at a glance */
+  /* the year page cropped to its 12 month grids (source px ~100–1500 × 280–1960 of 1588×2246) */
+  .yr { position: relative; align-self: center; margin-top: 40px; flex: none; width: 700px; height: 878px; border-radius: 26px; background: #fff; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(11,37,64,.25); border: 14px solid #fff; }
+  .yr img { position: absolute; width: 765px; left: -46px; top: -130px; }
+  .stat { align-self: center; margin-top: 34px; display: flex; align-items: center; gap: 26px; padding: 22px 44px; border-radius: 30px; background: #0b2540; color: #fff; font-size: 46px; font-weight: 800; }
+  .stat .num { font-size: 84px; color: #2dd4bf; }
+
+  /* 3: poll */
+  .feat { align-self: center; margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 880px; }
+  .feat div { display: flex; gap: 18px; align-items: center; padding: 24px 28px; border-radius: 26px; background: #fff; box-shadow: 0 12px 30px rgba(11,37,64,.12); font-size: 40px; font-weight: 800; }
+  .feat i { font-style: normal; font-size: 54px; }
+  .sticker { margin-top: auto; margin-bottom: 70px; height: 320px; }
+</style>
+</head>
+<body>
+
+<!-- 1 TEASE -->
+<section class="slide story nofoot">
+  <div class="pill"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+  <h2 style="margin-top:60px">نحضّر لكم شيئاً<br>لسنة <span class="num t">2027</span> 📅</h2>
+  <p class="lead">لكل ميناء عربي، من المحيط الأطلسي إلى الخليج</p>
+  <div class="cv"><img src="../../products/tide-calendar-2027/dist/previews/cover.png" alt=""><div class="rib">قريباً</div></div>
+</section>
+
+<!-- 2 PROOF: a real page -->
+<section class="slide story nofoot">
+  <h2 style="font-size:80px;margin-top:-30px">سنتك كاملة<br><span class="t">في صفحة واحدة</span></h2>
+  <p class="lead" style="margin-top:14px;font-size:44px">كل يوم بلونه: من ضعيف إلى ممتاز للصيد</p>
+  <div class="yr"><img src="../../products/tide-calendar-2027/dist/previews/year.png" alt=""></div>
+  <div class="stat"><span>في دبي وحدها</span><span class="num">106</span><span>يوماً ممتازاً</span></div>
+</section>
+
+<!-- 3 POLL (poll sticker: «نعم، أريده 🎣» / «لا، شكراً») -->
+<section class="slide story">
+  <h2 style="margin-top:40px">هل تريد تقويم<br><span class="num t">2027</span> لميناءك؟</h2>
+  <div class="feat">
+    <div><i>🌊</i>المدّ والجزر</div>
+    <div><i>🌙</i>القمر</div>
+    <div><i>⏰</i>أفضل الساعات</div>
+    <div><i>⭐</i>تقييم كل يوم</div>
+  </div>
+  <p class="lead">لكل يوم من أيام السنة</p>
+  <div class="sticker"></div>
+</section>
+
+<script src="slides.js"></script>
+</body>
+</html>

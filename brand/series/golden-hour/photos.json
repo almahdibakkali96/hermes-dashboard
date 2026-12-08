@@ -1,0 +1,17 @@
+{
+  "_about": "One real shore photo per city (download with tools/commons-get.mjs into photos/<id>/, which writes credits.json). focusX: horizontal focus of the 9:16 crop (0 left, 1 right). voiceName/screenName override the place name.",
+  "casablanca": {
+    "file": "Sidi_Abderahmane_Ain_Diab_Casablanca_2013.jpg",
+    "focusX": 0.62
+  },
+  "kuwait-city": {
+    "file": "Playa_Dasman_ciudad_de_Kuwait_Kuwait_2024-08-12_DD_03.jpg",
+    "focusX": 0.3,
+    "screenName": "الكويت",
+    "voiceName": "الكويت"
+  },
+  "jeddah": {
+    "file": "Jeddah_Corniche_8.jpg",
+    "focusX": 0.4
+  }
+}

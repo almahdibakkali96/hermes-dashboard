@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — رحلة الداخلة (v2)</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel v2 (Nov 2026): Dakhla trip, 18–20 Aug 2026, no face. v1 is in video/video-48-dakhla/old-v1/.
+     Own media: phone clips re-extracted at 1080×1920 (clip-hd/), catch, dinner, kite, dune, hotel and fire photos (img/).
+     Story: the first spotted seabass was small and released; four were kept and the hotel chef cooked them.
+     Dakhla from the ISS (NASA, 16 May 2024, public domain). Tide: Dakhla, Tue 18 Aug 2026 (tide-data.mjs): high 17:18 178 cm, sunset 20:34; catch at 20:25. */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #071a2e; color: #fff; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+
+  .ph { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+  .ph > img, .ph > .wrap { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .ph > img.cover { width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 50%; }
+  #clip { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; }
+  #shade { position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: linear-gradient(180deg, rgba(4,14,28,.62) 0%, rgba(4,14,28,0) 22%, rgba(4,14,28,0) 55%, rgba(4,14,28,.8) 100%); }
+  #vig { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+  #grain { position: absolute; inset: -64px; z-index: 4; pointer-events: none; opacity: .06; mix-blend-mode: overlay; }
+  #flash { position: absolute; inset: 0; z-index: 9; background: #fff; opacity: 0; pointer-events: none; }
+
+  /* text lives inside the safe zone: y 230–1440, right 230 px clear */
+  .el { position: absolute; z-index: 6; opacity: 0; will-change: transform, opacity; }
+  .safe { left: 60px; width: 790px; text-align: center; }
+  .t-xl { font-size: 96px; line-height: 1.18; text-shadow: 0 6px 30px rgba(0,0,0,.65), 0 2px 6px rgba(0,0,0,.5); }
+  .t-l { font-size: 74px; line-height: 1.22; text-shadow: 0 6px 26px rgba(0,0,0,.65), 0 2px 6px rgba(0,0,0,.5); }
+  .sand { color: #fde68a; } .lagoon { color: #2dd4bf; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 12px 34px; border-radius: 999px; font-size: 48px; font-weight: 700;
+          background: rgba(255,255,255,.95); color: #0b2540; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+  .pill .t { color: #0d9488; }
+  .pill.teal { background: #0d9488; color: #fff; }
+  .tag { display: inline-block; padding: 10px 26px; border-radius: 16px; font-size: 40px; font-weight: 700; color: #fff; white-space: nowrap;
+         background: rgba(6,20,38,.78); border: 2px solid rgba(45,212,191,.7); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .lbl { transform: translate(-50%, -50%); }
+  .badge { position: absolute; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: #0d9488; border: 6px solid #fff;
+           color: #fff; font-family: var(--font-num); font-weight: 800; font-size: 50px; display: flex; align-items: center; justify-content: center;
+           box-shadow: 0 10px 26px rgba(0,0,0,.45); opacity: 0; }
+  .stamp { display: inline-block; padding: 18px 40px; border: 6px solid #2dd4bf; border-radius: 26px; background: rgba(4,40,48,.72); color: #fff;
+           font-size: 64px; line-height: 1.25; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  #count { font-family: var(--font-num); font-weight: 800; font-size: 170px; direction: ltr; text-shadow: 0 6px 30px rgba(0,0,0,.55); }
+  .cred { position: absolute; left: 40px; top: 1452px; z-index: 7; font-family: var(--font-num); font-size: 22px; font-weight: 600; color: rgba(255,255,255,.8);
+          direction: ltr; opacity: 0; text-shadow: 0 1px 4px rgba(0,0,0,.9); white-space: nowrap; }
+
+  #sub { position: absolute; left: 60px; width: 790px; top: 1270px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(2,10,22,.6); color: #fff; }
+  #sub .k { color: #fde68a; font-weight: 800; }
+
+  /* tide card */
+  #c5 { position: absolute; inset: 0; opacity: 0; z-index: 5; color: #0b2540; display: flex; flex-direction: column; align-items: center; text-align: center;
+        background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.7), transparent 70%), linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  #c5 .ttl { margin-top: 250px; font-size: 76px; line-height: 1.2; }
+  #c5 .sub2 { margin-top: 8px; font-size: 42px; font-weight: 700; color: #3b6b8a; font-family: 'Noto Kufi Arabic'; }
+  .t { color: #0d9488; }
+  #chart { margin-top: 34px; width: 900px; height: 800px; border-radius: 34px; background: #fff; box-shadow: 0 20px 50px rgba(11,37,64,.15); position: relative; }
+  #chart svg { position: absolute; left: 20px; top: 24px; width: 860px; height: 760px; direction: ltr; overflow: visible; }
+  #chart text { font-family: var(--font-num); font-weight: 700; }
+
+  /* hotel name card and end card */
+  #hcard { left: 60px; width: 790px; top: 1010px; text-align: center; }
+  #hcard .box { display: inline-block; padding: 30px 46px 34px; border-radius: 36px; background: rgba(255,255,255,.95); color: #0b2540; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+  #hcard .hn { font-family: var(--font-num); font-weight: 800; font-size: 66px; direction: ltr; }
+  #hcard .ha { font-size: 40px; color: #3b6b8a; font-weight: 700; margin-top: 2px; font-family: 'Noto Kufi Arabic'; }
+  .url { font-family: var(--font-num); font-weight: 800; font-size: 68px; color: #2dd4bf; direction: ltr; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 8; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(0,0,0,.3);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="ph" id="p-iss"><img id="iss" src="../video/video-48-dakhla/img/iss-dakhla-bay.jpg"></div>
+  <div class="ph" id="p-kite"><img class="cover" src="../video/video-48-dakhla/img/kite.jpg" style="object-position:50% 50%"></div>
+  <div class="ph" id="p-dune"><img class="cover" src="../video/video-48-dakhla/img/dune.jpg" style="object-position:30% 50%"></div>
+  <div class="ph" id="p-small"><img class="cover" src="../video/video-48-dakhla/img/catch.jpg" style="object-position:45% 45%"></div>
+  <div class="ph" id="p-four"><div class="wrap" id="fourwrap" style="width:1080px;height:1920px">
+    <img src="../video/video-48-dakhla/clip-hd/catch/120.jpg" style="width:1080px;height:1920px">
+    <div class="badge" style="left:190px;top:640px">1</div><div class="badge" style="left:430px;top:660px">2</div>
+    <div class="badge" style="left:670px;top:780px">3</div><div class="badge" style="left:800px;top:990px">4</div>
+  </div></div>
+  <div class="ph" id="p-dinner"><img class="cover" src="../video/video-48-dakhla/img/dinner.jpg" style="object-position:50% 62%"></div>
+  <div class="ph" id="p-lounge"><img class="cover" src="../video/video-48-dakhla/img/hotel-lounge.jpg"></div>
+  <div class="ph" id="p-spa"><img class="cover" src="../video/video-48-dakhla/img/hotel-spa.jpg"></div>
+  <div class="ph" id="p-arches"><img class="cover" src="../video/video-48-dakhla/img/hotel-arches.jpg" style="object-position:55% 50%"></div>
+  <div class="ph" id="p-fire"><img class="cover" src="../video/video-48-dakhla/img/fire.jpg" style="object-position:50% 40%"></div>
+  <canvas id="clip" width="1080" height="1920"></canvas>
+  <div id="shade"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+
+  <div id="c5">
+    <div class="d ttl">جدول الداخلة</div>
+    <div class="sub2">الثلاثاء <span class="k">18</span> غشت · قبل ما نخرج</div>
+    <div id="chart"><svg viewBox="0 0 860 760"></svg></div>
+  </div>
+
+  <div id="flash"></div>
+  <div class="cred" id="cred"></div>
+  <div id="sub"></div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  var eio = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  var seed = 3; var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  var W = 1080, H = 1920;
+
+  // Scene starts (s), sized by the voiceover (default voice settings: Brian, eleven_multilingual_v2)
+  var DESIGN = [0, 6.012, 13.128, 17.783, 24.76, 33.853, 38.072, 44.305, 49.708, 60.121, 70.552];
+  var VOICE = [5.06, 6.32, 3.85, 6.18, 8.13, 3.34, 5.43, 4.46, 9.61, 8.73];
+  var LEAD = VOICE.map(function (_, i) { return i === 0 ? 0.5 : i === VOICE.length - 1 ? 0.45 : 0.35; });
+  var SUBS = [
+    null,
+    ['أنا اللي كنحسب ليكم المدّ.', 'وصلنا <span class="k">10,000</span> متابع،', 'فخرجت نجرّب الجدول بيدي.'],
+    ['طريق طويلة فالصحرا…', 'ومن بعد، كيبان البحر.'],
+    ['البحيرة هادئة من جيهة،', 'والمحيط الأطلسي من الجيهة الأخرى،', 'والريح ما كتوقفش.'],
+    ['قبل ما نخرج حليت الجدول:', 'أعلى المد <span class="k">17:18</span>،', 'والغروب <span class="k">20:34</span>.', 'فصيدت والما كينزل.'],
+    ['الحوتة الأولى كانت صغيرة…', 'رجّعتها للبحر.'],
+    ['ومن بعد جاو الكبار:', '<span class="k">4</span> ديال القاروص المنقّط،', 'دقايق قبل الغروب.'],
+    ['رجعت للأوطيل، دخلوني للكوزينة،', 'والشاف طيّب الربعة بيدّيه.'],
+    ['أوطيل الداخلة كلوب آند سبا،', 'على البحيرة.', 'استقبال عمري ما ننساه،', 'وسبا كيريّح من بعد نهار فالشمس.', 'شكراً بزاف.'],
+    null
+  ];
+
+  // ---- overlay text
+  var stage = $('#stage'), all = [];
+  function E(html, cls, css) { var e = document.createElement('div'); e.className = 'el ' + (cls || ''); e.innerHTML = html; if (css) e.style.cssText += css; stage.appendChild(e); all.push(e); return e; }
+  function pop(e, lt, a, b, base) {
+    base = base || ''; var i = eout((lt - a) / 0.45), o = b === undefined ? 1 : 1 - sm(b, b + 0.3, lt);
+    e.style.opacity = lt < a ? 0 : i * o;
+    e.style.transform = base + ' translateY(' + ((1 - i) * 36) + 'px) scale(' + (0.92 + 0.08 * back((lt - a) / 0.5)) + ')';
+  }
+  var h1 = E('<div class="d t-xl" style="display:inline-block;white-space:nowrap;font-size:86px;padding:14px 44px 22px;border-radius:34px;background:rgba(2,10,22,.62)">عمركم ما شفتو<br>وجهي؟</div>', 'safe', 'top:300px;');
+  var h2 = E('<span class="pill d">هادي <span class="t">يدي</span> · <span class="k">4</span> قاروص</span>', 'safe', 'top:640px;');
+  var s1a = E('<div id="count">0</div><div class="d t-l" style="font-size:58px">متابع… خرجت نجرّب الجدول بيدي</div>', 'safe', 'top:300px;');
+  var s1pin = E('<span class="pill teal d">📍 الداخلة</span>', 'lbl');
+  var s2 = E('<div class="d t-l">طريق طويلة فالصحرا…</div>', 'safe', 'top:330px;');
+  var s2b = E('<span class="pill d">ومن بعد كيبان <span class="t">البحر</span></span>', 'safe', 'top:470px;');
+  var lagL = E('<span class="tag">البحيرة · هادئة</span>', 'lbl');
+  var ocL = E('<span class="tag" style="border-color:#fde68a">المحيط الأطلسي</span>', 'lbl');
+  var townL = E('<span class="tag" style="font-size:34px;border-color:#fff">مدينة الداخلة</span>', 'lbl');
+  var wind = E('<div class="d t-l">والريح <span class="lagoon">ما كتوقفش</span></div>', 'safe', 'top:330px;');
+  var s5a = E('<div class="d t-l">الأولى كانت <span class="sand">صغيرة</span>…</div>', 'safe', 'top:330px;');
+  var s5b = E('<span class="stamp d">رجّعتها للبحر</span>', 'safe', 'top:880px;');
+  var s6a = E('<div class="d t-l">ومن بعد جاو <span class="sand">الكبار</span></div>', 'safe', 'top:300px;');
+  var s6b = E('<span class="pill d"><span class="k">4</span> قاروص منقّط · <span class="k">20:25</span></span>', 'safe', 'top:1120px;');
+  var s7a = E('<div class="d t-l">دخلوني للكوزينة 👨‍🍳</div>', 'safe', 'top:330px;');
+  var s7b = E('<span class="pill d">والشاف طيّب <span class="t">الربعة</span> بيدّيه</span>', 'safe', 'top:470px;');
+  var hcard = E('<div class="box"><div class="hn">Dakhla Club &amp; Spa</div><div class="ha">أوطيل على البحيرة · الداخلة</div></div>', '', ''); hcard.id = 'hcard';
+  var e1 = E('<div class="d t-xl">شكراً<br><span class="lagoon k">10,000</span> 🙏</div>', 'safe', 'top:300px;');
+  var e2 = E('<div class="d t-l" style="font-size:66px">أشمن مرسى نزور<br>من بعد الداخلة؟ 👇</div>', 'safe', 'top:640px;');
+  var e3 = E('<span class="pill d">ووجهي؟ <span class="t">ماشي دابا</span> 😄</span>', 'safe', 'top:960px;');
+  var e4 = E('<div class="url">arabtides.com</div>', 'safe', 'top:1110px;');
+
+  // ---- subtitles
+  var subEl = $('#sub'), REAL = DESIGN.slice();
+  function subAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i]; if (!ch) { subEl.style.opacity = 0; return; }
+    var s0 = REAL[i] + LEAD[i], dur = VOICE[i], len = ch.map(function (c) { return c.replace(/<[^>]+>/g, '').length; });
+    var tot = len.reduce(function (a, b) { return a + b; }, 0), x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    subEl.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    subEl.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.3) ? 1 : 0;
+  }
+
+  // ---- grain
+  (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d'), im = g.createImageData(256, 256);
+    for (var i = 0; i < im.data.length; i += 4) { var v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); $('#grain').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  })();
+
+  // ---- phone clips, 1080×1920 frames loaded on demand
+  var NF = { catch: 228, road: 266, sign: 231 };
+  var cx = $('#clip').getContext('2d'), cimg = new Image(), lastSrc = '';
+  function clipFrame(name, i) {
+    i = Math.max(1, Math.min(NF[name], Math.round(i)));
+    var src = '../video/video-48-dakhla/clip-hd/' + name + '/' + String(i).padStart(3, '0') + '.jpg';
+    if (src === lastSrc) return Promise.resolve();
+    lastSrc = src;
+    return new Promise(function (res) { cimg.onload = function () { cx.drawImage(cimg, 0, 0, W, H); res(); }; cimg.onerror = res; cimg.src = src; });
+  }
+
+  // ---- photos
+  function ph(id, o, z, dx, dy) {
+    var e = document.getElementById(id); e.style.opacity = o;
+    if (o > 0) e.firstElementChild.style.transform = 'translate(' + (dx || 0) + 'px,' + (dy || 0) + 'px) scale(' + z + ')';
+  }
+  // ISS photo: put point (fx, fy) of the image (0–1) at screen (sx, sy), zoom z (1 = image height fills the frame)
+  var issImg = $('#iss'), IW = 4128, IH = 2752;
+  issImg.style.width = IW + 'px'; issImg.style.height = IH + 'px';
+  function iss(o, fx, fy, z, sx, sy) {
+    $('#p-iss').style.opacity = o;
+    var s = H / IH * z; sx = sx === undefined ? W / 2 : sx; sy = sy === undefined ? H / 2 : sy;
+    issImg.style.transform = 'translate(' + (sx - fx * IW * s) + 'px,' + (sy - fy * IH * s) + 'px) scale(' + s + ')';
+    return function (px, py) { return [sx + (px - fx) * IW * s, sy + (py - fy) * IH * s]; };
+  }
+  function at(e, p, dx, dy) { e.style.left = (p[0] + (dx || 0)) + 'px'; e.style.top = (p[1] + (dy || 0)) + 'px'; }
+
+  // ---- tide chart, Dakhla Tue 18 Aug 2026, local time (UTC+1), every 10 min, cm above LAT
+  var CURVE = [66,69,73,77,81,85,90,95,100,104,109,114,119,124,129,134,139,144,148,153,157,161,164,167,170,173,175,177,178,179,179,179,179,177,176,174,171,168,165,161,157,152,147,142,137,132,126,120,115,109,104,98,93,89,84,80,76,72,69,67,64,63,61,60,60,60,60,61,63,64,66,69,71,74,78,81,85,88,93,97,101,105,110,114,119,123,128,132,136,141,145,149,153,156,160,163,166,169,171,173,175,177,177,178,178,178,177,176,174,172,170,167,164,160,156,152,147,143,138,132,127,122,117,111,106,101,96,92,88,84,80,77,74,71,69,67,66,65,64,64,65,65,66,68,70];
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(p, tag, a, txt) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; p.appendChild(e); return e; }
+  var cs = $('#chart svg'), X = function (m) { return 60 + (m - 720) / 720 * 760; }, Y = function (cm) { return 650 - (cm - 40) * 3.4; };
+  [[720, '12:00'], [900, '15:00'], [1080, '18:00'], [1260, '21:00'], [1440, '24:00']].forEach(function (a) { mk(cs, 'text', { x: X(a[0]), y: 730, 'font-size': 30, 'text-anchor': 'middle', fill: '#7fa6c0' }, a[1]); });
+  var SS = 20 * 60 + 34, ME = 20 * 60 + 25, HI = 17 * 60 + 18;
+  var win = mk(cs, 'rect', { x: X(HI + 60), y: 20, width: X(SS) - X(HI + 60), height: 650, fill: 'rgba(13,148,136,.10)', rx: 14 });
+  var night = mk(cs, 'rect', { x: X(SS), y: 20, width: X(1440) - X(SS), height: 650, fill: 'rgba(11,37,64,.07)', rx: 14 });
+  var pts = []; for (var i = 72; i <= 144; i++) pts.push((i === 72 ? 'M' : 'L') + X(i * 10).toFixed(1) + ' ' + Y(CURVE[i]).toFixed(1));
+  var line = mk(cs, 'path', { d: pts.join(' '), fill: 'none', stroke: '#0d9488', 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  var LL = line.getTotalLength(); line.style.strokeDasharray = LL;
+  var hi = mk(cs, 'g', {}); mk(hi, 'circle', { cx: X(HI), cy: Y(178), r: 15, fill: '#0d9488', stroke: '#fff', 'stroke-width': 5 });
+  mk(hi, 'text', { x: X(HI), y: Y(178) - 66, 'font-size': 36, 'text-anchor': 'middle', fill: '#0d9488' }, '17:18');
+  mk(hi, 'text', { x: X(HI), y: Y(178) - 26, 'font-size': 32, 'text-anchor': 'middle', fill: '#0d9488', 'font-family': 'Noto Kufi Arabic' }, 'أعلى المد · 1.78 m');
+  var ss = mk(cs, 'g', {}); mk(ss, 'line', { x1: X(SS), x2: X(SS), y1: 20, y2: 670, stroke: '#f59e0b', 'stroke-width': 4, 'stroke-dasharray': '10 8' });
+  mk(ss, 'text', { x: X(SS) + 14, y: 60, 'font-size': 34, fill: '#b45309' }, '🌅 20:34');
+  var meH = CURVE[Math.round(ME / 10)];
+  var me = mk(cs, 'g', {}); var meC = mk(me, 'circle', { cx: X(ME), cy: Y(meH), r: 18, fill: '#f43f5e', stroke: '#fff', 'stroke-width': 6 });
+  mk(me, 'text', { x: X(ME) - 24, y: Y(meH) + 10, 'font-size': 36, 'text-anchor': 'end', fill: '#f43f5e' }, '20:25 🎣');
+  mk(me, 'text', { x: X(ME) - 24, y: Y(meH) + 56, 'font-size': 32, 'text-anchor': 'end', fill: '#f43f5e', 'font-family': 'Noto Kufi Arabic' }, 'الما كينزل ⬇');
+
+  var CRED = { iss: 'Dakhla Bay from the ISS, 16 May 2024: NASA (public domain)' };
+
+  // ---- scenes: S[i](lt, L, p), lt = seconds into the scene; may return a promise or { cred }
+  var S = [];
+  S[0] = function (lt, L, p) { // hook: the four kept fish, moving clip from frame 75
+    var pr = clipFrame('catch', 75 + lt * 30); $('#clip').style.opacity = 1;
+    h1.style.opacity = 1; h1.style.transform = 'scale(' + (0.85 + 0.15 * back(lt / 0.4)) + ')';
+    pop(h2, lt, 0.9);
+    $('#flash').style.opacity = 0.8 * sm(L - 0.15, L, lt);
+    return pr;
+  };
+  S[1] = function (lt, L, p) { // from space: zoom out from the town to the whole bay, 10,000
+    var k = eio(sm(0, 0.85, p)), map = iss(1, lerp(0.30, 0.40, k), lerp(0.27, 0.36, k), lerp(3.4, 1.15, k));
+    at(s1pin, map(0.345, 0.285), 0, -90); pop(s1pin, lt, 1.4, undefined, 'translate(-50%,-50%)');
+    $('#count').textContent = Math.round(10000 * eout(sm(0.3, 2.2, lt))).toLocaleString('en-US');
+    pop(s1a, lt, 0.2);
+    $('#flash').style.opacity = 0.8 * (1 - sm(0, 0.3, lt));
+    return { cred: 'iss' };
+  };
+  S[2] = function (lt, L, p) { // own road clips
+    var h = L * 0.5, pr = lt < h ? clipFrame('road', 40 + lt * 30) : clipFrame('sign', 60 + (lt - h) * 30);
+    $('#clip').style.opacity = 1; pop(s2, lt, 0.2); pop(s2b, lt, h);
+    return pr;
+  };
+  S[3] = function (lt, L, p) { // the lagoon and the ocean from space, then the wind
+    var c1 = L * 0.55, c2 = L * 0.78;
+    if (lt < c1 + 0.3) {
+      var q = lt / c1, map = iss(1 - sm(c1, c1 + 0.3, lt), lerp(0.56, 0.6, q), lerp(0.36, 0.33, q), lerp(1.25, 1.4, q));
+      at(lagL, map(0.56, 0.40)); pop(lagL, lt, 0.4, c1 - 0.3, 'translate(-50%,-50%)');
+      at(ocL, map(0.62, 0.10)); pop(ocL, lt, 1.5, c1 - 0.3, 'translate(-50%,-50%)');
+    }
+    var o1 = sm(c1, c1 + 0.3, lt), o2 = sm(c2, c2 + 0.3, lt);
+    ph('p-kite', o1, lerp(1.0, 1.08, sm(c1, L, lt)));
+    ph('p-dune', o2, lerp(1.08, 1.0, sm(c2, L, lt)), lerp(30, -30, sm(c2, L, lt)));
+    pop(wind, lt, c1 + 0.2);
+    return lt < c1 ? { cred: 'iss' } : null;
+  };
+  S[4] = function (lt, L, p) { // the tide table
+    $('#c5').style.opacity = sm(0, 0.3, lt) * (1 - sm(L - 0.25, L, lt));
+    line.style.strokeDashoffset = LL * (1 - sm(0.2, 2.2, lt));
+    hi.style.opacity = sm(1.6, 2.0, lt);
+    ss.style.opacity = night.style.opacity = sm(4.2, 4.6, lt);
+    win.style.opacity = sm(6.0, 6.5, lt);
+    me.style.opacity = sm(6.2, 6.6, lt); meC.setAttribute('r', 18 * (1 + .15 * Math.sin(lt * 6)));
+  };
+  S[5] = function (lt, L, p) { // the small one went back
+    ph('p-small', sm(0, 0.25, lt), lerp(1.12, 1.0, eio(p)));
+    pop(s5a, lt, 0.15); pop(s5b, lt, 1.6);
+    s5b.style.transform += ' rotate(-4deg)';
+  };
+  S[6] = function (lt, L, p) { // then four: count them
+    var z = lerp(1.0, 1.06, p); ph('p-four', sm(0, 0.2, lt), 1);
+    $('#fourwrap').style.transform = 'translate(' + (W / 2 * (1 - z)) + 'px,' + (H / 2 * (1 - z)) + 'px) scale(' + z + ')';
+    document.querySelectorAll('#fourwrap .badge').forEach(function (b, k) { var a = 1.1 + k * 0.45; b.style.opacity = lt < a ? 0 : 1; b.style.transform = 'scale(' + (lt < a ? 0 : 0.4 + 0.6 * back((lt - a) / 0.4)) + ')'; });
+    pop(s6a, lt, 0.1); pop(s6b, lt, 3.0);
+  };
+  S[7] = function (lt, L, p) { // the chef cooked the four
+    ph('p-dinner', sm(0, 0.25, lt), lerp(1.12, 1.0, eio(p)));
+    pop(s7a, lt, 0.15); pop(s7b, lt, 2.2);
+  };
+  S[8] = function (lt, L, p) { // the hotel: lounge, spa pool, arches
+    var a = L / 3, b = 2 * L / 3;
+    ph('p-lounge', sm(0, 0.25, lt), lerp(1.0, 1.07, sm(0, a, lt)));
+    ph('p-spa', sm(a - 0.1, a + 0.2, lt), lerp(1.08, 1.0, sm(a, b, lt)), lerp(-25, 25, sm(a, b, lt)));
+    ph('p-arches', sm(b - 0.1, b + 0.2, lt), lerp(1.0, 1.08, sm(b, L, lt)));
+    pop(hcard, lt, 0.3);
+  };
+  S[9] = function (lt, L, p) { // end over the beach fire
+    ph('p-fire', sm(0, 0.35, lt), lerp(1.0, 1.08, p));
+    pop(e1, lt, 0.2); pop(e2, lt, 2.6); pop(e3, lt, 5.6); pop(e4, lt, 6.4);
+  };
+
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], p = clamp(lt / L);
+    all.forEach(function (e) { e.style.opacity = 0; });
+    document.querySelectorAll('.ph').forEach(function (e) { e.style.opacity = 0; });
+    $('#clip').style.opacity = 0; $('#c5').style.opacity = 0; $('#flash').style.opacity = 0;
+    var r = S[i](lt, L, p);
+    var cr = r && r.cred ? CRED[r.cred] : '';
+    $('#cred').textContent = cr; $('#cred').style.opacity = cr ? 1 : 0;
+    $('#shade').style.opacity = i === 4 ? 0 : 1; $('#vig').style.opacity = i === 4 ? 0 : 1;
+    subAt(t);
+    $('#grain').style.backgroundPosition = Math.floor(rnd() * 256) + 'px ' + Math.floor(rnd() * 256) + 'px';
+    return r && r.then ? r : Promise.resolve();
+  }
+
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { seed = 1 + Math.floor(t * 30) * 7919 % 2147483646; return drawAt(t); };
+  var q = new URLSearchParams(location.search);
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

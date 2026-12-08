@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — آخر نداء للدليل</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800&display=block');
+  /* 1080×1920 video Story: last call for the guide's 1st edition, off sale 24 h after posting. A link sticker on a video
+     Story stays for the whole video, so #zone (y 1330–1660) is empty in every scene. Facts from src/lib/shop.ts and
+     /guide: 44 pages, 52 fish, 12-month calendar, 2.99$, instant download after payment, no code. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.7), transparent 70%), linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .t { color: #0d9488; }
+  .r { color: #e11d48; }
+  .head { position: absolute; top: 330px; inset-inline: 50px; text-align: center; font-size: 76px; line-height: 1.3; }
+
+  /* countdown (big in scene 1 and 5, small pill under the logo elsewhere) */
+  .clock { direction: ltr; font-family: var(--font-num); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #mini { position: absolute; left: 50%; top: 232px; transform: translateX(-50%); z-index: 6; padding: 6px 26px; border-radius: 999px;
+    background: #e11d48; color: #fff; font-size: 36px; box-shadow: 0 10px 24px rgba(225,29,72,.3); display: flex; gap: 12px; align-items: center; }
+
+  /* 1: hook */
+  #call { position: absolute; left: 50%; top: 250px; padding: 12px 54px; border-radius: 999px; background: #e11d48; color: #fff; font-size: 64px; white-space: nowrap;
+    box-shadow: 0 16px 34px rgba(225,29,72,.35); }
+  #s1 .head { top: 400px; font-size: 72px; }
+  #big { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-size: 170px; color: #0b2540; letter-spacing: -2px; }
+  #units { position: absolute; left: 0; right: 0; top: 700px; display: flex; direction: ltr; justify-content: center; gap: 140px; font-size: 34px; font-weight: 800; color: #3b6b8a; }
+  #cover1 { position: absolute; left: 50%; top: 790px; width: 330px; margin-left: -165px; border-radius: 12px; box-shadow: 0 30px 60px rgba(11,37,64,.4); }
+
+  /* 2: inside the guide */
+  .fan img { position: absolute; top: 470px; left: 50%; width: 380px; margin-left: -190px; border-radius: 10px; box-shadow: 0 26px 50px rgba(11,37,64,.35); transform-origin: 50% 100%; }
+  .stats { position: absolute; left: 60px; right: 60px; top: 1060px; display: flex; justify-content: space-between; }
+  .stat { width: 300px; padding: 22px 0 18px; border-radius: 28px; background: #fff; text-align: center; box-shadow: 0 18px 40px rgba(11,37,64,.18); border-top: 8px solid #0d9488; }
+  .stat .k { display: block; font-size: 84px; font-weight: 800; line-height: 1; color: #0d9488; }
+  .stat span.l { display: block; margin-top: 10px; font-size: 40px; font-weight: 800; }
+
+  /* 3: price + instant download */
+  #tag { position: absolute; left: 50%; top: 480px; width: 560px; margin-left: -280px; padding: 40px 0 34px; border-radius: 40px; background: #fff; text-align: center;
+    border: 8px solid #0d9488; box-shadow: 0 30px 60px rgba(11,37,64,.25); }
+  #tag .k { display: block; font-size: 190px; font-weight: 800; line-height: 1; color: #0b2540; }
+  #tag b { display: block; margin-top: 14px; font-size: 46px; color: #3b6b8a; }
+  #nocode { position: absolute; left: 700px; top: 450px; padding: 10px 30px; border-radius: 999px; background: #fde68a; font-size: 40px; font-weight: 800; rotate: 8deg; box-shadow: 0 10px 24px rgba(11,37,64,.2); white-space: nowrap; }
+  #dl { position: absolute; left: 140px; right: 140px; top: 900px; padding: 30px 36px; border-radius: 32px; background: #0b2540; color: #fff; box-shadow: 0 24px 50px rgba(11,37,64,.3); }
+  #dl .row { display: flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 800; }
+  #dl .pdf { width: 78px; height: 96px; border-radius: 10px; background: #e11d48; color: #fff; display: grid; place-items: center; font-family: var(--font-num); font-size: 26px; font-weight: 800; flex: none; }
+  #dl .bar { margin-top: 24px; height: 22px; border-radius: 11px; background: rgba(255,255,255,.15); overflow: hidden; }
+  #dl .bar i { display: block; height: 100%; width: 0; border-radius: 11px; background: #2dd4bf; }
+  #dl .ok { margin-top: 16px; font-size: 36px; font-weight: 800; color: #2dd4bf; text-align: center; }
+
+  /* 4: off sale */
+  #cover4 { position: absolute; left: 50%; top: 560px; width: 400px; margin-left: -200px; border-radius: 12px; box-shadow: 0 30px 60px rgba(11,37,64,.4); }
+  #stamp { position: absolute; left: 50%; top: 830px; width: 600px; margin-left: -300px; padding: 18px 0; border: 10px solid #e11d48; border-radius: 26px; color: #e11d48;
+    background: rgba(255,255,255,.85); text-align: center; font-size: 66px; line-height: 1.25; opacity: 0; }
+  #ed2 { position: absolute; left: 0; right: 0; top: 1215px; text-align: center; font-size: 42px; font-weight: 800; color: #3b6b8a; }
+
+  /* 5: tap the link */
+  #s5 .head { top: 330px; font-size: 96px; }
+  #big5 { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-size: 150px; color: #e11d48; }
+  #s5 .sub { position: absolute; top: 700px; inset-inline: 60px; text-align: center; font-size: 48px; font-weight: 800; color: #3b6b8a; line-height: 1.5; }
+  #cover5 { position: absolute; left: 50%; top: 860px; width: 230px; margin-left: -115px; border-radius: 10px; box-shadow: 0 24px 50px rgba(11,37,64,.4); }
+  #arrow { position: absolute; left: 0; right: 0; top: 1215px; text-align: center; font-size: 90px; line-height: 1; }
+
+  #zone { position: absolute; left: 90px; right: 90px; top: 1330px; height: 330px; border: 6px dashed #e11d48; border-radius: 30px; display: none; }
+  .showzone #zone { display: block; }
+
+  #brandbar { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 12px;
+              padding: 8px 24px 8px 10px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 30px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 46px; height: 46px; }
+  #brandbar b { color: #0d9488; }
+  #bwaves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 160px; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bwaves" viewBox="0 0 3240 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60c135-40 270-40 405 0s270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0v100H0z" fill="rgba(13,148,136,.10)"/>
+    <path id="bw2" d="M0 100c135-30 270-30 405 0s270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0v60H0z" fill="rgba(13,148,136,.16)"/>
+  </svg>
+
+  <div class="scene" id="s1">
+    <div id="call" class="d">⏰ آخر نداء</div>
+    <div class="head d">الدليل يُسحب بعد</div>
+    <div id="big" class="clock">24:00:00</div>
+    <div id="units"><span>ساعة</span><span>دقيقة</span><span>ثانية</span></div>
+    <img id="cover1" src="../../public/guide/cover.jpg" alt="">
+  </div>
+
+  <div class="scene fan" id="s2">
+    <div class="head d">ماذا في <span class="t">الدليل</span>؟</div>
+    <img id="f1" src="../../public/guide/sample-calendar.jpg" alt="">
+    <img id="f2" src="../../public/guide/sample-fish.jpg" alt="">
+    <img id="f3" src="../../public/guide/sample-moon-phases.jpg" alt="">
+    <div class="stats">
+      <div class="stat" id="st1"><span class="k">44</span><span class="l">صفحة</span></div>
+      <div class="stat" id="st2"><span class="k">52</span><span class="l">نوعاً من الأسماك</span></div>
+      <div class="stat" id="st3"><span class="k">12</span><span class="l">شهراً للصيد</span></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="head d">السعر</div>
+    <div id="tag"><span class="k">2.99$</span><b>دفعة واحدة · ملف PDF</b></div>
+    <div id="nocode">بلا كود ✓</div>
+    <div id="dl">
+      <div class="row"><div class="pdf">PDF</div><div>دليل القمر والمدّ والجزر</div></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="ok" id="ok">✓ تحميل فوري بعد الدفع</div>
+    </div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="head d">بعدها <span class="r">نوقف بيعه</span><br>لنطوّره</div>
+    <img id="cover4" src="../../public/guide/cover.jpg" alt="">
+    <div id="stamp" class="d">الطبعة الأولى<br>لن تعود</div>
+    <div id="ed2">والطبعة الثانية لاحقاً</div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="head d">اضغط الرابط</div>
+    <div id="big5" class="clock">24:00:00</div>
+    <div class="sub">قبل أن يُغلق · <span class="k">2.99$</span></div>
+    <img id="cover5" src="../../public/guide/cover.jpg" alt="">
+    <div id="arrow">👇</div>
+  </div>
+
+  <div id="zone"></div>
+  <div id="mini"><span>⏰</span><span class="clock" id="miniclock">24:00:00</span></div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var back = function (x) { x = clamp(x); var c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 4.9, 15.3, 21.4, 27, 31];
+  var D = DESIGN;
+
+  // 24 h countdown ticking down in real seconds from the first frame
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  function clock(t) {
+    var s = 24 * 3600 - Math.floor(t);
+    if (t > 0 && s === 24 * 3600) s--;
+    return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+  }
+
+  function drawAt(t, rt) {
+    var last = D.length - 1, sv = [1 - seg(t, D[1] - .3, D[1])];
+    for (var n = 1; n < last - 1; n++) sv.push(vis(t, D[n], D[n + 1], .35));
+    sv.push(seg(t, D[last - 1], D[last - 1] + .5, out));
+    sv.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+
+    var c = clock(rt);
+    $('#big').textContent = c; $('#big5').textContent = c; $('#miniclock').textContent = c;
+    // the mini clock shows between the two big clocks
+    $('#mini').style.opacity = Math.min(seg(t, D[1] - .2, D[1] + .3), 1 - seg(t, D[4] - .3, D[4]));
+    $('#brandbar').style.opacity = 1;
+
+    // 1: "last call" pops at frame 0, the clock slams in, the cover rises
+    var p = back(t / .45);
+    $('#call').style.transform = 'translateX(-50%) scale(' + Math.max(.4, p) + ')';
+    $('#s1 .head').style.opacity = Math.max(.15, seg(t, 0, .3, out));
+    var b = seg(t, .1, .55, out);
+    $('#big').style.transform = 'scale(' + lerp(1.6, 1, b) + ')'; $('#big').style.opacity = Math.max(.1, b);
+    $('#big').style.color = (Math.floor(rt * 2) % 2) ? '#e11d48' : '#0b2540';
+    $('#units').style.opacity = seg(t, .5, .9);
+    var cv = seg(t, .3, 1.2, out);
+    $('#cover1').style.transform = 'translateY(' + (120 * (1 - cv)) + 'px) rotate(' + (-4 + 2 * Math.sin(t * 1.5)) + 'deg)';
+    $('#cover1').style.opacity = cv;
+
+    // 2: three sample pages fan out, then the three numbers pop one by one
+    var a2 = D[1];
+    [['#f1', 9, 230, 0], ['#f2', -9, -230, .25], ['#f3', 0, 0, .5]].forEach(function (f) {
+      var q = seg(t, a2 + .2 + f[3], a2 + .8 + f[3], out), el = $(f[0]);
+      el.style.opacity = q; el.style.transform = 'translateX(' + (f[2] * q) + 'px) rotate(' + (f[1] * q) + 'deg) scale(' + (.85 + .15 * q) + ')';
+    });
+    var span = D[2] - D[1];
+    ['#st1', '#st2', '#st3'].forEach(function (s, k) {
+      var q = seg(t, a2 + .8 + k * span * .2, a2 + 1.3 + k * span * .2, back);
+      $(s).style.opacity = clamp(q); $(s).style.transform = 'scale(' + Math.max(0, q) + ')';
+    });
+
+    // 3: price tag pops, "no code" tag, download bar fills and turns to a tick
+    var a3 = D[2], g = seg(t, a3 + .1, a3 + .6, back);
+    $('#tag').style.transform = 'scale(' + Math.max(.3, g) + ')'; $('#tag').style.opacity = clamp(g * 2);
+    var nc = seg(t, a3 + .7, a3 + 1.1, back); $('#nocode').style.opacity = clamp(nc); $('#nocode').style.transform = 'scale(' + Math.max(0, nc) + ')';
+    var dl = seg(t, a3 + 1, a3 + 1.5, out); $('#dl').style.opacity = dl; $('#dl').style.transform = 'translateY(' + (60 * (1 - dl)) + 'px)';
+    $('#prog').style.width = (100 * seg(t, a3 + 1.6, a3 + 3.4)) + '%';
+    $('#ok').style.opacity = seg(t, a3 + 3.4, a3 + 3.7);
+
+    // 4: the cover fades to grey and the stamp lands
+    var a4 = D[3], gr = seg(t, a4 + .8, a4 + 2);
+    $('#cover4').style.filter = 'grayscale(' + gr + ') brightness(' + (1 - .15 * gr) + ')';
+    $('#cover4').style.transform = 'rotate(' + (3 * Math.sin(t)) + 'deg)';
+    var st = seg(t, a4 + 1.4, a4 + 1.8, out);
+    $('#stamp').style.opacity = st; $('#stamp').style.transform = 'rotate(-8deg) scale(' + lerp(1.8, 1, st) + ')';
+    $('#ed2').style.opacity = seg(t, a4 + 2.4, a4 + 2.8);
+
+    // 5: big red clock, pulsing cover, bouncing arrow toward the link sticker
+    var a5 = D[4];
+    $('#big5').style.transform = 'scale(' + (1 + .03 * Math.sin(rt * 6)) + ')';
+    $('#cover5').style.transform = 'rotate(' + (4 * Math.sin(t * 1.5)) + 'deg)';
+    $('#arrow').style.opacity = seg(t, a5 + .4, a5 + .8); $('#arrow').style.transform = 'translateY(' + (16 * Math.abs(Math.sin(t * 4))) + 'px)';
+
+    $('#bwaves').style.transform = 'translateX(' + ((t * 50) % 810) + 'px)';
+    $('#bw2').style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)';
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]), t);
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  if (q.has('zone')) document.body.classList.add('showzone');
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

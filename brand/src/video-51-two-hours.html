@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو نصف المد في ساعتين</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800&display=block');
+  /* 1080×1920 Reel, light-blue brand. Safe area: x 90–850, y 230–1440.
+     Titles use Noto Kufi Arabic: Reem Kufi misplaces the dots in «يخبرك» and «يجري».
+     The rule of twelfths on a real day: Casablanca, full moon Tue 24 Nov 2026 (UTC+0).
+     Site model (src/lib/tides.ts, heights above LAT), run with npx node@22 (current tz data):
+     low 07:23 40 cm → high 13:37 318 cm, +277 cm in 6 h 14 min.
+     Rise per hour after low: 17, 47, 65, 68, 54, 26 cm (hours 3+4 = 133 cm, 48 %).
+     Curve below: heights every 10 min from 06:30 to 14:30. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.7), transparent 70%), linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; z-index: 3; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .t { color: #0d9488; }
+  .ttl { margin-top: 250px; font-size: 84px; line-height: 1.2; }
+  .sub { margin-top: 16px; font-size: 46px; font-weight: 700; color: #3b6b8a; }
+
+  #s1 .ttl { margin-top: 260px; font-size: 128px; line-height: 1.15; }
+  #s2 .ttl { font-size: 92px; }
+  #s2 .sub { font-size: 60px; color: #0b2540; }
+  .place { margin-top: 250px; display: flex; align-items: center; gap: 22px; font-size: 80px; }
+  .place img { width: 104px; height: 72px; border-radius: 10px; box-shadow: 0 6px 16px rgba(11,37,64,.2); }
+  #s3 .sub { margin-top: 6px; }
+
+  .card { position: absolute; left: 90px; top: 560px; width: 900px; height: 830px; border-radius: 34px; background: #fff; box-shadow: 0 20px 50px rgba(11,37,64,.15); opacity: 0; z-index: 2; }
+  .card svg { position: absolute; left: 20px; top: 30px; width: 860px; height: 770px; direction: ltr; overflow: visible; }
+  .card text { font-family: var(--font-num); font-weight: 700; }
+  .card text.ar { font-family: 'Noto Naskh Arabic', serif; direction: rtl; }
+
+  #s7 .ttl { font-size: 92px; }
+  #s7 .sub { font-size: 54px; color: #0b2540; }
+
+  .phone { margin-top: 50px; width: 600px; padding: 36px 34px 40px; border-radius: 50px; background: #fff; border: 10px solid #0b2540; box-shadow: 0 30px 60px rgba(11,37,64,.25); text-align: start; }
+  .phone .hd { display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 700; color: #3b6b8a; }
+  .phone .hd img { width: 54px; height: 38px; border-radius: 6px; }
+  .phone .row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding: 16px 26px; border-radius: 22px; background: #f0f9ff; font-size: 44px; font-weight: 700; }
+  .phone .row .k { font-weight: 800; font-size: 50px; }
+  .phone .row.lo { background: #ffe4e6; } .phone .row.lo .k { color: #e11d48; }
+  .phone .row.on { background: #0d9488; color: #fff; box-shadow: 0 10px 26px rgba(13,148,136,.45); }
+  .phone .row.on .k { font-size: 46px; }
+  .plus { margin-top: 44px; display: inline-flex; align-items: center; gap: 18px; padding: 16px 40px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 56px; font-weight: 800; }
+  .plus .k { color: #fde68a; }
+  .url { font-family: var(--font-num); font-weight: 800; font-size: 76px; color: #0d9488; direction: ltr; }
+
+  #s9 .ttl { font-size: 80px; }
+  #s9 .send { margin-top: 50px; font-size: 150px; line-height: 1; }
+  #s9 .who { margin-top: 26px; font-size: 56px; font-weight: 700; line-height: 1.35; }
+  #s9 .no { margin-top: 40px; display: inline-block; padding: 16px 50px; border-radius: 999px; background: #0b2540; color: #fde68a; font-size: 74px; font-weight: 800; }
+  #s9 .url { margin-top: 56px; }
+
+  #shore { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; opacity: 0; }
+  #clock { position: absolute; left: 50%; top: 640px; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 18px; padding: 14px 34px; border-radius: 999px;
+           background: rgba(255,255,255,.94); box-shadow: 0 12px 30px rgba(11,37,64,.18); font-size: 46px; font-weight: 700; white-space: nowrap; opacity: 0; }
+  #clock .k { font-weight: 800; font-size: 54px; }
+  #clock .lv { color: #0d9488; }
+
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+  #bwaves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 160px; pointer-events: none; z-index: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bwaves" viewBox="0 0 3240 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60c135-40 270-40 405 0s270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0v100H0z" fill="rgba(13,148,136,.10)"/>
+    <path id="bw2" d="M0 100c135-30 270-30 405 0s270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0v60H0z" fill="rgba(13,148,136,.16)"/>
+  </svg>
+
+  <!-- Shore cross-section: tide staff, sea, rocks, angler, fish (scenes 1, 2 and 7) -->
+  <svg id="shore" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".75"/><stop offset=".3" stop-color="#0d8a99" stop-opacity=".88"/><stop offset="1" stop-color="#0a4a66" stop-opacity=".96"/></linearGradient>
+      <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8794"/><stop offset="1" stop-color="#3b4652"/></linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bb83"/><stop offset="1" stop-color="#a98552"/></linearGradient>
+    </defs>
+    <!-- far breakwater with a lighthouse (the port) -->
+    <g opacity=".55"><rect x="0" y="1150" width="300" height="40" fill="#8aa0b0"/><path d="M200 1150 L208 1000 L232 1000 L240 1150 Z" fill="#f4f8f9"/><path d="M203 1100 h34 v22 h-34z M206 1040 h28 v20 h-28z" fill="#f43f5e"/><rect x="198" y="982" width="44" height="22" rx="5" fill="#fde68a"/></g>
+    <!-- tide staff in the water -->
+    <g id="staff"><rect x="452" y="1150" width="22" height="660" rx="6" fill="#f4f8f9" stroke="#0b2540" stroke-width="3"/></g>
+    <path id="seaP" fill="url(#sea)"/>
+    <g id="streaks" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"></g>
+    <g id="food"></g>
+    <g id="fishG"></g>
+    <rect x="0" y="1800" width="1080" height="120" fill="url(#sand)"/>
+    <path d="M60 1800 C80 1760 130 1740 170 1755 C200 1730 250 1745 270 1800 Z" fill="url(#rock)"/>
+    <path d="M1080 1060 L960 1050 L860 1075 L770 1100 L700 1150 L655 1240 L625 1360 L600 1470 L570 1580 L545 1700 L520 1800 L1080 1800 Z" fill="url(#rock)"/>
+    <path d="M700 1150 L770 1100 L860 1075 L960 1050 L1080 1060" fill="none" stroke="#9aa6b2" stroke-width="8" stroke-linecap="round"/>
+    <!-- angler on the rocks, rod over the water -->
+    <g id="angler" transform="translate(800 1088)">
+      <path d="M-14 0 L0 -62 L14 0" fill="none" stroke="#0b2540" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M0 -62 L0 -132" stroke="#0b2540" stroke-width="18" stroke-linecap="round"/>
+      <path d="M0 -118 L-46 -100" stroke="#0b2540" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="0" cy="-154" r="20" fill="#0b2540"/>
+      <path d="M-24 -170 h48" stroke="#0b2540" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-46 -100 L-300 -300" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path id="line" fill="none" stroke="rgba(11,37,64,.6)" stroke-width="2.5"/>
+    <g id="staffLb" direction="ltr" font-family="Inter" font-weight="800" font-size="30" fill="#0b2540" text-anchor="end"></g>
+  </svg>
+
+  <div id="clock"><span class="k" id="ck">07:23</span><span>·</span><span class="lv"><span class="k" id="cv">40</span> سم</span></div>
+
+  <div class="card" id="chart"><svg viewBox="0 0 860 770"></svg></div>
+  <div class="card" id="bars"><svg viewBox="0 0 860 770"></svg></div>
+
+  <div class="scene" id="s1"><div class="d ttl">نصف المدّ<br><span class="t">في ساعتين</span></div></div>
+  <div class="scene" id="s2"><div class="d ttl">لا أحد يخبرك</div><div class="sub">أنّهما ساعتا الصيد 🎣</div></div>
+  <div class="scene" id="s3">
+    <div class="d place"><img src="../../public/flags/ma.svg" alt="">الدار البيضاء</div>
+    <div class="sub">يوم البدر 🌕 · الثلاثاء <span class="k">24</span> نوفمبر</div>
+  </div>
+  <div class="scene" id="s4"><div class="d ttl">ساعة بعد ساعة</div><div class="sub">كم يرتفع الماء؟</div></div>
+  <div class="scene" id="s5"><div class="d ttl">ثمّ <span class="t">الثالثة والرابعة</span></div><div class="sub">هنا يجري الماء</div></div>
+  <div class="scene" id="s6"><div class="d ttl">ساعتان فقط</div><div class="sub"><span class="k">133</span> سم من <span class="k">277</span> · نحو النصف</div></div>
+  <div class="scene" id="s7"><div class="d ttl">الماء يجري بقوّة</div><div class="sub">يحمل الطعام… فيقترب السمك</div></div>
+  <div class="scene" id="s8">
+    <div class="d ttl" style="font-size:80px">افتح ميناءك</div>
+    <div class="phone">
+      <div class="hd"><img src="../../public/flags/ma.svg" alt="">الدار البيضاء · <span class="k">24</span> نوفمبر</div>
+      <div class="row lo"><span>جزر</span><span class="k">07:23</span></div>
+      <div class="row on" id="p2"><span>ساعتاك</span><span class="k">09:23 – 11:23</span></div>
+      <div class="row"><span>مدّ عالٍ</span><span class="k">13:37</span></div>
+    </div>
+    <div class="plus">الجزر <span class="k">+</span> ساعتان</div>
+    <div class="url" style="margin-top:40px">arabtides.com</div>
+  </div>
+  <div class="scene" id="s9">
+    <div class="d ttl">أرسله لصديق يصطاد</div>
+    <div class="send">📤</div>
+    <div class="who">ينتظر المدّ <span class="k">6</span> ساعات…</div>
+    <div class="no">والصيد في ساعتين</div>
+    <div class="url">arabtides.com</div>
+  </div>
+
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(parent, tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; parent.appendChild(e); return e; }
+  var fmt = function (m) { m = Math.round(m); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; })(51);
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 2.3, 6.2, 16.2, 21.7, 26.7, 31.2, 38.7, 45.2, 51.2];
+  var D = DESIGN;
+
+  // ---- real data: Casablanca, Tue 24 Nov 2026, every 10 min from 06:30 (cm above LAT)
+  var CAS = [54,49,46,43,41,40,41,42,44,47,51,55,61,67,75,83,91,100,110,120,131,142,153,165,176,188,200,211,222,233,244,254,263,272,281,288,295,301,306,311,314,316,317,318,317,315,312,308,303];
+  var T0 = 390, LOW = 443, HIGH = 817;            // 06:30, low 07:23, high 13:37 (minutes of the day)
+  var RISE = [17, 47, 65, 68, 54, 26];             // cm per hour after low water
+  var hAt = function (m) { var i = (m - T0) / 10, a = Math.max(0, Math.min(CAS.length - 1, Math.floor(i))), b = Math.min(CAS.length - 1, a + 1); return CAS[a] + (CAS[b] - CAS[a]) * (i - a); };
+
+  // ---- shore: sea level y for a height in cm
+  var lvY = function (cm) { return 1760 - 1.75 * cm; };
+  [0, 100, 200, 300].forEach(function (c) { mk($('#staff'), 'rect', { x: 452, y: lvY(c) - 3, width: 34, height: 6, fill: '#0b2540' }); mk($('#staffLb'), 'text', { x: 432, y: lvY(c) + 10 }, c); });
+  for (var c = 50; c <= 350; c += 100) mk($('#staff'), 'rect', { x: 452, y: lvY(c) - 2, width: 20, height: 4, fill: '#0b2540' });
+  var streaks = [], foods = [], fishes = [];
+  for (var i = 0; i < 14; i++) streaks.push({ el: mk($('#streaks'), 'line', {}), x: rnd() * 1300, y: rnd(), w: 50 + rnd() * 90, v: 260 + rnd() * 200 });
+  for (i = 0; i < 40; i++) foods.push({ el: mk($('#food'), 'circle', { r: 3 + rnd() * 4, fill: i % 3 ? '#fde68a' : '#bbf7d0' }), x: rnd() * 1300, y: rnd(), v: 140 + rnd() * 140, ph: rnd() * 6.3 });
+  var COLORS = [['#2dd4bf', '#14b8a6'], ['#fde68a', '#f5c94a'], ['#93c5fd', '#60a5fa'], ['#fca5a5', '#f87171'], ['#5eead4', '#0d9488']];
+  for (i = 0; i < 5; i++) {
+    var cc = COLORS[i], g = mk($('#fishG'), 'g', {}), inner = mk(g, 'g', {});
+    var tail = mk(inner, 'path', { d: 'M108 37 L146 12 L138 37 L146 62 Z', fill: cc[1] });
+    mk(inner, 'path', { d: 'M58 14 Q72 -2 88 16 Z', fill: cc[1] });
+    mk(inner, 'ellipse', { cx: 62, cy: 37, rx: 54, ry: 25, fill: cc[0] });
+    mk(inner, 'path', { d: 'M70 40 Q82 50 92 42', fill: 'none', stroke: cc[1], 'stroke-width': 4, 'stroke-linecap': 'round' });
+    mk(inner, 'circle', { cx: 28, cy: 31, r: 6.5, fill: '#0b2540' }); mk(inner, 'circle', { cx: 26, cy: 29, r: 2, fill: '#fff' });
+    fishes.push({ g: g, tail: tail, ph: rnd() * 6.3, sc: .7 + rnd() * .45, y: .25 + i * .14, d: i * .5 });
+  }
+
+  function drawShore(t, cm, current) {
+    var y = lvY(cm), d = 'M0 ' + y.toFixed(1);
+    for (var x = 0; x <= 1080; x += 30) d += ' L' + x + ' ' + (y + Math.sin(x / 70 + t * 3) * 9 + Math.sin(x / 33 - t * 4.2) * 4).toFixed(1);
+    $('#seaP').setAttribute('d', d + ' L1080 1920 L0 1920 Z');
+    // fishing line from the rod tip into the water
+    $('#line').setAttribute('d', 'M500 788 Q470 ' + ((788 + y) / 2).toFixed(0) + ' 440 ' + (y + 60).toFixed(0));
+    var depth = 1800 - y;
+    streaks.forEach(function (s) {
+      var x = ((s.x + t * s.v * current) % 1300) - 110, sy = y + 40 + s.y * (depth - 70);
+      s.el.setAttribute('x1', x); s.el.setAttribute('x2', x + s.w * (0.4 + current)); s.el.setAttribute('y1', sy); s.el.setAttribute('y2', sy);
+      s.el.style.opacity = current * .9;
+    });
+    foods.forEach(function (f) {
+      var x = ((f.x + t * f.v * current) % 1300) - 110;
+      f.el.setAttribute('cx', x); f.el.setAttribute('cy', y + 30 + f.y * (depth - 60) + Math.sin(t * 2 + f.ph) * 10);
+      f.el.style.opacity = current;
+    });
+  }
+
+  // ---- chart: the real curve of 24 Nov
+  var cs = $('#chart svg'), X = function (m) { return 60 + (m - T0) / 480 * 760; }, Y = function (cm) { return 600 - cm * 1.55; };
+  mk(cs, 'line', { x1: 60, x2: 820, y1: Y(0), y2: Y(0), stroke: 'rgba(11,37,64,.18)', 'stroke-width': 2 });
+  [[480, '08:00'], [600, '10:00'], [720, '12:00'], [840, '14:00']].forEach(function (a) {
+    mk(cs, 'line', { x1: X(a[0]), x2: X(a[0]), y1: 70, y2: Y(0), stroke: 'rgba(11,37,64,.07)', 'stroke-width': 2 });
+    mk(cs, 'text', { x: X(a[0]), y: Y(0) + 42, 'font-size': 28, 'text-anchor': 'middle', fill: '#7fa6c0' }, a[1]);
+  });
+  var cpath = ''; CAS.forEach(function (h, k) { cpath += (k ? 'L' : 'M') + X(T0 + k * 10).toFixed(1) + ' ' + Y(h).toFixed(1); });
+  var clip = mk(mk(cs, 'clipPath', { id: 'cclip' }), 'rect', { x: 0, y: 0, width: 0, height: 800 });
+  mk(cs, 'path', { d: cpath + 'L' + X(T0 + 480) + ' ' + Y(0) + ' L' + X(T0) + ' ' + Y(0) + 'Z', fill: 'rgba(45,212,191,.16)', 'clip-path': 'url(#cclip)' });
+  var curve = mk(cs, 'path', { d: cpath, fill: 'none', stroke: '#0d9488', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 });
+  var lowG = mk(cs, 'g', {}); mk(lowG, 'circle', { cx: X(LOW), cy: Y(40), r: 16, fill: '#f43f5e', stroke: '#fff', 'stroke-width': 6 });
+  mk(lowG, 'text', { x: X(LOW) + 6, y: Y(40) - 92, 'font-size': 34, 'text-anchor': 'middle', fill: '#e11d48', class: 'ar' }, 'جزر');
+  mk(lowG, 'text', { x: X(LOW) + 6, y: Y(40) - 46, 'font-size': 38, 'text-anchor': 'middle', fill: '#e11d48' }, '07:23');
+  var highG = mk(cs, 'g', {}); mk(highG, 'circle', { cx: X(HIGH), cy: Y(318), r: 16, fill: '#0d9488', stroke: '#fff', 'stroke-width': 6 });
+  mk(highG, 'text', { x: X(HIGH), y: Y(318) - 78, 'font-size': 34, 'text-anchor': 'middle', fill: '#0d9488', class: 'ar' }, 'مدّ');
+  mk(highG, 'text', { x: X(HIGH), y: Y(318) - 34, 'font-size': 38, 'text-anchor': 'middle', fill: '#0d9488' }, '13:37');
+  var hBr = mk(cs, 'g', {}); mk(hBr, 'path', { d: 'M' + X(LOW) + ' 700 V716 H' + X(HIGH) + ' V700', fill: 'none', stroke: '#0b2540', 'stroke-width': 5 });
+  mk(hBr, 'text', { x: (X(LOW) + X(HIGH)) / 2, y: 760, 'font-size': 36, 'text-anchor': 'middle', fill: '#0b2540', class: 'ar' }, '6 ساعات و14 دقيقة');
+  var vBr = mk(cs, 'g', {});
+  mk(vBr, 'line', { x1: X(LOW), x2: 812, y1: Y(40), y2: Y(40), stroke: 'rgba(225,29,72,.5)', 'stroke-width': 3, 'stroke-dasharray': '8 8' });
+  mk(vBr, 'path', { d: 'M796 ' + Y(318) + ' H812 V' + Y(40) + ' H796', fill: 'none', stroke: '#0b2540', 'stroke-width': 5 });
+  var riseT = mk(vBr, 'text', { x: 778, y: Y(179) + 20, 'font-size': 64, 'font-weight': 800, 'text-anchor': 'end', fill: '#0d9488' }, '+277');
+  mk(vBr, 'text', { x: 778, y: Y(179) + 66, 'font-size': 34, 'text-anchor': 'end', fill: '#0d9488', class: 'ar' }, 'سم');
+
+  // ---- bars: rise in each hour after low water
+  var bs = $('#bars svg'), BX = function (k) { return 110 + k * 128; }, BASE = 560, PX = 5.9;
+  mk(bs, 'line', { x1: 40, x2: 820, y1: BASE, y2: BASE, stroke: 'rgba(11,37,64,.25)', 'stroke-width': 3 });
+  var bars = RISE.map(function (v, k) {
+    var r = mk(bs, 'rect', { x: BX(k) - 48, width: 96, rx: 14, y: BASE, height: 0, fill: '#9fc3da' });
+    var n = mk(bs, 'text', { x: BX(k), y: BASE - 20, 'font-size': 46, 'font-weight': 800, 'text-anchor': 'middle', fill: '#0b2540' }, '');
+    mk(bs, 'text', { x: BX(k), y: BASE + 50, 'font-size': 40, 'font-weight': 800, 'text-anchor': 'middle', fill: '#0b2540' }, k + 1);
+    mk(bs, 'text', { x: BX(k), y: BASE + 88, 'font-size': 24, 'text-anchor': 'middle', fill: '#7fa6c0' }, fmt(LOW + k * 60));
+    return { r: r, n: n, v: v };
+  });
+  mk(bs, 'text', { x: 430, y: BASE + 150, 'font-size': 36, 'text-anchor': 'middle', fill: '#3b6b8a', class: 'ar' }, 'الساعة بعد الجزر · الارتفاع بالسنتيمتر');
+  var br2 = mk(bs, 'g', {}), topY = BASE - 68 * PX - 70;
+  mk(br2, 'path', { d: 'M' + (BX(2) - 48) + ' ' + (topY + 16) + ' V' + topY + ' H' + (BX(3) + 48) + ' V' + (topY + 16), fill: 'none', stroke: '#0b2540', 'stroke-width': 5 });
+  mk(br2, 'text', { x: (BX(2) + BX(3)) / 2, y: topY - 18, 'font-size': 46, 'font-weight': 800, 'text-anchor': 'middle', fill: '#0d9488' }, '133');
+
+  function setBar(b, p, hot) {
+    var h = b.v * PX * p; b.r.setAttribute('y', BASE - h); b.r.setAttribute('height', h);
+    b.n.setAttribute('y', BASE - h - 18); b.n.textContent = p > 0 ? Math.round(b.v * p) : '';
+    b.r.setAttribute('fill', hot ? '#0d9488' : '#9fc3da');
+    b.r.style.filter = hot ? 'drop-shadow(0 0 18px rgba(45,212,191,.75))' : 'none';
+  }
+
+  function drawAt(t) {
+    var last = D.length - 1, sv = [1 - seg(t, D[1] - .3, D[1])];
+    for (var n = 1; n < last - 1; n++) sv.push(vis(t, D[n], D[n + 1], .35));
+    sv.push(seg(t, D[last - 1], D[last - 1] + .5, out));
+    sv.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+    // 1: the hook pops in at frame 1, second line a beat later
+    var h1 = seg(t, 0, .35, out), h2 = seg(t, .25, .6, out);
+    $('#s1 .ttl').style.transform = 'scale(' + (1.12 - .12 * h1) + ')';
+    $('#s1 .ttl .t').style.opacity = h2; $('#s1 .ttl .t').style.display = 'inline-block'; $('#s1 .ttl .t').style.transform = 'translateY(' + (30 * (1 - h2)) + 'px)';
+
+    // shore in scenes 1–2 (the real rise played fast: slow, fast, slow) and 7 (strong current)
+    var shoreO = Math.max(1 - seg(t, D[2] - .4, D[2]), vis(t, D[6], D[7], .45));
+    $('#shore').style.opacity = shoreO;
+    var inS7 = t > D[5] + 1, cm, cur;
+    if (!inS7) { var m = LOW + (HIGH - LOW) * clamp((t - .2) / (D[2] - .8)); cm = hAt(m); cur = Math.sin(Math.PI * clamp((m - LOW) / (HIGH - LOW))) * .9; $('#ck').textContent = fmt(m); $('#cv').textContent = Math.round(cm); }
+    else { var m7 = 623 + 60 * clamp((t - D[6]) / (D[7] - D[6])); cm = hAt(m7); cur = 1; $('#ck').textContent = fmt(m7); $('#cv').textContent = Math.round(cm); }
+    $('#clock').style.opacity = shoreO;
+    drawShore(t, cm, cur);
+    fishes.forEach(function (f, k) {
+      var lv = lvY(cm), y = lv + 70 + f.y * Math.max(0, 1760 - lv - 70), x, o;
+      if (inS7) { var p = out((t - D[6] - .6 - f.d * .6) / 3.2); x = -180 + p * (300 + [0, 120, 40, 200, 90][k]) + Math.sin(t * 1.3 + f.ph) * 14; y = lv + 90 + [.15, .55, .35, .75, .95][k] * Math.max(0, 1700 - lv - 90); o = 1; }
+      else { x = -200 + ((t * 40 + k * 260) % 700); o = .55 * clamp((1800 - lv - 150) / 250); }
+      f.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + (y + Math.sin(t * 2.2 + f.ph) * 8).toFixed(1) + ') scale(' + (-f.sc) + ' ' + f.sc + ')');
+      f.g.style.opacity = o;
+      f.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * (inS7 ? 9 : 5) + f.ph) * 14) + ' 108 37)');
+    });
+
+    // 3: chart
+    $('#chart').style.opacity = vis(t, D[2] + 1.2, D[3], .45);
+    var cp = seg(t, D[2] + 1.8, D[2] + 5.2);
+    curve.setAttribute('stroke-dashoffset', 1 - cp); clip.setAttribute('width', 60 + cp * 800);
+    lowG.style.opacity = seg(t, D[2] + 2.2, D[2] + 2.6); highG.style.opacity = seg(t, D[2] + 5, D[2] + 5.4);
+    hBr.style.opacity = seg(t, D[2] + 5.6, D[2] + 6.1);
+    var vb = seg(t, D[2] + 6.8, D[2] + 7.3); vBr.style.opacity = vb; riseT.textContent = '+' + Math.round(277 * seg(t, D[2] + 6.8, D[2] + 8.2, out));
+
+    // 4–6: bars
+    $('#bars').style.opacity = Math.min(seg(t, D[3], D[3] + .45, out), 1 - seg(t, D[6] - .35, D[6]));
+    setBar(bars[0], seg(t, D[3] + .9, D[3] + 1.9, out), false);
+    setBar(bars[1], seg(t, D[3] + 2.6, D[3] + 3.6, out), false);
+    var hot = t > D[4] + .5;
+    setBar(bars[2], seg(t, D[4] + .7, D[4] + 1.7, out), hot);
+    setBar(bars[3], seg(t, D[4] + 2.1, D[4] + 3.1, out), hot);
+    setBar(bars[4], seg(t, D[4] + 3.4, D[4] + 4.1, out), false);
+    setBar(bars[5], seg(t, D[4] + 3.7, D[4] + 4.4, out), false);
+    br2.style.opacity = seg(t, D[5] + .4, D[5] + .9);
+
+    // 8: phone
+    var a8 = D[7];
+    document.querySelectorAll('#s8 .row').forEach(function (el, k) { var a = a8 + .5 + [0, 2.2, 1][k]; show(el, seg(t, a, a + .35), 20 * (1 - seg(t, a, a + .4, out))); });
+    var pl = seg(t, a8 + 1.6, a8 + 2, out); $('#s8 .plus').style.opacity = pl; $('#s8 .plus').style.transform = 'scale(' + (1.25 - .25 * pl) + ')';
+    $('#p2').style.transform += ' scale(' + (1 + .03 * Math.sin(t * 6) * seg(t, a8 + 2.7, a8 + 3)) + ')';
+    show($('#s8 .url'), seg(t, a8 + 3.4, a8 + 3.8), 0);
+
+    // 9: end
+    var a9 = D[8], sb = seg(t, a9 + .3, a9 + .7, out);
+    $('#s9 .send').style.opacity = sb; $('#s9 .send').style.transform = 'translate(' + (-14 * Math.sin(t * 4)) + 'px,' + (-8 * Math.abs(Math.sin(t * 4))) + 'px) scale(' + (.5 + .5 * sb) + ')';
+    show($('#s9 .who'), seg(t, a9 + 1.2, a9 + 1.6), 0);
+    var nn = seg(t, a9 + 2.4, a9 + 2.8, out); $('#s9 .no').style.opacity = nn; $('#s9 .no').style.transform = 'scale(' + (1.3 - .3 * nn) + ')';
+    show($('#s9 .url'), seg(t, a9 + 3.2, a9 + 3.6), 0);
+
+    $('#bwaves').style.transform = 'translateX(' + ((t * 50) % 810) + 'px)';
+    $('#bw2').style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)';
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

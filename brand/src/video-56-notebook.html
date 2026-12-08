@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Video 56: The grandfather's notebook</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* Story Reel (a symbolic tale, not the user's own life): a grandfather writes every tide of the coming year in a notebook.
+     Footage reused from video 54 (Wikimedia Commons, credited on screen). Last scene: a real page of the 2027 calendar (Dubai, January). */
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Aref+Ruqaa:wght@400;700&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #01040b; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b1a2a; perspective: 1600px; }
+  #ft { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 1; }
+  #desk { position: absolute; inset: 0; z-index: 1; opacity: 0;
+          background: radial-gradient(ellipse 70% 55% at 50% 45%, #5a3d24 0%, #3a2616 55%, #1c120a 100%); }
+  .book { position: absolute; left: 90px; top: 380px; width: 900px; height: 1000px; z-index: 2; opacity: 0; transform-origin: 50% 60%;
+          border-radius: 10px 22px 22px 10px; box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 14px 0 30px rgba(0,0,0,.18);
+          background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 79px, rgba(70,110,160,.28) 79px 81px), linear-gradient(160deg, #f7eedb, #efe2c4 60%, #e6d5b1); }
+  .book::before { content: ''; position: absolute; top: 0; bottom: 0; right: 110px; width: 3px; background: rgba(200,60,60,.45); }
+  .book .hd { position: absolute; right: 140px; top: 40px; font-family: 'Aref Ruqaa'; font-weight: 700; font-size: 92px; color: #1d2b4a; }
+  .row { position: absolute; right: 140px; font-family: 'Aref Ruqaa'; font-weight: 700; font-size: 62px; color: #23314f; white-space: nowrap; clip-path: inset(0 0 0 100%); }
+  .row.blue { color: #1f4fbf; }
+  .book svg { position: absolute; inset: 0; width: 900px; height: 1000px; overflow: visible; }
+  #cover { background: linear-gradient(160deg, #6b3b22, #4a2614 70%, #3a1d0f); }
+  #cover .hd { color: #f3d9a4; right: 0; left: 0; text-align: center; top: 380px; font-size: 120px; }
+  #cover::before { display: none; }
+  #phone { position: absolute; left: 290px; top: 470px; width: 500px; height: 960px; z-index: 3; opacity: 0; border-radius: 70px; background: #0d0f14;
+           box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 0 0 6px #2b2f38; }
+  #screen { position: absolute; inset: 18px; border-radius: 54px; overflow: hidden; background: linear-gradient(180deg, #e8f6fd, #bfe6fa); }
+  #screen .bat { position: absolute; top: 26px; left: 34px; font-family: var(--font-num); font-weight: 800; font-size: 30px; color: #0b2540; direction: ltr; }
+  #screen .app { position: absolute; left: 30px; right: 30px; top: 120px; padding: 30px; border-radius: 30px; background: #fff; box-shadow: 0 10px 30px rgba(11,37,64,.15); text-align: center; }
+  #screen .app .a1 { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 44px; color: #0b2540; }
+  #screen .app svg { width: 380px; height: 200px; margin-top: 16px; }
+  #off { position: absolute; inset: 0; background: #000; opacity: 0; display: flex; align-items: center; justify-content: center; }
+  #off svg { width: 160px; }
+  #site { position: absolute; left: 175px; top: 440px; width: 560px; height: 1150px; z-index: 3; opacity: 0; border-radius: 58px; background: #0d0f14;
+          box-shadow: 0 40px 90px rgba(0,0,0,.6), inset 0 0 0 5px #2b2f38; }
+  #ssh { position: absolute; inset: 20px; border-radius: 44px; background: #0e2f4d url(../video/video-56-notebook/site-calendar.png) 0 0 / 520px auto no-repeat; }
+  #ring { position: absolute; left: 61px; top: 855px; width: 426px; height: 66px; border-radius: 20px; border: 7px solid #fde68a;
+          box-shadow: 0 0 0 6px rgba(253,230,138,.35), 0 0 40px rgba(253,230,138,.8); opacity: 0; }
+  #vig { position: absolute; inset: 0; z-index: 4; pointer-events: none;
+         background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%),
+                     linear-gradient(to bottom, rgba(1,6,16,.6) 0, rgba(1,6,16,0) 330px, rgba(1,6,16,0) 1150px, rgba(1,6,16,.8) 1560px, rgba(1,6,16,.92) 1920px); }
+  #grain { position: absolute; inset: -64px; z-index: 5; pointer-events: none; opacity: .08; mix-blend-mode: overlay; }
+  #flash { position: absolute; inset: 0; z-index: 9; background: #fff; opacity: 0; pointer-events: none; }
+  #page { position: absolute; left: 140px; top: 330px; width: 800px; height: 1131px; z-index: 2; opacity: 0; border-radius: 12px; overflow: hidden;
+          box-shadow: 0 40px 90px rgba(0,0,0,.6); background: #fff; }
+  #page img { width: 800px; height: 1131px; display: block; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .el { position: absolute; z-index: 6; opacity: 0; will-change: transform, opacity; }
+  .safe { left: 60px; width: 790px; text-align: center; }
+  .t-xl { font-size: 92px; line-height: 1.18; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.7); }
+  .t-l { font-size: 70px; line-height: 1.22; color: #fff; text-shadow: 0 6px 26px rgba(0,0,0,.7); }
+  .sand { color: #fde68a; } .lagoon { color: #2dd4bf; } .coral { color: #fb7185; }
+  .box { display: inline-block; padding: 12px 40px 20px; border-radius: 32px; background: rgba(2,10,22,.62); }
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 12px 34px; border-radius: 999px; font-size: 46px; font-weight: 700;
+          background: rgba(255,255,255,.95); color: #0b2540; box-shadow: 0 12px 34px rgba(0,0,0,.4); white-space: nowrap; }
+  .pill .t { color: #0d9488; }
+  .bubble { display: inline-block; padding: 22px 36px; border-radius: 34px 34px 6px 34px; background: #fff; color: #0b2540; font-size: 50px; box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+  .clock { display: inline-flex; align-items: center; gap: 16px; padding: 14px 34px; border-radius: 999px; background: rgba(2,10,22,.85); border: 3px solid #fb7185; color: #fff; font-size: 58px; }
+  #sub { position: absolute; left: 60px; width: 790px; top: 1300px; z-index: 8; text-align: center; opacity: 0; }
+  #sub span.s { display: inline-block; font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.45; padding: 8px 26px;
+                border-radius: 20px; background: rgba(2,10,22,.66); color: #fff; }
+  #sub .k { color: #fde68a; font-weight: 800; }
+  .credit { position: absolute; left: 40px; top: 1452px; z-index: 9; direction: ltr; font-family: var(--font-num); font-size: 22px; font-weight: 600;
+            color: rgba(255,255,255,.75); text-shadow: 0 1px 4px rgba(0,0,0,.9); white-space: nowrap; opacity: 0; }
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(0,0,0,.35);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="ft" width="1080" height="1920"></canvas>
+  <div id="desk"></div>
+  <div class="book" id="cover"><div class="hd">دفتر السنة</div></div>
+  <div class="book" id="nb">
+    <div class="hd">يناير</div>
+    <div class="row" id="r1" style="top:230px">٣ — محاق ● الماء يعود ٥:١٠</div>
+    <div class="row" id="r2" style="top:390px">١٠ — الماء يعود ١١:٢٠</div>
+    <div class="row" id="r3" style="top:550px">١٨ — بدر ○ الماء يعود ٤:٤٠</div>
+    <div class="row" id="r4" style="top:710px">٢٥ — الماء يعود ١٠:٠٥</div>
+    <svg viewBox="0 0 900 1000">
+      <ellipse id="c1" cx="430" cy="270" rx="420" ry="78" fill="none" stroke="#d1322f" stroke-width="7" stroke-linecap="round" transform="rotate(-2 430 270)"/>
+      <ellipse id="c3" cx="430" cy="590" rx="420" ry="78" fill="none" stroke="#d1322f" stroke-width="7" stroke-linecap="round" transform="rotate(1.5 430 590)"/>
+    </svg>
+  </div>
+  <div class="book" id="nb2">
+    <div class="hd" style="color:#1f4fbf">دفتري أنا</div>
+    <div class="row blue" id="g1" style="top:300px">اكتب لي دفتراً مثله يا جدّي</div>
+  </div>
+  <div id="page"><img src="../video/video-50-calendar-tease/pages/p5.png"></div>
+  <div id="phone"><div id="screen">
+    <div class="bat" id="bat">100%</div>
+    <div class="app"><div class="a1">المدّ اليوم</div>
+      <svg viewBox="0 0 380 200"><path d="M0 150 C60 150 80 40 140 40 S220 160 280 160 S340 60 380 60" fill="none" stroke="#0d9488" stroke-width="10" stroke-linecap="round"/></svg>
+    </div>
+    <div id="off"><svg viewBox="0 0 64 32"><rect x="2" y="4" width="52" height="24" rx="5" fill="none" stroke="#fb7185" stroke-width="3"/><rect x="56" y="11" width="5" height="10" rx="2" fill="#fb7185"/><rect x="6" y="8" width="5" height="16" rx="2" fill="#fb7185"/></svg></div>
+  </div></div>
+  <div id="site"><div id="ssh"></div><div id="ring"></div></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="flash"></div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+  <div id="sub"></div>
+  <div id="credit" class="credit"></div>
+</div>
+<script>
+(function () {
+  // Scene starts (s), sized by the voiceover (eleven_v3 + ar, x1.15, FIRST_LEAD 0.15)
+  var DESIGN = [0, 4.3, 10.18, 15.643, 19.719, 24.218, 29.548, 36.549, 42.285, 46.848, 54.448, 61.958];
+  var VOICE = [3.7, 5.08, 4.66, 3.28, 3.7, 4.53, 6.2, 4.94, 3.76, 6.55, 5.01];
+  var LEAD = VOICE.map(function (_, i) { return i === 0 ? 0.15 : i === VOICE.length - 1 ? 0.45 : 0.35; });
+  var SUBS = [
+    null,
+    ['هاتفك لا يستطيع قول هذا.', 'كلّ يناير،', 'كان الجدّ يفتح دفتراً جديداً.'],
+    ['يكتب فيه السنة كلّها:', 'البدر، والمحاق،', 'ومتى يعود الماء.'],
+    ['ويرسم دائرة حمراء', 'حول الأيّام الجيّدة.'],
+    ['وكان حفيده يضحك:', 'يا جدّي، كلّ هذا في الهاتف.'],
+    ['وفي مساء على الصخور،', 'والسمك يأكل…', 'انطفأ الهاتف.'],
+    ['فتح الجدّ دفتره:', 'المدّ العالي في <span class="k">4:40</span>.', 'والساعة <span class="k">4:00</span>.'],
+    ['قال: نرجع الآن.', 'وبعد <span class="k">20</span> دقيقة،', 'غمر الماء الطريق.'],
+    ['يومها لم يضحك الحفيد.', 'قال: اكتب لي دفتراً مثله.'],
+    ['ذلك الدفتر، صنعناه لميناءك:', 'تقويم <span class="k">2027</span>.', 'والرابط في البايو.'],
+    ['وأرسل القصّة لمن يثق بهاتفه…', 'لا بأربعين سنة من البحر.']
+  ];
+  var W = 1080, H = 1920, $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  var eio = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  var seed = 5; var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  var stage = $('#stage'), all = [];
+  function E(html, cls, css) { var e = document.createElement('div'); e.className = 'el ' + (cls || ''); e.innerHTML = html; if (css) e.style.cssText += css; stage.appendChild(e); all.push(e); return e; }
+  function pop(e, lt, a, b, base) {
+    base = base || ''; var i = eout((lt - a) / 0.45), o = b === undefined ? 1 : 1 - sm(b, b + 0.3, lt);
+    e.style.opacity = lt < a ? 0 : i * o;
+    e.style.transform = base + ' translateY(' + ((1 - i) * 36) + 'px) scale(' + (0.92 + 0.08 * back((lt - a) / 0.5)) + ')';
+  }
+  var h1 = E('<div class="d t-xl box" style="white-space:nowrap;font-size:68px"><span class="k">40</span> سنة على الصخور</div>', 'safe', 'top:300px;');
+  var h2 = E('<span class="pill d">ولم يحاصره <span class="t">المدّ</span> مرّة</span>', 'safe', 'top:500px;');
+  var s1 = E('<div class="d t-l">هاتفك <span class="coral">لا يستطيع</span> قول هذا</div>', 'safe', 'top:260px;');
+  var s4 = E('<span class="bubble d">يا جدّي، كلّ هذا في الهاتف 😄</span>', 'safe', 'top:270px;');
+  var s5 = E('<div class="d t-l">والسمك <span class="lagoon">يأكل</span>…</div>', 'safe', 'top:260px;');
+  var s5b = E('<span class="clock d">انطفأ الهاتف</span>', 'safe', 'top:1150px;');
+  var s6 = E('<span class="clock d">الساعة الآن <span class="k">4:00</span></span>', 'safe', 'top:1170px;');
+  var s7 = E('<div class="d t-l box">بعد <span class="k sand">20</span> دقيقة…</div>', 'safe', 'top:260px;');
+  var s7b = E('<span class="pill d">نرجع <span class="t">الآن</span></span>', 'safe', 'top:430px;');
+  var s9 = E('<div class="d t-l" style="font-size:60px">دفتر الجدّ… <span class="sand">لميناءك</span></div>', 'safe', 'top:225px;');
+  var s9b = E('<span class="pill d">تقويم <span class="k">2027</span> · <span class="t">قائمة الانتظار مفتوحة</span></span>', 'safe', 'top:1180px;');
+  var s9c = E('<span class="pill d" style="font-size:54px;padding:16px 40px"><span class="t k">arabtides.com/calendar</span></span>', 'safe', 'top:232px;');
+  var s9d = E('<span class="pill d" style="background:#fde68a;font-size:42px">الرابط في البايو ☝</span>', 'safe', 'top:345px;');
+  var s10 = E('<div class="d t-l box">أرسلها لمن يثق<br>بهاتفه فقط 📤</div>', 'safe', 'top:300px;');
+  var s10b = E('<span class="pill d">لا بـ<span class="k">40</span> سنة من <span class="t">البحر</span></span>', 'safe', 'top:620px;');
+
+  var subEl = $('#sub'), REAL = DESIGN.slice();
+  function subAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var ch = SUBS[i]; if (!ch) { subEl.style.opacity = 0; return; }
+    var s0 = REAL[i] + LEAD[i], dur = VOICE[i], len = ch.map(function (c) { return c.replace(/<[^>]+>/g, '').length; });
+    var tot = len.reduce(function (a, b) { return a + b; }, 0), x = (t - s0) / dur * tot, acc = 0, k;
+    for (k = 0; k < ch.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    subEl.innerHTML = '<span class="s">' + ch[k] + '</span>';
+    subEl.style.opacity = (t >= s0 - 0.05 && t <= s0 + dur + 0.3) ? 1 : 0;
+  }
+  (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d'), im = g.createImageData(256, 256);
+    for (var i = 0; i < im.data.length; i += 4) { var v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); $('#grain').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  })();
+
+  // footage (video 54's frames)
+  var CLIPS = { rising: 240, flood: 240, waves: 270 }, CR = {
+    waves: 'Footage: Joe Mabel, CC BY-SA 4.0, via Wikimedia Commons', flood: 'Footage: Gregory Keenan, CC BY 3.0, via Wikimedia Commons',
+    rising: 'Footage: Judson McCranie, CC BY-SA 4.0, via Wikimedia Commons' };
+  var ft = $('#ft'), fx = ft.getContext('2d'), img = new Image(), lastSrc = '', credit = '';
+  function foot(clip, p, opt) {
+    opt = opt || {}; credit = CR[clip];
+    var n = CLIPS[clip], i = 1 + Math.min(n - 1, Math.floor(clamp(p) * (n - 1) + .5));
+    var src = '../video/video-54-supermoon/footage/frames/' + clip + '/f' + String(i).padStart(3, '0') + '.jpg';
+    var go = function () { fx.save(); fx.clearRect(0, 0, W, H); fx.filter = opt.filter || 'contrast(1.08) saturate(.9) brightness(.85)';
+      var z = opt.zoom || 1.03; fx.drawImage(img, (W - W * z) / 2, (H - H * z) / 2, W * z, H * z); fx.filter = 'none';
+      fx.globalCompositeOperation = 'soft-light'; fx.fillStyle = opt.tint || 'rgba(255,150,60,.25)'; fx.fillRect(0, 0, W, H); fx.restore(); };
+    $('#ft').style.opacity = 1;
+    if (src === lastSrc) { go(); return Promise.resolve(); }
+    lastSrc = src; return new Promise(function (res) { img.onload = function () { go(); res(); }; img.onerror = res; img.src = src; });
+  }
+  function book(id, o, rx, ry, z, dy) { var e = $(id); e.style.opacity = o; e.style.transform = 'translateY(' + (dy || 0) + 'px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(' + z + ')'; }
+  function write(id, lt, a, d) { var q = clamp((lt - a) / d); $(id).style.clipPath = 'inset(0 0 0 ' + ((1 - q) * 100) + '%)'; }
+  function circle(id, lt, a) { var c = $(id), L = c.getTotalLength(); c.style.strokeDasharray = L; c.style.strokeDashoffset = L * (1 - eout(sm(a, a + 0.8, lt))); }
+  function desk(o) { $('#desk').style.opacity = o; }
+
+  var S = [];
+  S[0] = function (lt, L, p) { // hook over waves on rocks
+    h1.style.opacity = 1; h1.style.transform = 'scale(' + (0.85 + 0.15 * back(lt / 0.4)) + ')'; pop(h2, lt, 1.0);
+    return foot('waves', lt / 9, { zoom: 1.05 + 0.03 * p });
+  };
+  S[1] = function (lt, L, p) { // your phone can't; the notebook cover opens
+    desk(1); pop(s1, lt, 0.1, 2.2);
+    var o = sm(0.3, 0.8, lt); book('#cover', o * (1 - sm(L - 1.2, L - 0.8, lt)), lerp(25, 12, eio(p)), lerp(-14, -4, eio(p)), 0.9, 0);
+    book('#nb', sm(L - 1.2, L - 0.8, lt), 12, -4, 0.9, 0);
+    ['#r1', '#r2', '#r3', '#r4'].forEach(function (r) { $(r).style.clipPath = 'inset(0 0 0 100%)'; }); circle('#c1', -9, 0); circle('#c3', -9, 0);
+  };
+  S[2] = function (lt, L, p) { // he writes the year
+    desk(1); book('#nb', 1, lerp(12, 8, p), lerp(-4, 2, p), lerp(0.9, 0.95, p), 0);
+    write('#r1', lt, 0.2, 1.0); write('#r2', lt, 1.3, 0.9); write('#r3', lt, 2.3, 1.0); write('#r4', lt, 3.4, 0.9); circle('#c1', -9, 0); circle('#c3', -9, 0);
+  };
+  S[3] = function (lt, L, p) { // red circles
+    desk(1); book('#nb', 1, 8, 2, lerp(0.95, 0.98, p), 0);
+    ['#r1', '#r2', '#r3', '#r4'].forEach(function (r) { $(r).style.clipPath = 'inset(0 0 0 0)'; });
+    circle('#c1', lt, 0.4); circle('#c3', lt, 1.3);
+  };
+  S[4] = function (lt, L, p) { // the grandson laughs, phone
+    desk(1); var ph = $('#phone'); ph.style.opacity = sm(0, 0.3, lt); ph.style.transform = 'rotate(' + lerp(-8, -3, p) + 'deg) translateY(' + lerp(60, 0, eout(p)) + 'px)';
+    $('#bat').textContent = '100%'; $('#off').style.opacity = 0; pop(s4, lt, 0.4);
+  };
+  S[5] = function (lt, L, p) { // evening on the rocks, the phone dies
+    var pr = foot('waves', 0.35 + lt / 12, { tint: 'rgba(255,120,40,.35)', filter: 'contrast(1.1) brightness(.75) saturate(.9)' });
+    pop(s5, lt, 0.2);
+    var ph = $('#phone'); ph.style.opacity = sm(1.0, 1.3, lt); ph.style.transform = 'rotate(-6deg) scale(.8) translateY(200px)';
+    var b = lt < 1.6 ? 3 : lt < 2.4 ? 1 : 0; $('#bat').textContent = b + '%'; $('#bat').style.color = '#e11d48';
+    $('#off').style.opacity = sm(2.5, 2.8, lt); pop(s5b, lt, 2.9);
+    return pr;
+  };
+  S[6] = function (lt, L, p) { // the notebook: high water 4:40, it is 4:00
+    desk(1); book('#nb', 1, 6, 0, lerp(1.0, 1.55, eio(sm(0.2, 2.2, lt))), lerp(0, -170, eio(sm(0.2, 2.2, lt))));
+    ['#r1', '#r2', '#r3', '#r4'].forEach(function (r) { $(r).style.clipPath = 'inset(0 0 0 0)'; }); circle('#c1', 99, 0); circle('#c3', 99, 0);
+    pop(s6, lt, 3.0);
+  };
+  S[7] = function (lt, L, p) { // twenty minutes later
+    pop(s7b, lt, 0.1, 1.6); pop(s7, lt, 1.6);
+    return foot('flood', lt < 1.6 ? 0 : (lt - 1.6) / (L - 1.6), { tint: 'rgba(10,60,110,.4)', filter: 'contrast(1.15) brightness(' + lerp(.85, .72, p) + ')' });
+  };
+  S[8] = function (lt, L, p) { // the grandson asks
+    desk(1); book('#nb2', sm(0, 0.3, lt), lerp(14, 8, p), lerp(6, 0, p), 0.92, 0); write('#g1', lt, 0.6, 2.2);
+  };
+  S[9] = function (lt, L, p) { // the notebook becomes the calendar page
+    desk(1); var m = sm(0.5, 1.4, lt);
+    book('#nb', 1 - m, 8, 0, 0.92, 0); ['#r1', '#r2', '#r3', '#r4'].forEach(function (r) { $(r).style.clipPath = 'inset(0 0 0 0)'; }); circle('#c1', 99, 0); circle('#c3', 99, 0);
+    var pg = $('#page'); pg.style.opacity = m; pg.style.transform = 'rotateX(' + lerp(16, 6, eio(p)) + 'deg) rotateY(' + lerp(-10, 3, eio(p)) + 'deg) scale(' + lerp(0.85, 0.95, eio(p)) + ')';
+    // then the real /calendar page in a phone, its sign-up button ringed, and the URL big
+    var m2 = sm(2.6, 3.1, lt);
+    pg.style.opacity = m * (1 - m2);
+    pop(s9, lt, 0.9, 2.6); pop(s9b, lt, 1.6, 2.6);
+    var st = $('#site'); st.style.opacity = m2;
+    st.style.transform = 'translateY(' + lerp(260, 0, eout(sm(2.6, 3.4, lt))) + 'px) rotateX(' + lerp(14, 4, eio(sm(2.6, 4, lt))) + 'deg) rotateY(' + lerp(-12, -4, eio(sm(2.6, L, lt))) + 'deg)';
+    var sc = lerp(0, 330, eio(sm(3.4, 4.3, lt))); $('#ssh').style.backgroundPositionY = (-sc) + 'px';
+    var rp = Math.max(0, lt - 4.3) % 1.2, ring = $('#ring'); ring.style.opacity = lt < 4.3 ? 0 : 1 - clamp(rp / 1.2) * 0.6;
+    ring.style.transform = 'translateY(' + (-sc) + 'px) scale(' + (1 + 0.08 * clamp(rp / 1.2)) + ')';
+    pop(s9c, lt, 3.0); pop(s9d, lt, 4.6);
+  };
+  S[10] = function (lt, L, p) { // share, loop to forty years
+    pop(s10, lt, 0.2); pop(s10b, lt, 2.4);
+    return foot('rising', p, { tint: 'rgba(255,150,60,.3)', filter: 'contrast(1.08) brightness(.7)' });
+  };
+
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], p = clamp(lt / L);
+    all.forEach(function (e) { e.style.opacity = 0; });
+    ['#cover', '#nb', '#nb2', '#page', '#phone', '#site'].forEach(function (s) { $(s).style.opacity = 0; });
+    desk(0); $('#ft').style.opacity = 0; credit = '';
+    $('#flash').style.opacity = lt < 0.25 && i > 0 ? 0.6 * (1 - lt / 0.25) : 0;
+    var r = S[i](lt, L, p);
+    $('#credit').textContent = credit; $('#credit').style.opacity = credit && i !== 9 ? 1 : 0;
+    subAt(t);
+    $('#grain').style.backgroundPosition = Math.floor(rnd() * 256) + 'px ' + Math.floor(rnd() * 256) + 'px';
+    return r && r.then ? r : Promise.resolve();
+  }
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  window.renderAt = function (t) { seed = 1 + Math.floor(t * 30) * 7919 % 2147483646; return drawAt(t); };
+  var q = new URLSearchParams(location.search);
+  window.addEventListener('load', function () { window.renderAt(q.has('t') ? +q.get('t') : 0); });
+})();
+</script>
+</body>
+</html>

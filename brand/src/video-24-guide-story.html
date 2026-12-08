@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو قصة الشيخ والدليل</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 Reel. Frames are rendered by calling window.renderAt(seconds).
+     Reels safe area: keep text inside x 90–930, y 230–1480. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff;
+    background: linear-gradient(180deg, #050f1f 0%, #0b2540 40%, #134a66 62%, #1f5f72 72%); }
+  #dawn { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, #1e3a5f 0%, #5b6f9a 30%, #e9a46b 58%, #f6c98a 68%); }
+  #night { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 30%, #12345a 0%, #06162a 70%); }
+  .scene { position: absolute; inset: 0; padding: 0 100px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  /* left/top 0: in RTL an unanchored absolute box starts at the right edge */
+  .fish, .star { left: 0; top: 0; }
+  .fish { position: absolute; width: 150px; height: 75px; margin: -37px 0 0 -75px; will-change: transform; }
+  .star { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+  #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .h1 { text-shadow: 0 4px 24px rgba(6, 22, 42, .75); }
+  .say { margin-top: 260px; font-size: 76px; line-height: 1.35; }
+  .sub { margin-top: 22px; font-size: 50px; color: #cbd5e1; font-weight: 700; }
+
+  #s1 .say { font-size: 92px; }
+  #cal { margin-top: 36px; display: grid; grid-template-columns: repeat(7, 96px); gap: 12px; direction: rtl; }
+  #cal div { height: 82px; border-radius: 14px; background: rgba(255, 255, 255, .1); position: relative; font-family: var(--font-num); font-size: 30px; font-weight: 700; color: #cbd5e1; padding-top: 6px; }
+  #cal div b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; color: #f43f5e; opacity: 0; }
+  #s4 .bubble { margin-top: 40px; display: inline-block; padding: 26px 46px; border-radius: 40px; background: #f4f8f9; color: #0b2540; font-size: 66px; font-weight: 700; position: relative; }
+  #s4 .bubble::after { content: ''; position: absolute; bottom: -34px; left: 50%; border: 20px solid transparent; border-top: 22px solid #f4f8f9; margin-left: -20px; }
+  #phases { margin-top: 40px; display: flex; gap: 16px; direction: ltr; font-size: 74px; }
+  #phases span { position: relative; padding: 6px; border-radius: 50%; }
+  #phases span.on { box-shadow: 0 0 0 5px var(--lagoon); }
+  #s5 .tag { margin-top: 26px; display: inline-block; padding: 8px 34px; border-radius: 999px; background: rgba(45, 212, 191, .2); border: 2px solid var(--lagoon); font-size: 52px; font-weight: 700; color: var(--lagoon); }
+  #s6 .card { margin-top: 34px; width: 820px; padding: 18px 26px 10px; border-radius: 28px; background: rgba(6, 22, 42, .72); border: 2px solid rgba(45, 212, 191, .4); }
+  #tiles { margin-top: 40px; display: flex; gap: 22px; }
+  #tiles div { width: 250px; padding: 26px 10px; border-radius: 28px; background: rgba(6, 22, 42, .6); border: 2px solid rgba(255, 255, 255, .15); font-size: 46px; font-weight: 700; }
+  #tiles div i { display: block; font-style: normal; font-size: 90px; margin-bottom: 10px; }
+  #s9 { justify-content: flex-start; padding-top: 240px; }
+  #s9 .say { margin-top: 0; font-size: 60px; }
+  #s9 .title { margin-top: 10px; font-size: 76px; color: var(--sand); line-height: 1.25; }
+  #book { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  #book img { position: absolute; left: 0; top: 0; width: 400px; height: 566px; border-radius: 10px; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); transform-origin: 50% 100%; }
+  #book img.cover { width: 440px; height: 622px; border-radius: 12px; }
+  #stats { position: absolute; left: 90px; right: 90px; top: 1540px; display: flex; justify-content: center; gap: 22px; }
+  #stats div { padding: 14px 26px; border-radius: 24px; background: rgba(6, 22, 42, .75); border: 2px solid rgba(45, 212, 191, .45); font-size: 40px; font-weight: 700; text-align: center; line-height: 1.2; }
+  #stats div .k { display: block; font-size: 66px; font-weight: 800; color: var(--lagoon); }
+  #s10 { justify-content: flex-start; padding-top: 250px; }
+  #s10 .wm { font-family: var(--font-num); font-weight: 800; font-size: 96px; letter-spacing: -.02em; direction: ltr; }
+  #s10 .p { font-size: 58px; margin-top: 18px; line-height: 1.35; }
+  #s10 .price { margin-top: 26px; font-family: var(--font-num); font-weight: 800; font-size: 130px; color: var(--sand); direction: ltr; }
+  #s10 .once { font-size: 44px; color: #cbd5e1; font-weight: 700; }
+  #s10 .url { font-family: var(--font-num); font-weight: 800; font-size: 78px; color: var(--lagoon); margin-top: 30px; direction: ltr; }
+  #s10 img { margin-top: 40px; width: 250px; height: 354px; border-radius: 10px; box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="night"></div>
+  <div id="dawn"></div>
+  <div class="layer" id="stars"></div>
+
+  <svg id="world" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".5"/><stop offset=".25" stop-color="#0d6e7a" stop-opacity=".8"/><stop offset="1" stop-color="#0a3f55" stop-opacity=".95"/></linearGradient>
+      <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a8f"/><stop offset=".4" stop-color="#0d5368"/><stop offset="1" stop-color="#082f45"/></linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b97f"/><stop offset="1" stop-color="#a8824c"/></linearGradient>
+      <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6c78"/><stop offset="1" stop-color="#2a333c"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fde68a" stop-opacity=".5"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#fbbf24" stop-opacity=".6"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+      <clipPath id="moonClip"><circle r="46"/></clipPath>
+    </defs>
+    <!-- The moon: a crescent at first, full when the old man points at it -->
+    <g id="moon"><circle r="150" fill="url(#glow)"/><circle r="46" fill="#fde68a"/><circle id="moonShade" r="46" fill="#0b2540" clip-path="url(#moonClip)"/></g>
+    <g id="sun" opacity="0"><circle cx="300" cy="1150" r="190" fill="url(#sunGlow)"/><circle cx="300" cy="1150" r="62" fill="#fbbf24"/></g>
+
+    <!-- A · Beach: sand slope falls from (1080, 1000) to (0, 1750) -->
+    <g id="gA">
+      <path d="M1080 1000 L0 1750 L0 1920 L1080 1920 Z" fill="url(#sand)"/>
+      <path class="wv" fill="url(#sea)"/>
+      <g id="prints" fill="#8a6a3c" opacity=".5"></g>
+      <g id="angA"></g>
+    </g>
+
+    <!-- B · Rocks in the water, beach on the right -->
+    <g id="gB">
+      <path d="M700 1300 C820 1200 960 1150 1080 1130 V1920 H700Z" fill="url(#sand)"/>
+      <path d="M180 1460 C200 1300 260 1200 350 1185 C440 1170 520 1210 560 1320 C575 1370 580 1420 575 1460Z" fill="url(#rock)"/>
+      <path class="wv" fill="url(#sea)"/>
+      <g id="oldB"></g><g id="angB"></g>
+    </g>
+
+    <!-- C · Under water, close up -->
+    <g id="gC">
+      <path class="wv" fill="url(#deep)"/>
+      <path d="M0 1820 C200 1790 420 1830 640 1805 C820 1785 960 1815 1080 1800 V1920 H0Z" fill="#a7865a"/>
+      <g id="weed" stroke="#2f8f5b" stroke-width="14" fill="none" stroke-linecap="round"></g>
+    </g>
+  </svg>
+
+  <div class="scene" id="s1">
+    <div class="d say h1">كنتُ أرجع<br>بلا سمكة واحدة</div>
+  </div>
+  <div class="scene" id="s2">
+    <div class="d say h1">أيّ يوم… أيّ ساعة</div>
+    <div id="cal"></div>
+  </div>
+  <div class="scene" id="s3">
+    <div class="d say h1">والشيخ على الصخرة<br>سلّته ممتلئة</div>
+  </div>
+  <div class="scene" id="s4">
+    <div class="d say h1">ما سرّك؟</div>
+    <div class="bubble">البحر له مواعيد</div>
+  </div>
+  <div class="scene" id="s5">
+    <div class="d say h1">بدر أو محاق</div>
+    <div id="phases"><span class="on">🌑</span><span>🌒</span><span>🌓</span><span>🌔</span><span class="on">🌕</span><span>🌖</span><span>🌗</span><span>🌘</span></div>
+    <div class="tag">⬆️ مدّ قوي · ماء يتحرّك</div>
+  </div>
+  <div class="scene" id="s6">
+    <div class="d say h1">لا تأتِ والماء واقف</div>
+    <svg class="card" viewBox="0 0 820 260" aria-hidden="true">
+      <rect id="zone" y="18" height="190" rx="12" fill="#2dd4bf" opacity=".18"/>
+      <path id="curve" fill="none" stroke="#2dd4bf" stroke-width="7" stroke-linecap="round"/>
+      <circle id="hi" r="13" fill="#2dd4bf"/><circle id="dot" r="15" fill="#fde68a"/>
+      <g font-family="Noto Naskh Arabic" font-size="38" font-weight="700" text-anchor="middle">
+        <text id="hiT" fill="#2dd4bf">المدّ العالي</text><text id="zoneT" fill="#fde68a">ساعتان قبله</text>
+      </g>
+    </svg>
+  </div>
+  <div class="scene" id="s7">
+    <div class="d say h1">لكل سمكة…</div>
+    <div id="tiles"><div><i>⏰</i>ساعتها</div><div><i>🦐</i>طُعمها</div><div><i>🥚</i>موسم منعها</div></div>
+  </div>
+  <div class="scene" id="s8">
+    <div class="d say h1">اخترتُ اليوم والساعة</div>
+    <div class="sub h1">القمر ليس ضماناً… لكنّي صرت أعرف متى أخرج</div>
+  </div>
+  <div class="scene" id="s9">
+    <div class="say h1">كل ما قاله الشيخ، وأكثر</div>
+    <div class="d title h1">دليل القمر والمدّ والجزر<br>للصيادين</div>
+  </div>
+  <div id="book">
+    <img class="pg" src="../../public/guide/sample-moon-phases.jpg" alt="">
+    <img class="pg" src="../../public/guide/sample-fish.jpg" alt="">
+    <img class="pg" src="../../public/guide/sample-calendar.jpg" alt="">
+    <img class="pg" src="../../public/guide/sample-arab-seas.jpg" alt="">
+    <img class="cover" src="../../public/guide/cover.jpg" alt="">
+  </div>
+  <div id="stats">
+    <div><span class="k">44</span>صفحة</div>
+    <div><span class="k">52</span>نوعاً من السمك</div>
+    <div><span class="k">12</span>شهراً في التقويم</div>
+  </div>
+  <div class="scene" id="s10">
+    <div class="wm">ArabTides</div>
+    <div class="p h1">دليل القمر والمدّ والجزر للصيادين · PDF</div>
+    <div class="price">2.99$</div>
+    <div class="once h1">دفعة واحدة · بلا اشتراك</div>
+    <div class="url">arabtides.com/guide</div>
+    <img src="../../public/guide/cover.jpg" alt="">
+  </div>
+
+  <div class="layer" id="fishLayer"></div>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return document.querySelectorAll(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+  var seed = 61, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 5, 12, 19, 26, 34, 41, 48, 56, 66, 72];
+
+  // --- Fish: a body, a wagging tail, a fin and an eye; faces left in its own coordinates
+  var COLORS = [['#fde68a', '#f5c94a'], ['#2dd4bf', '#14b8a6'], ['#5eead4', '#0d9488'], ['#fca5a5', '#f87171'], ['#93c5fd', '#60a5fa']];
+  var fish = [];
+  for (var i = 0; i < 9; i++) {
+    var c = COLORS[i % COLORS.length], el = document.createElement('div');
+    el.className = 'fish';
+    el.innerHTML = '<svg viewBox="0 0 150 75" width="150" height="75">' +
+      '<path class="tail" d="M108 37 L146 12 L138 37 L146 62 Z" fill="' + c[1] + '"/>' +
+      '<path d="M58 14 Q72 -2 88 16 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="62" cy="37" rx="54" ry="25" fill="' + c[0] + '"/>' +
+      '<path d="M70 40 Q82 50 92 42" fill="none" stroke="' + c[1] + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="31" r="6.5" fill="#0b2540"/><circle cx="26" cy="29" r="2" fill="#fff"/></svg>';
+    $('#fishLayer').appendChild(el);
+    fish.push({ el: el, tail: el.querySelector('.tail'), ph: rnd() * 6.28, sc: .6 + rnd() * .35 });
+  }
+  function putFish(f, x, y, dir, t, w, o, sc, rot) {
+    var s = sc || f.sc, bob = sc ? 0 : Math.sin(t * 2.2 + f.ph) * 6;
+    f.el.style.transform = 'translate(' + x + 'px,' + (y + bob) + 'px) rotate(' + (rot || 0) + 'deg) scale(' + (dir > 0 ? -s : s) + ',' + s + ')';
+    f.el.style.opacity = o;
+    f.tail.setAttribute('transform', 'rotate(' + (Math.sin(t * w + f.ph) * 14) + ' 108 37)');
+  }
+  for (var j = 0; j < 50; j++) { var s = document.createElement('div'); s.className = 'star'; s.style.transform = 'translate(' + (rnd() * 1080) + 'px,' + (rnd() * 900) + 'px)'; s.dataset.ph = rnd() * 6.28; $('#stars').appendChild(s); }
+
+  // Calendar for scene 2: a month of days, crosses land on random ones
+  var CROSS = [2, 5, 9, 11, 13, 16, 20, 23, 26];
+  for (var d = 1; d <= 28; d++) $('#cal').insertAdjacentHTML('beforeend', '<div>' + d + '<b>✕</b></div>');
+
+  function seaPath(Y, t, amp, sp) {
+    sp = sp || 1;
+    var p = 'M0 1920 L0 ' + Y;
+    for (var x = 0; x <= 1080; x += 20) p += ' L' + x + ' ' + (Y + Math.sin(x / 70 + t * 2.2 * sp) * amp + Math.sin(x / 31 - t * 1.4 * sp) * amp * .4).toFixed(1);
+    return p + ' L1080 1920 Z';
+  }
+  var waves = $$('.wv');
+  var sandY = function (x) { return 1000 + (1080 - x) * 750 / 1080; };
+  var shoreX = function (Y) { return 1080 - (Y - 1000) * 1080 / 750; };
+
+  // A person with feet at (x, y). o.old: white beard and grey cap. o.rod: line to (lx, ly).
+  // o.walk: legs swing. o.point: right arm points up-left. o.bucket: 'empty' | 'full' beside the feet.
+  function person(x, y, t, o) {
+    var step = o.walk ? Math.sin(t * 12) * 14 : 0, h = '';
+    var skin = '#e8b98a', hat = o.old ? '#cbd5e1' : '#fde68a', shirt = o.old ? '#7c5a3a' : '#0f3d5c';
+    h += '<line x1="' + x + '" y1="' + (y - 70) + '" x2="' + (x - 14 + step) + '" y2="' + y + '" stroke="#0b2540" stroke-width="13" stroke-linecap="round"/>';
+    h += '<line x1="' + x + '" y1="' + (y - 70) + '" x2="' + (x + 14 - step) + '" y2="' + y + '" stroke="#0b2540" stroke-width="13" stroke-linecap="round"/>';
+    h += '<line x1="' + x + '" y1="' + (y - 70) + '" x2="' + x + '" y2="' + (y - 150) + '" stroke="' + shirt + '" stroke-width="26" stroke-linecap="round"/>';
+    h += '<circle cx="' + x + '" cy="' + (y - 178) + '" r="20" fill="' + skin + '"/>';
+    if (o.old) h += '<path d="M' + (x - 18) + ' ' + (y - 176) + ' Q' + (x - 4) + ' ' + (y - 136) + ' ' + (x + 16) + ' ' + (y - 172) + 'Z" fill="#f4f8f9"/>';
+    h += '<path d="M' + (x - 26) + ' ' + (y - 186) + ' Q' + x + ' ' + (y - 222) + ' ' + (x + 26) + ' ' + (y - 186) + 'Z" fill="' + hat + '"/>';
+    if (o.point) {
+      var px = x - 90, py = y - 250 - Math.sin(t * 2) * 6;
+      h += '<line x1="' + x + '" y1="' + (y - 140) + '" x2="' + px + '" y2="' + py + '" stroke="' + shirt + '" stroke-width="12" stroke-linecap="round"/><circle cx="' + px + '" cy="' + py + '" r="9" fill="' + skin + '"/>';
+    }
+    if (o.rod) {
+      var tipX = x - 120, tipY = y - 210 + Math.sin(t * 1.6) * 4 - (o.pull || 0) * 40;
+      h += '<line x1="' + (x - 10) + '" y1="' + (y - 130) + '" x2="' + tipX + '" y2="' + tipY + '" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>';
+      h += '<path d="M' + tipX + ' ' + tipY + ' Q' + ((tipX + o.lx) / 2) + ' ' + (Math.max(tipY, o.ly) - 30) + ' ' + o.lx + ' ' + o.ly + '" stroke="rgba(255,255,255,.75)" stroke-width="2.5" fill="none"/>';
+      h += '<circle cx="' + o.lx + '" cy="' + o.ly + '" r="7" fill="#f43f5e"/>';
+    }
+    if (o.bucket) {
+      var bx = x + (o.bucketSide || 55), by = y;
+      if (o.bucket === 'full') h += '<path d="M' + (bx - 22) + ' ' + (by - 60) + ' l-14 -26 l20 6 Z M' + (bx + 8) + ' ' + (by - 62) + ' l6 -30 l12 22 Z M' + (bx - 6) + ' ' + (by - 60) + ' l-2 -34 l16 16 Z" fill="#2dd4bf"/>';
+      h += '<path d="M' + (bx - 34) + ' ' + (by - 62) + ' L' + (bx + 34) + ' ' + (by - 62) + ' L' + (bx + 26) + ' ' + by + ' L' + (bx - 26) + ' ' + by + ' Z" fill="#f43f5e"/>';
+      h += '<path d="M' + (bx - 30) + ' ' + (by - 62) + ' Q' + bx + ' ' + (by - 100) + ' ' + (bx + 30) + ' ' + (by - 62) + '" stroke="#e2e8f0" stroke-width="4" fill="none"/>';
+    }
+    return h;
+  }
+
+  var WEED = [[90, 1815, 260], [170, 1810, 190], [900, 1805, 280], [990, 1802, 200]];
+  function weed(t) {
+    $('#weed').innerHTML = WEED.map(function (w, n) {
+      var s = Math.sin(t * 1.3 + n) * 30;
+      return '<path d="M' + w[0] + ' ' + w[1] + ' Q' + (w[0] + s) + ' ' + (w[1] - w[2] / 2) + ' ' + (w[0] + s * 1.6) + ' ' + (w[1] - w[2]) + '"/>';
+    }).join('');
+  }
+
+  // Tide curve on the scene 6 card: high tide at x 560, the two hours before it shaded
+  var curveY = function (x) { return 125 - 85 * Math.cos((x - 560) / 820 * 2 * Math.PI * .85); };
+  (function () {
+    var p = '';
+    for (var x = 30; x <= 790; x += 10) p += (p ? ' L' : 'M') + x + ' ' + curveY(x).toFixed(1);
+    $('#curve').setAttribute('d', p);
+    $('#hi').setAttribute('cx', 560); $('#hi').setAttribute('cy', curveY(560));
+    $('#hiT').setAttribute('x', 660); $('#hiT').setAttribute('y', 248);
+    $('#zone').setAttribute('x', 390); $('#zone').setAttribute('width', 170);
+    $('#zoneT').setAttribute('x', 400); $('#zoneT').setAttribute('y', 248);
+  })();
+
+  // Moon: k = 0 thin crescent … 1 full (the shade slides off)
+  function moon(x, y, sc, k) {
+    $('#moon').setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + sc + ')');
+    $('#moonShade').setAttribute('cx', -22 - 80 * k);
+  }
+
+  // Book pages fanning out behind the cover (scene 9)
+  var PAGES = $$('#book img.pg'), COVER = $('#book img.cover');
+
+  function drawAt(t) {
+    var D = DESIGN, S = [];
+    for (var n = 0; n < 10; n++) S.push(n === 0 ? 1 - seg(t, D[1] - .4, D[1]) : n === 9 ? seg(t, D[9], D[9] + .5, out) : vis(t, D[n], D[n + 1]));
+    S.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+    $$('.star').forEach(function (s) { s.style.opacity = (.3 + .4 * (.5 + .5 * Math.sin(t * 2 + +s.dataset.ph))) * (1 - S[7] - S[6] * 0) * (t < D[8] ? 1 : 0); });
+    $('#dawn').style.opacity = S[7];
+    $('#night').style.opacity = Math.max(S[8], S[9]);
+
+    // Which world group shows in which scene
+    var oA = Math.max(S[0], S[1], S[5], S[7]), oB = Math.max(S[2], S[3]), oC = Math.max(S[4], S[6]);
+    $('#gA').style.opacity = oA; $('#gB').style.opacity = oB; $('#gC').style.opacity = oC;
+
+    // Water level per group and scene
+    var YA = t < D[2] ? 1300 : t < D[6] ? lerp(1290, 1170, seg(t, D[5] + .5, D[6] - 1)) : 1200;
+    var ampA = t < D[1] ? 8 : t < D[2] ? lerp(6, 1.2, seg(t, D[1], D[1] + 2)) : 9;
+    var YB = 1290, YC = 860;
+    var amps = [ampA, 9, t < D[5] ? 14 : 6];
+    var Ys = [YA, YB, YC];
+    waves.forEach(function (w, n) { w.setAttribute('d', seaPath(Ys[n], t, amps[n], n === 2 && t < D[5] ? 1.8 : 1)); });
+    weed(t);
+
+    // Moon and sun
+    var full = seg(t, D[3] + 1.5, D[3] + 3.5);
+    var mO = Math.max(S[0], S[1], S[2], S[3]);
+    if (t < D[3]) moon(820, 760, 1, 0); else moon(lerp(820, 300, seg(t, D[3], D[3] + 1.2)), lerp(760, 840, seg(t, D[3], D[3] + 1.2)), lerp(1, 1.4, seg(t, D[3], D[3] + 1.2)), full);
+    $('#moon').style.opacity = mO;
+    $('#sun').setAttribute('opacity', S[7]);
+    $('#sun').setAttribute('transform', 'translate(0,' + (-60 * seg(t, D[7], D[8])) + ')');
+
+    // Scene 1: walking home along the beach with an empty bucket
+    var ax, ay, hA = '';
+    if (t < D[1]) {
+      ax = lerp(300, 820, seg(t, 0, D[1], function (x) { return clamp(x); })); ay = sandY(ax) - 30;
+      hA = person(ax, ay, t, { walk: true, bucket: 'empty', bucketSide: -50 });
+      var pr = '';
+      for (var px = 300; px < ax - 40; px += 46) pr += '<ellipse cx="' + px + '" cy="' + (sandY(px) - 26 + ((px / 46) % 2 ? 8 : -2)) + '" rx="9" ry="5"/>';
+      $('#prints').innerHTML = pr;
+    } else if (t < D[2]) {
+      // Scene 2: casting into still water, nothing happens
+      $('#prints').innerHTML = '';
+      ax = 900; ay = sandY(ax);
+      hA = person(ax, ay, t, { rod: true, lx: 420, ly: YA + 3, bucket: 'empty' });
+    } else if (t < D[7]) {
+      // Scene 6: arriving on the rising tide
+      ax = 880; ay = sandY(ax);
+      hA = person(ax, ay, t, { rod: true, lx: 330, ly: YA + 3 });
+    } else {
+      // Scene 8: dawn, a fish on the line, then the full bucket
+      ax = 860; ay = sandY(ax);
+      var pull = seg(t, D[7] + 1.2, D[7] + 2.4);
+      hA = person(ax, ay, t, { rod: t < D[7] + 3.4, pull: pull, lx: lerp(380, 640, pull), ly: lerp(YA + 3, YA - 80, pull), bucket: t > D[7] + 3.2 ? 'full' : 'empty' });
+    }
+    $('#angA').innerHTML = hA;
+
+    // Scenes 3-4: the old man on the rock; the young angler watches from the beach, then walks over at night
+    var pull3 = t > D[2] + 1.5 && t < D[2] + 3.4 ? Math.sin((t - D[2] - 1.5) / 1.9 * Math.PI) : 0;
+    if (t < D[3]) {
+      $('#oldB').innerHTML = person(400, 1192, t, { old: true, rod: true, pull: pull3, lx: lerp(120, 200, pull3), ly: YB + 3 - pull3 * 60, bucket: t > D[2] + 3.4 ? 'full' : 'empty', bucketSide: 70 });
+      $('#angB').innerHTML = person(900, 1215, t, { bucket: 'empty' });
+    } else {
+      $('#oldB').innerHTML = person(400, 1192, t, { old: true, point: t > D[3] + 1, bucket: 'full', bucketSide: 70 });
+      $('#angB').innerHTML = person(520, 1240, t, {});
+    }
+
+    // Scene text
+    show($('#s1 .say'), seg(t, .3, .9), 40 * (1 - seg(t, .3, 1, out)));
+    $$('#cal div').forEach(function (c, n) {
+      var k = CROSS.indexOf(n + 1);
+      c.querySelector('b').style.opacity = k < 0 ? 0 : seg(t, D[1] + 1 + k * .45, D[1] + 1.2 + k * .45);
+    });
+    $('#s5 .tag').style.opacity = seg(t, D[4] + 2.5, D[4] + 3);
+    $$('#phases span').forEach(function (p, n) { p.style.opacity = .35 + .65 * seg(t, D[4] + .5 + n * .15, D[4] + .8 + n * .15); });
+    $('#dot').setAttribute('cx', lerp(240, 470, seg(t, D[5] + 1.5, D[5] + 4)));
+    $('#dot').setAttribute('cy', curveY(lerp(240, 470, seg(t, D[5] + 1.5, D[5] + 4))));
+    $$('#tiles div').forEach(function (d, n) { show(d, seg(t, D[6] + .8 + n * .7, D[6] + 1.2 + n * .7), 30 * (1 - seg(t, D[6] + .8 + n * .7, D[6] + 1.4 + n * .7, out))); });
+    show($('#s4 .bubble'), seg(t, D[3] + 2.6, D[3] + 3), 20 * (1 - seg(t, D[3] + 2.6, D[3] + 3.1, out)));
+    show($('#s8 .sub'), seg(t, D[7] + 4, D[7] + 4.5), 0);
+
+    // Scene 9: the cover rises, the pages fan out, then the numbers
+    var bo = Math.max(S[8], 0), rise = seg(t, D[8] + .3, D[8] + 1.4, out), fan = seg(t, D[8] + 1.8, D[8] + 3.2);
+    $('#book').style.opacity = bo;
+    COVER.style.transform = 'translate(' + (540 - 220) + 'px,' + lerp(1500, 860, rise) + 'px) rotate(' + lerp(-8, 0, rise) + 'deg)';
+    PAGES.forEach(function (p, n) {
+      var ang = [-24, -9, 9, 24][n], dx = [-260, -95, 95, 260][n];
+      p.style.transform = 'translate(' + (540 - 200 + dx * fan) + 'px,' + (lerp(1500, 900, rise) + Math.abs(ang) * 2 * fan) + 'px) rotate(' + ang * fan + 'deg)';
+      p.style.opacity = rise;
+    });
+    $('#stats').style.opacity = 0;
+    $$('#stats div').forEach(function (d, n) { show(d, seg(t, D[8] + 4 + n * .6, D[8] + 4.4 + n * .6), 24 * (1 - seg(t, D[8] + 4 + n * .6, D[8] + 4.6 + n * .6, out))); });
+    $('#stats').style.opacity = S[8];
+    show($('#s9 .title'), seg(t, D[8] + .8, D[8] + 1.3), 0);
+    show($('#s10 .price'), seg(t, D[9] + .7, D[9] + 1.1), 0);
+    show($('#s10 .url'), seg(t, D[9] + 1.2, D[9] + 1.6), 0);
+    $('#s10 img').style.transform = 'scale(' + (.7 + .3 * seg(t, D[9] + .2, D[9] + 1, out)) + ')';
+
+    // --- Fish choreography (stage px)
+    fish.forEach(function (f, i) {
+      var x = 0, y = 0, dir = i % 2 ? 1 : -1, w = 6, o = 0, sc = 0, rot = 0, k = i % 4;
+      var lane = function (speed, top, gap) {
+        var l = t * (speed + i * 6) + i * 190;
+        x = dir > 0 ? (l % 1400) - 160 : 1240 - (l % 1400); y = top + (i % 3) * gap;
+      };
+      if (t < D[1]) { lane(40, 1500, 110); o = S[0] * (i < 5 ? .8 : 0); }
+      else if (t < D[2]) { lane(12, 1700, 60); o = S[1] * (i < 3 ? .5 : 0); w = 2; }        // still water: a few lazy fish, far out
+      else if (t < D[4]) { lane(30, 1480, 120); o = Math.max(S[2], S[3]) * (i < 5 ? 1 : 0); }
+      else if (t < D[5]) {                                                                   // strong tide: a lively school swirls
+        var a = t * (1.6 + k * .2) + i * .7;
+        x = 540 + Math.cos(a) * (220 + k * 50); y = 1350 + Math.sin(a) * 150 + (i % 3) * 40;
+        dir = -Math.sin(a) > 0 ? 1 : -1; w = 16; o = S[4];
+      }
+      else if (t < D[6]) {                                                                   // rising tide: fish move in toward the beach
+        var g = seg(t, D[5] + 1 + k * .4, D[5] + 4 + k * .4);
+        x = lerp(-120 + i * 30, 300 + (i % 4) * 90, g) + Math.sin(t + i) * 20; y = Math.min(YA + 90 + (i % 3) * 70, sandY(x) - 45);
+        dir = g < 1 ? 1 : (Math.sin(t * .8 + i) > 0 ? 1 : -1); w = 12; o = S[5] * (i < 6 ? 1 : 0);
+      }
+      else if (t < D[7]) {                                                                   // close-up: one big fish, the rest behind
+        if (i === 0) { sc = 1.6; x = 540 + Math.sin(t * .7) * 160; y = 1330 + Math.sin(t * 1.3) * 30; dir = Math.cos(t * .7) > 0 ? 1 : -1; w = 9; }
+        else { lane(28, 1100, 230); sc = .5; }
+        o = S[6] * (i === 0 ? 1 : i < 6 ? .5 : 0);
+      }
+      else if (t < D[8]) {                                                                   // dawn: fish around the line
+        lane(50, 1350, 100); o = S[7] * (i < 6 ? 1 : 0); w = 10;
+      }
+      putFish(f, x, y, dir, t, w, o, sc, rot);
+    });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

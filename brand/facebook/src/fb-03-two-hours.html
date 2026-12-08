@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — قاعدة الساعتين</title>
+<link rel="stylesheet" href="fb.css">
+<style>
+  /* Three Stories (1080×1920): the two-hours rule. Frame 3 leaves room for Facebook's link sticker. */
+  .story h1 { font-size: 112px; margin-top: 60px; }
+  .story .lead { font-size: 50px; }
+  .big { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 300px; line-height: 1; color: var(--lagoon); margin-top: 120px; text-align: center; }
+  .art { display: block; width: 880px; height: 620px; margin-top: 50px; }
+  svg text { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; }
+  .rule { display: flex; gap: 26px; align-items: flex-start; margin-top: 30px; }
+  .rule .ic { flex: none; width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 44px; font-weight: 700; background: var(--teal); }
+  .rule p { font-size: 46px; line-height: 1.5; font-weight: 600; }
+  .rule.warn .ic { background: var(--coral); }
+  .tap { margin-top: auto; margin-bottom: 330px; text-align: center; font-size: 44px; color: #e2e8f0; }
+  .tap svg { display: block; margin: 20px auto 0; }
+  .url { font-family: var(--font-num); font-weight: 800; font-size: 84px; direction: ltr; color: var(--lagoon); text-align: center; margin-top: 50px; }
+</style>
+</head>
+<body data-count="no">
+
+<!-- 1 HOOK -->
+<section class="slide story dark">
+  <span class="eyebrow">قبل أن تخرج للصيد</span>
+  <h1>اسأل نفسك<br>سؤالاً <span class="accent-dark">واحداً</span></h1>
+  <div class="big">متى؟</div>
+  <p class="lead" style="text-align:center;margin-top:40px">متى يصل المدّ العالي اليوم<br>في الشاطئ الذي ستذهب إليه؟</p>
+  <p class="lead" style="text-align:center;margin-top:auto;margin-bottom:60px;color:#fde68a">الجواب يغيّر رحلتك كلّها 👈</p>
+</section>
+
+<!-- 2 THE RULE -->
+<section class="slide story light">
+  <span class="eyebrow">قاعدة الساعتين</span>
+  <h1 style="font-size:96px;margin-top:40px">اخرج قبل المدّ<br>العالي <span class="accent-light">بساعتين</span></h1>
+  <svg class="art" viewBox="0 0 880 620">
+    <rect x="452" y="40" width="156" height="470" rx="24" fill="#ccfbf1"/>
+    <text x="530" y="96" text-anchor="middle" font-size="34" fill="#0f766e">ساعتان ✓</text>
+    <path id="tc" fill="none" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
+    <path id="tm" fill="none" stroke="#0d9488" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="600" cy="150" r="20" fill="#0d9488"/>
+    <text x="740" y="160" text-anchor="middle" font-size="34" fill="#0b2540">المدّ العالي</text>
+    <text x="160" y="560" text-anchor="middle" font-size="32" fill="#64748b">الجزر</text>
+    <text x="530" y="590" text-anchor="middle" font-size="30" fill="#0f766e">الماء يتحرّك، والسمك يأكل</text>
+  </svg>
+  <div class="rule"><span class="ic">✓</span><p>الماء الصاعد يحرّك الرمل ويحمل الطعام، فتقترب الأسماك من الشاطئ.</p></div>
+  <div class="rule warn"><span class="ic">!</span><p>وعلى الصخور: ارجع قبل المدّ العالي بساعة، قبل أن يقطع الماء طريقك.</p></div>
+</section>
+
+<!-- 3 LINK -->
+<section class="slide story dark">
+  <span class="eyebrow">مجاناً، وبدون تسجيل</span>
+  <h1 style="font-size:100px">موعد المدّ العالي<br>في <span class="accent-dark">مدينتك</span> اليوم</h1>
+  <p class="lead" style="margin-top:40px">163 ميناءً وشاطئاً عربياً، من نواكشوط إلى الكويت، مع أفضل ساعات الصيد في كلّ يوم.</p>
+  <div class="url">arabtides.com</div>
+  <div class="tap">اضغط على الرابط
+    <svg width="70" height="90" viewBox="0 0 70 90"><path d="M35 6 V78 M10 54 L35 80 L60 54" fill="none" stroke="#2dd4bf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<script>
+  // Frame 2: one tide cycle, teal for the two hours before high water (12.4 h = 880 px, so 2 h ≈ 142 px).
+  (function () {
+    function f(x) { return 330 - 180 * Math.cos(2 * Math.PI * (x - 600) / 880); }
+    function d(a, b) { var s = ''; for (var x = a; x <= b; x += 4) s += (x == a ? 'M' : 'L') + x + ' ' + f(x).toFixed(1); return s; }
+    document.getElementById('tc').setAttribute('d', d(30, 860));
+    document.getElementById('tm').setAttribute('d', d(458, 600));
+  })();
+</script>
+<script src="fb.js"></script>
+</body>
+</html>

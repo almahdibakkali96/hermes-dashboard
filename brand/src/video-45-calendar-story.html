@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — تقويم 2027، ستوري مع تصويت</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* 1080×1920 video Story teasing the 2027 fishing & tide calendar, light-blue brand, ending on a question for the
+     poll sticker. Stickers on a video Story stay on screen for the whole video, so the poll band (#pollzone,
+     y 1250–1600) is kept empty in every scene. Top 250 px stay clear for the Story header, bottom 250 px for the
+     reply bar. Pages are real Dubai pages of the calendar (products/tide-calendar-2027, cover, year, January),
+     shot by Chrome into ../video/video-45-calendar-story/. Page 2 is not shown (its heights line is being fixed). */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.7), transparent 70%), linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: var(--font-display); font-weight: 700; word-spacing: .12em; }
+  .t { color: #0d9488; }
+  .ttl { margin-top: 320px; font-size: 84px; line-height: 1.2; }
+  .sub { margin-top: 12px; font-size: 40px; font-weight: 700; color: #3b6b8a; }
+
+  /* 1: cover */
+  #s1 .ttl { font-size: 92px; }
+  #cover { margin-top: 40px; width: 440px; border-radius: 18px; overflow: hidden; border: 8px solid #fff; box-shadow: 0 34px 80px rgba(11,37,64,.35); flex: none; }
+  #cover img, .pg img { display: block; width: 100%; }
+  #shine { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); }
+
+  /* 2–3: a page inside a card, with a camera that pans and zooms */
+  .cam { position: relative; margin-top: 30px; width: 900px; height: 690px; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(11,37,64,.2); flex: none; }
+  .cam img { position: absolute; left: 0; top: 0; width: 900px; transform-origin: 0 0; direction: ltr; }
+  .cam .ex { position: absolute; top: 22px; right: 22px; z-index: 3; padding: 8px 26px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 34px; font-weight: 700; }
+  #ring { position: absolute; z-index: 2; border: 9px solid #f59e0b; border-radius: 22px; box-shadow: 0 0 0 9999px rgba(11,37,64,.18); }
+  #band { position: absolute; z-index: 2; left: 0; width: 900px; border-block: 7px solid #f59e0b; background: rgba(253,230,138,.22); }
+  .pin { position: absolute; z-index: 3; padding: 12px 30px; border-radius: 22px; background: #0d9488; color: #fff; font-size: 40px; font-weight: 800; white-space: nowrap; box-shadow: 0 12px 30px rgba(11,37,64,.18); }
+
+  /* 4: pages fanned out, the question, then the poll band */
+  #fan { position: relative; margin-top: 330px; width: 900px; height: 420px; flex: none; }
+  .pg { position: absolute; top: 0; width: 290px; border-radius: 12px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 24px 50px rgba(11,37,64,.28); }
+  #s4 .q { margin-top: 36px; font-size: 80px; line-height: 1.2; }
+  #s4 .o { margin-top: 18px; font-size: 44px; font-weight: 700; color: #3b6b8a; }
+  #s4 .o b { color: #0d9488; }
+  #arrow { margin-top: 8px; font-size: 64px; line-height: 1; }
+
+  #brandbar { position: absolute; left: 50%; top: 186px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+  #bwaves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 160px; pointer-events: none; }
+  /* ?zone shows where the poll sticker goes (preview only, never rendered) */
+  #pollzone { position: absolute; left: 140px; top: 1250px; width: 800px; height: 350px; border: 4px dashed #e11d48; border-radius: 30px; display: none; z-index: 9; }
+  .zone #pollzone { display: block; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bwaves" viewBox="0 0 3240 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60c135-40 270-40 405 0s270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0v100H0z" fill="rgba(13,148,136,.10)"/>
+    <path id="bw2" d="M0 100c135-30 270-30 405 0s270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0v60H0z" fill="rgba(13,148,136,.16)"/>
+  </svg>
+
+  <div class="scene" id="s1">
+    <div class="d ttl">أفضل أيام الصيد<br>في <span class="t k">2027</span> 👀</div>
+    <div id="cover" style="position:relative"><img src="../video/video-45-calendar-story/cal-p01.jpg" alt=""><div id="shine"></div></div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="d ttl" style="font-size:78px">كل يوم في السنة</div>
+    <div class="sub">تقييم الصيد من <span class="k">1</span> إلى <span class="k">5</span></div>
+    <div class="cam" id="cam2"><img src="../video/video-45-calendar-story/cal-p03.jpg" alt=""><div id="ring"></div><div class="pin" id="pin2"><span class="k">5/5</span> · ممتاز</div><span class="ex">مثال: دبي</span></div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="d ttl" style="font-size:78px">يوماً بيوم</div>
+    <div class="sub">المد والجزر · القمر · الشروق والغروب · أفضل الساعات</div>
+    <div class="cam" id="cam3"><img src="../video/video-45-calendar-story/cal-p05.jpg" alt=""><div id="band"></div><div class="pin" id="pin3">بدر + أقوى مد = أفضل الأيام</div><span class="ex">مثال: دبي</span></div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div id="fan">
+      <div class="pg" id="f3"><img src="../video/video-45-calendar-story/cal-p05.jpg" alt=""></div>
+      <div class="pg" id="f2"><img src="../video/video-45-calendar-story/cal-p03.jpg" alt=""></div>
+      <div class="pg" id="f1"><img src="../video/video-45-calendar-story/cal-p01.jpg" alt=""></div>
+    </div>
+    <div class="d q">هل تريد تقويم <span class="k t">2027</span><br>لميناءك؟</div>
+    <div class="o">صوّت «نعم» ويصلك <b>سعر الإطلاق</b> أولاً</div>
+    <div id="arrow">👇</div>
+  </div>
+
+  <div id="pollzone"></div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+</div>
+
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 5, 10, 15, 22];
+  var D = DESIGN;
+
+  // Camera inside a 900×690 card: show image point (fx, fy) (fractions of the page) at the centre, zoomed z,
+  // without ever showing past the page edges. Page images are A4 (900 × 1273 at card width).
+  var CW = 900, CH = 690, IH = 900 * 1123 / 794;
+  function cam(img, fx, fy, z) {
+    var tx = CW / 2 - fx * CW * z, ty = CH / 2 - fy * IH * z;
+    tx = Math.min(0, Math.max(CW - CW * z, tx)); ty = Math.min(0, Math.max(CH - IH * z, ty));
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + z + ')';
+    return function (px, py) { return [tx + px * CW * z, ty + py * IH * z]; };
+  }
+
+  function drawAt(t) {
+    var last = D.length - 1, sv = [1 - seg(t, D[1] - .3, D[1])];
+    for (var n = 1; n < last - 1; n++) sv.push(vis(t, D[n], D[n + 1], .35));
+    sv.push(seg(t, D[last - 1], D[last - 1] + .5, out));
+    sv.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+
+    // 1: title is up at frame 1, the cover rises and a shine sweeps across it
+    var c1 = seg(t, .2, 1.1, out);
+    $('#cover').style.opacity = c1;
+    $('#cover').style.transform = 'translateY(' + (80 * (1 - c1) + 8 * Math.sin(t * 2)) + 'px) rotate(' + (-4 + 1.2 * Math.sin(t * 1.4)) + 'deg)';
+    $('#shine').style.transform = 'translateX(' + lerp(-500, 500, seg(t, 1.6, 2.8)) + 'px)';
+    $('#s1 .ttl').style.transform = 'scale(' + (1.12 - .12 * seg(t, 0, .6, out)) + ')';
+
+    // 2: year at a glance, then zoom into Saturday 23 January (5/5, full moon)
+    var a2 = D[1], z2 = seg(t, a2 + 1.2, a2 + 2.8);
+    var at2 = cam($('#cam2 img'), lerp(.5, .911, z2), lerp(.27, .264, z2), lerp(1, 2.3, z2));
+    var cell = at2(.911, .264), sz = 44 * lerp(1, 2.3, z2);
+    var r = seg(t, a2 + 2.8, a2 + 3.2, out), ring = $('#ring');
+    ring.style.opacity = r; ring.style.width = ring.style.height = sz + 'px';
+    ring.style.left = (cell[0] - sz / 2) + 'px'; ring.style.top = (cell[1] - sz / 2) + 'px';
+    ring.style.transform = 'scale(' + (1.5 - .5 * r) + ')';
+    var p2 = seg(t, a2 + 3.3, a2 + 3.7, out), pin2 = $('#pin2');
+    pin2.style.opacity = p2; pin2.style.left = Math.max(30, cell[0] - 420) + 'px'; pin2.style.top = (cell[1] + sz / 2 + 24) + 'px';
+    pin2.style.transform = 'scale(' + (.8 + .2 * p2) + ')';
+
+    // 3: January page, pan from the top down to the 21–24 January rows (full moon, coefficient up to 120)
+    var a3 = D[2], z3 = seg(t, a3 + 1, a3 + 2.6);
+    var at3 = cam($('#cam3 img'), .5, lerp(.27, .593, z3), lerp(1, 1.1, z3));
+    var top = at3(0, .550)[1], bot = at3(0, .636)[1], b = seg(t, a3 + 2.6, a3 + 3, out), band = $('#band');
+    band.style.opacity = b; band.style.top = top + 'px'; band.style.height = (bot - top) + 'px';
+    var p3 = seg(t, a3 + 3.1, a3 + 3.5, out), pin3 = $('#pin3');
+    pin3.style.opacity = p3; pin3.style.left = '50%'; pin3.style.top = (top - 84) + 'px';
+    pin3.style.transform = 'translateX(-50%) scale(' + (.8 + .2 * p3) + ')';
+
+    // 4: pages fan out, the question, the offer, the arrow pointing at the poll
+    var a4 = D[3], f = seg(t, a4 + .1, a4 + .9, out);
+    [['#f1', 0], ['#f2', -1], ['#f3', 1]].forEach(function (p) {
+      var el = $(p[0]); el.style.left = (305 + p[1] * 250 * f) + 'px';
+      el.style.transform = 'translateY(' + (Math.abs(p[1]) * 26 * f + 60 * (1 - f)) + 'px) rotate(' + (p[1] * -9 * f) + 'deg)'; el.style.opacity = f;
+    });
+    show($('#s4 .q'), seg(t, a4 + .7, a4 + 1.1), 24 * (1 - seg(t, a4 + .7, a4 + 1.2, out)));
+    show($('#s4 .o'), seg(t, a4 + 2, a4 + 2.4), 0);
+    $('#arrow').style.opacity = seg(t, a4 + 2.6, a4 + 3);
+    $('#arrow').style.transform = 'translateY(' + (12 * Math.abs(Math.sin(t * 4))) + 'px)';
+
+    $('#bwaves').style.transform = 'translateX(' + ((t * 50) % 810) + 'px)';
+    $('#bw2').style.transform = 'translateX(' + (-(t * 35) % 810) + 'px)';
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  if (q.has('zone')) document.body.classList.add('zone');
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

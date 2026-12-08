@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — هل المدّ مهمّ في مدينتك؟</title>
+<link rel="stylesheet" href="fb.css">
+<style>
+  /* Group post: useful on its own, light branding (footer only), no link. Average daily range 2026, tide-range-data.mjs. */
+  .slide.light { padding-top: 100px; }
+  h1 { font-size: 72px; margin-top: 22px; }
+  .sub { font-size: 36px; color: #475569; margin-top: 10px; line-height: 1.5; }
+  .tiers { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
+  .tier { display: grid; grid-template-columns: 22px 1fr; column-gap: 28px; background: #fff; border: 2px solid #e2e8f0;
+          border-radius: 30px; padding: 24px 32px; box-shadow: 0 10px 30px -14px rgba(15,23,42,.18); }
+  .tier .lvl { grid-row: span 3; border-radius: 11px; display: flex; flex-direction: column; justify-content: flex-end; background: #e2e8f0; overflow: hidden; }
+  .tier .lvl i { display: block; background: var(--teal); border-radius: 11px; }
+  .tier h3 { font-family: 'Noto Kufi Arabic'; font-weight: 800; font-size: 40px; line-height: 1.35; }
+  .tier h3 span { font-family: var(--font-body); font-weight: 700; font-size: 30px; color: #64748b; margin-inline-start: 10px; }
+  .tier .cities { font-size: 30px; color: #334155; margin-top: 6px; line-height: 1.5; }
+  .tier .tip { font-size: 33px; font-weight: 700; line-height: 1.5; margin-top: 10px; color: var(--teal); }
+  .t1 .lvl i { height: 100%; } .t2 .lvl i { height: 55%; } .t3 .lvl i { height: 18%; background: #94a3b8; }
+  .t3 .tip { color: #0b2540; }
+</style>
+</head>
+<body>
+<section class="slide light">
+  <span class="eyebrow">للصيادين على سواحلنا</span>
+  <h1>هل المدّ مهمّ<br>للصيد في <span class="accent-light">مدينتك؟</span></h1>
+  <p class="sub">يعتمد على كم يرتفع البحر عندكم في يوم عادي</p>
+  <div class="tiers">
+    <div class="tier t1"><span class="lvl"><i></i></span>
+      <h3>مهمّ جداً<span>أكثر من متر</span></h3>
+      <p class="cities">الكويت، الدار البيضاء، مسقط، الدمام، عدن، دبي، طنجة</p>
+      <p class="tip">اخرج قبل المدّ العالي بساعتين، وانتبه للصخور.</p></div>
+    <div class="tier t2"><span class="lvl"><i></i></span>
+      <h3>يساعدك<span>من 30 سم إلى متر</span></h3>
+      <p class="cities">نواكشوط، جربة، جازان، صفاقس، العقبة، الغردقة، بيروت</p>
+      <p class="tip">الماء المتحرّك أفضل، والفجر والغروب يكمّلانه.</p></div>
+    <div class="tier t3"><span class="lvl"><i></i></span>
+      <h3>لا يكاد يغيّر شيئاً<span>أقلّ من 30 سم</span></h3>
+      <p class="cities">جدة، الإسكندرية، تونس، الجزائر، وهران، بنغازي، بورسعيد</p>
+      <p class="tip">الفجر والغروب والريح أهمّ عندكم من المدّ.</p></div>
+  </div>
+</section>
+<script src="fb.js"></script>
+</body>
+</html>

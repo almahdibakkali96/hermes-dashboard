@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — صور مصغّرة لفيديوهات يوتيوب</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* YouTube thumbnails 1280×720 for the long-form videos: open with ?v=38, ?v=39 or ?v=40 and screenshot at 1280×720. */
+  html, body { background: #000; }
+  .t { position: relative; width: 1280px; height: 720px; overflow: hidden; display: none; color: #fff; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; }
+  .d { font-family: var(--font-display); font-weight: 700; }
+  .logo { position: absolute; left: 34px; bottom: 26px; font-family: var(--font-num); font-weight: 800; font-size: 30px; direction: ltr; }
+  .logo span { color: #2dd4bf; }
+
+  #t38 { background: #0b2540; }
+  #t38 .col { position: absolute; bottom: 0; width: 330px; border-radius: 22px 22px 0 0; }
+  #t38 .a { left: 120px; height: 600px; background: linear-gradient(#ef4444, #b91c1c); }
+  #t38 .b { left: 500px; height: 14px; background: #2dd4bf; }
+  #t38 .va { position: absolute; left: 120px; width: 330px; top: 150px; text-align: center; font-family: var(--font-num); font-weight: 800; font-size: 76px; direction: ltr; white-space: nowrap; }
+  #t38 .na { position: absolute; left: 120px; width: 330px; top: 250px; text-align: center; font-size: 56px; }
+  #t38 .vb { position: absolute; left: 500px; width: 330px; bottom: 120px; text-align: center; font-family: var(--font-num); font-weight: 800; font-size: 84px; color: #2dd4bf; direction: ltr; }
+  #t38 .nb { position: absolute; left: 500px; width: 330px; bottom: 40px; text-align: center; font-size: 52px; }
+  #t38 .q { position: absolute; right: 60px; top: 160px; width: 380px; font-size: 120px; line-height: 1.15; color: #fde68a; text-align: center; }
+
+  #t39 { background: radial-gradient(circle at 30% 45%, #1e3a5f, #050f1f 70%); }
+  #t39 .moon { position: absolute; left: 70px; top: 90px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fffbea, #fde68a 70%); box-shadow: 0 0 120px 40px rgba(253,230,138,.35); }
+  #t39 .h { position: absolute; right: 60px; top: 110px; width: 620px; font-size: 104px; line-height: 1.2; text-align: center; }
+  #t39 .h b { color: #fde68a; } #t39 .h i { font-style: normal; color: #f87171; }
+  #t39 .s { position: absolute; right: 60px; top: 520px; width: 620px; font-size: 44px; text-align: center; color: #cbd5e1; font-weight: 700; }
+
+  #t40 { background: #dbeafe; color: #0f172a; }
+  #t40 svg { position: absolute; inset: 0; }
+  #t40 .h { position: absolute; left: 40px; bottom: 90px; padding: 26px 40px; border-radius: 30px; background: rgba(255,255,255,.94); font-size: 96px; line-height: 1.15; text-align: center; box-shadow: 0 20px 50px rgba(15,23,42,.2); }
+  #t40 .h small { display: block; font-size: 46px; color: #0d9488; }
+  #t40 .logo { color: #0f172a; }
+</style>
+</head>
+<body>
+<div class="t" id="t38">
+  <div class="col a"></div><div class="col b"></div>
+  <div class="va">4.23 m</div><div class="d na">الكويت</div>
+  <div class="vb">8 cm</div><div class="d nb">طبرق</div>
+  <div class="d q">لماذا؟</div>
+  <div class="logo">Arab<span>Tides</span></div>
+</div>
+<div class="t" id="t39">
+  <div class="moon"></div>
+  <div class="d h">القمر والصيد<br><b>حقيقة</b> أم <i>خرافة</i>؟</div>
+  <div class="s">ما يقوله العلم بصراحة</div>
+  <div class="logo">Arab<span>Tides</span></div>
+</div>
+<div class="t" id="t40">
+  <svg id="m40" width="1280" height="720" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="d h">بحار العرب <span class="k">5</span><small>لكل بحر طريقة صيد</small></div>
+  <div class="logo">Arab<span>Tides</span></div>
+</div>
+<script src="../video/video-28-new-ports-2/map.js"></script>
+<script src="../video/longform-data.js"></script>
+<script>
+  var v = new URLSearchParams(location.search).get('v') || '38';
+  document.getElementById('t' + v).style.display = 'block';
+  if (v === '40') {
+    var M = window.MAP, sv = document.getElementById('m40'), NS = 'http://www.w3.org/2000/svg';
+    var px = function (lon) { return (lon - M.L0) * M.K * M.C; }, py = function (lat) { return (M.B1 - lat) * M.K; };
+    var w = 100 * M.K * M.C, h = w * 720 / 1280; sv.setAttribute('viewBox', (px(25) - w / 2) + ' ' + (py(12) - h / 2) + ' ' + w + ' ' + h);
+    [['other', '#e7e5e4'], ['arab', '#f5f0e6']].forEach(function (x) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', M[x[0]]); p.setAttribute('fill', x[1]); p.setAttribute('stroke', '#c8bfae'); sv.appendChild(p); });
+    var col = {}; LF.seaStats.forEach(function (s) { col[s.id] = s.color; });
+    LF.ports.forEach(function (p) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', px(p.lon)); c.setAttribute('cy', py(p.lat)); c.setAttribute('r', w / 1280 * 13); c.setAttribute('fill', col[p.sea]); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', w / 1280 * 3); sv.appendChild(c); });
+  }
+</script>
+</body>
+</html>

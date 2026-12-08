@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ArabTides — فيديو أفضل يوم للصيد في 2027</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800&display=block');
+  /* 1080×1920 Reel, light-blue brand, campaign 10K (waitlist phase, plan's "Reel 51"). Safe area: x 90–850, y 230–1440.
+     The best fishing day of 2027 for one main port per Arab country (22 countries), ranked as the calendar's best days:
+     rating 1–5, then a high tide within 1 h of sunrise/sunset, then the day's range. Data: products/tide-calendar-2027/
+     build-data.mjs rebuilt with the current engine (npx node@22, heights above LAT; the best days and ranges match the
+     29 Oct calendar data). 10 of 22 fall on 21–24 Jan 2027 (full moon Fri 22). Kuwait City Sun 24 Jan: 411 cm, the
+     largest daily range of 2027 in the 63 Arab ports. Map: dotted, sampled from video-28 map.js. */
+  html, body { background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #0b2540;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(255,255,255,.7), transparent 70%), linear-gradient(180deg, #dff1fd 0%, #cfeafb 55%, #b3dff7 100%); }
+  .scene { position: absolute; inset: 0; padding: 0 90px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; z-index: 3; }
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .t { color: #0d9488; }
+  .hd { margin-top: 226px; font-size: 60px; line-height: 1.2; white-space: nowrap; }
+
+  #s1 .ttl { margin-top: 250px; font-size: 92px; line-height: 1.2; white-space: nowrap; }
+  #s1 .yr { margin-top: 4px; font-family: var(--font-num); font-weight: 800; font-size: 176px; line-height: 1; color: #0d9488; }
+  #s1 .pill { margin-top: 34px; padding: 12px 44px; border-radius: 999px; background: #0b2540; color: #fde68a; font-size: 50px; font-weight: 700; }
+
+  #s2 .big { margin-top: 228px; font-size: 116px; line-height: 1.15; color: #0d9488; }
+  #s2 .sub { margin-top: 10px; font-size: 48px; font-weight: 700; }
+
+  /* 22 flags: a grid in scene 1, then the January ones drop into their day and the rest wait below */
+  .fl { position: absolute; left: 0; top: 0; width: 104px; height: 78px; margin: -39px 0 0 -52px; border-radius: 10px; object-fit: cover;
+        box-shadow: 0 6px 14px rgba(11,37,64,.22); z-index: 5; opacity: 0; }
+  .tile { position: absolute; top: 560px; width: 180px; height: 550px; border-radius: 30px; background: #fff; box-shadow: 0 16px 40px rgba(11,37,64,.14);
+          text-align: center; z-index: 4; opacity: 0; }
+  .tile .w { margin-top: 18px; font-size: 32px; font-weight: 700; color: #3b6b8a; }
+  .tile .n { font-family: var(--font-num); font-weight: 800; font-size: 76px; line-height: 1.05; }
+  .tile .m { font-size: 30px; font-weight: 700; color: #0d9488; }
+  .tile.full { border: 5px solid #0d9488; }
+  .tile .moon { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font-size: 46px; }
+  #rest { position: absolute; left: 90px; top: 1140px; width: 780px; text-align: center; font-size: 42px; font-weight: 700; color: #3b6b8a; opacity: 0; z-index: 4; }
+
+  /* Dotted map, no borders; pins sit on top, outside the edge fade */
+  #mapbox { position: absolute; left: 70px; top: 312px; width: 940px; height: 640px; overflow: hidden; opacity: 0; z-index: 1;
+    -webkit-mask-image: radial-gradient(ellipse 56% 58% at 50% 50%, #000 76%, transparent 100%); mask-image: radial-gradient(ellipse 56% 58% at 50% 50%, #000 76%, transparent 100%); }
+  #map { position: absolute; inset: 0; }
+  #pins { position: absolute; left: 70px; top: 312px; width: 940px; height: 640px; opacity: 0; z-index: 2; }
+  .pin, .ring { position: absolute; left: 0; top: 0; border-radius: 50%; }
+  .pin { width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(11,37,64,.3); }
+  .ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 5px solid #0d9488; opacity: 0; }
+
+  /* Date cards under the map */
+  .rows { position: absolute; left: 90px; top: 966px; width: 760px; padding: 20px; border-radius: 30px; background: rgba(255,255,255,.94);
+          box-shadow: 0 18px 44px rgba(11,37,64,.14); display: flex; flex-direction: column; gap: 14px; text-align: start; }
+  .grp { display: flex; align-items: stretch; gap: 20px; }
+  .dt { flex: 0 0 150px; min-height: 120px; border-radius: 22px; background: #0b2540; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .dt.jan { background: #0d9488; }
+  .dt .w { font-size: 28px; font-weight: 700; opacity: .92; }
+  .dt .n { font-family: var(--font-num); font-weight: 800; font-size: 56px; line-height: 1.05; }
+  .dt .m { font-size: 28px; font-weight: 700; }
+  .lns { display: flex; flex-direction: column; justify-content: center; }
+  .ln { display: flex; align-items: center; gap: 16px; height: 62px; white-space: nowrap; }
+  .ln img { width: 62px; height: 46px; border-radius: 7px; object-fit: cover; box-shadow: 0 3px 8px rgba(11,37,64,.2); }
+  .ln .c { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; font-size: 44px; }
+  .ln .p { font-size: 34px; font-weight: 700; color: #3b6b8a; }
+
+  /* Kuwait: 4.11 m of water against a 1.75 m angler */
+  .place { margin-top: 226px; display: flex; align-items: center; gap: 22px; font-size: 84px; }
+  .place img { width: 104px; height: 78px; border-radius: 10px; object-fit: cover; box-shadow: 0 6px 16px rgba(11,37,64,.2); }
+  #s5 .sub { margin-top: 4px; font-size: 44px; font-weight: 700; color: #3b6b8a; }
+  #s5 .cnt { margin-top: 6px; font-size: 70px; font-weight: 800; color: #0d9488; line-height: 1.1; }
+  #s5 .cnt .k { font-size: 160px; font-weight: 800; }
+  #s5 .sub2 { font-size: 46px; font-weight: 700; }
+  #s5 .chip { margin-top: 14px; padding: 8px 34px; border-radius: 999px; background: #0b2540; color: #fde68a; font-size: 38px; font-weight: 700; }
+  #kw { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; opacity: 0; }
+
+  #s9 .end { position: absolute; left: 90px; top: 990px; width: 760px; display: flex; flex-direction: column; align-items: center; }
+  #s9 .cm { padding: 18px 40px; border-radius: 999px; background: #0b2540; color: #fff; font-size: 46px; white-space: nowrap; }
+  #s9 .ans { margin-top: 28px; font-size: 52px; font-weight: 700; }
+  #s9 .soon { margin-top: 34px; padding: 10px 34px; border-radius: 999px; border: 3px solid #0d9488; color: #0d9488; font-size: 38px; font-weight: 700; background: rgba(255,255,255,.7); }
+
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(11,37,64,.15);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+  #bwaves { position: absolute; left: -1080px; bottom: 0; width: 3240px; height: 160px; pointer-events: none; z-index: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bwaves" viewBox="0 0 3240 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60c135-40 270-40 405 0s270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0 270-40 405 0 270 40 405 0v100H0z" fill="rgba(13,148,136,.10)"/>
+    <path id="bw2" d="M0 100c135-30 270-30 405 0s270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0 270-30 405 0 270 30 405 0v60H0z" fill="rgba(13,148,136,.16)"/>
+  </svg>
+
+  <div id="mapbox"><canvas id="map" width="940" height="640"></canvas></div>
+  <div id="pins"></div>
+
+  <div class="tile" style="left:690px"><div class="w">الخميس</div><div class="n">21</div><div class="m">يناير</div></div>
+  <div class="tile full" style="left:490px"><div class="moon">🌕</div><div class="w">الجمعة</div><div class="n">22</div><div class="m">يناير</div></div>
+  <div class="tile" style="left:290px"><div class="w">السبت</div><div class="n">23</div><div class="m">يناير</div></div>
+  <div class="tile" style="left:90px"><div class="w">الأحد</div><div class="n">24</div><div class="m">يناير</div></div>
+  <div id="rest">والدول الـ<span class="k">12</span> الباقية؟ انتظر…</div>
+
+  <svg id="kw" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".55"/><stop offset="1" stop-color="#0d8a99" stop-opacity=".8"/></linearGradient>
+      <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bb83"/><stop offset="1" stop-color="#a98552"/></linearGradient>
+    </defs>
+    <!-- angler, 175 cm at 1.4 px/cm -->
+    <g id="man" transform="translate(560 1420) scale(.933)" fill="none" stroke="#0b2540" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-20 0 L0 -112 L20 0" stroke-width="14"/>
+      <path d="M0 -112 L0 -210" stroke-width="22"/>
+      <path d="M0 -196 L-34 -140 M0 -196 L40 -150" stroke-width="11"/>
+      <path d="M40 -150 L170 -330" stroke="#334155" stroke-width="6"/>
+      <circle cx="0" cy="-238" r="24" fill="#0b2540" stroke="none"/>
+      <path d="M-28 -256 h56" stroke-width="8"/>
+    </g>
+    <path id="water" fill="url(#wat)"/>
+    <rect x="0" y="1420" width="1080" height="40" fill="url(#sand)"/>
+    <!-- tide staff, 0 at the low tide, 411 cm at the high tide -->
+    <rect x="262" y="832" width="22" height="590" rx="6" fill="#f4f8f9" stroke="#0b2540" stroke-width="3"/>
+    <g id="ticks" direction="rtl" font-family="Inter, 'Noto Kufi Arabic'" font-weight="800" font-size="34" fill="#0b2540" text-anchor="start"></g>
+    <g id="hiMark" opacity="0"><line x1="230" x2="320" y1="844.6" y2="844.6" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/></g>
+    <g direction="rtl" font-family="Inter, 'Noto Kufi Arabic'" font-weight="800" font-size="34" fill="#0b2540" text-anchor="end"><text id="manLb" x="606" y="1196" opacity="0">1.75 م</text></g>
+  </svg>
+
+  <div class="scene" id="s1">
+    <div class="d ttl">أفضل يوم صيد لك</div>
+    <div class="yr">2027</div>
+    <div class="pill">معروف من الآن 📅</div>
+  </div>
+  <div class="scene" id="s2">
+    <div class="d big"><span class="k">10</span> دول عربية</div>
+    <div class="sub">في <span class="k">4</span> أيام من يناير · حول البدر</div>
+  </div>
+  <div class="scene" id="s3"><div class="d hd">يناير <span class="k">2027</span> · أسبوع البدر 🌕</div></div>
+  <div class="scene" id="s4"><div class="d hd">يناير <span class="k">2027</span> · بعد البدر</div></div>
+  <div class="scene" id="s5">
+    <div class="d place"><img src="../../public/flags/kw.svg" alt="">الكويت</div>
+    <div class="sub">الأحد <span class="k">24</span> يناير <span class="k">2027</span></div>
+    <div class="cnt"><span class="k" id="kn">0</span> سم</div>
+    <div class="sub2">بين الجزر والمد في يوم واحد</div>
+    <div class="chip">أكبر فرق في <span class="k">63</span> ميناءً عربياً</div>
+  </div>
+  <div class="scene" id="s6"><div class="d hd">والبقية؟</div></div>
+  <div class="scene" id="s7"><div class="d hd">يوليو وأغسطس ☀️</div></div>
+  <div class="scene" id="s8"><div class="d hd">سبتمبر وأكتوبر</div></div>
+  <div class="scene" id="s9">
+    <div class="d hd">ميناؤك ليس هنا؟</div>
+    <div class="end">
+      <div class="d cm">اكتب اسمه في التعليقات 👇</div>
+      <div class="ans">ونقول لك يومه في <span class="k">2027</span></div>
+      <div class="soon">📅 تقويم <span class="k">2027</span> لميناءك · قريباً</div>
+    </div>
+  </div>
+
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+</div>
+
+<script src="../video/video-28-new-ports-2/map.js"></script>
+<script>
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var out = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var seg = function (t, a, b, f) { return (f || ease)((t - a) / (b - a)); };
+  var vis = function (t, a, b, d) { d = d || .4; return Math.min(seg(t, a, a + d, out), 1 - seg(t, b - d, b)); };
+  var show = function (el, o, dy) { el.style.opacity = o; el.style.transform = 'translateY(' + (dy || 0) + 'px)'; };
+  var lerp = function (a, b, p) { return a + (b - a) * p; };
+
+  // Scene boundaries in design seconds (voiceover.mjs reads this line)
+  var DESIGN = [0, 3.6, 10, 17, 23, 28.5, 36.5, 44, 50.5, 56];
+  var D = DESIGN;
+
+  var WD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var MO = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  // [country, flag, port on screen, port id, month, day, weekday, scene]: best day of 2027 (calendar ranking), in the order the voice reads them
+  var C = [
+    ['عُمان', 'om', 'مسقط', 'muscat', 1, 21, 4, 3],
+    ['السعودية', 'sa', 'جدة', 'jeddah', 1, 22, 5, 3],
+    ['مصر', 'eg', 'الإسكندرية', 'alexandria', 1, 22, 5, 3],
+    ['الجزائر', 'dz', 'العاصمة', 'algiers', 1, 22, 5, 3],
+    ['الإمارات', 'ae', 'دبي', 'dubai', 1, 23, 6, 4],
+    ['لبنان', 'lb', 'بيروت', 'beirut', 1, 23, 6, 4],
+    ['سوريا', 'sy', 'اللاذقية', 'latakia', 1, 23, 6, 4],
+    ['الأردن', 'jo', 'العقبة', 'aqaba', 1, 23, 6, 4],
+    ['الكويت', 'kw', '', 'kuwait-city', 1, 24, 0, 4],
+    ['السودان', 'sd', 'بورتسودان', 'port-sudan', 1, 24, 0, 4],
+    ['فلسطين', 'ps', 'غزة', 'gaza', 2, 21, 0, 6],
+    ['اليمن', 'ye', 'عدن', 'aden', 6, 5, 6, 6],
+    ['جيبوتي', 'dj', '', 'djibouti', 6, 5, 6, 6],
+    ['العراق', 'iq', 'أم قصر', 'umm-qasr', 6, 7, 1, 6],
+    ['تونس', 'tn', 'حلق الوادي', 'tunis', 7, 2, 5, 7],
+    ['قطر', 'qa', 'الدوحة', 'doha', 7, 5, 1, 7],
+    ['البحرين', 'bh', 'المنامة', 'manama', 8, 4, 3, 7],
+    ['ليبيا', 'ly', 'طرابلس', 'tripoli-ly', 8, 4, 3, 7],
+    ['المغرب', 'ma', 'الدار البيضاء', 'casablanca', 9, 1, 3, 8],
+    ['موريتانيا', 'mr', 'نواكشوط', 'nouakchott', 9, 1, 3, 8],
+    ['الصومال', 'so', 'مقديشو', 'mogadishu', 10, 2, 6, 8],
+    ['جزر القمر', 'km', 'موروني', 'moroni', 10, 2, 6, 8]
+  ].map(function (r, i) { return { i: i, ar: r[0], cc: r[1], port: r[2], id: r[3], m: r[4], d: r[5], wd: r[6], sc: r[7] }; });
+
+  var M = window.MAP, byId = {};
+  M.ports.forEach(function (p) { byId[p.id] = p; });
+  C.forEach(function (c) { c.lat = byId[c.id].lat; c.lon = byId[c.id].lon; });
+
+  // --- Scene 1 grid (west to east, left to right) and scene 2 places (January day tiles, the rest in a row below)
+  var flagsBox = $('#stage');
+  var west = C.slice().sort(function (a, b) { return a.lon - b.lon; });
+  west.forEach(function (c, k) {
+    var row = Math.floor(k / 6), col = k % 6, n = row < 3 ? 6 : 4;
+    c.gx = 480 + (col - (n - 1) / 2) * 130; c.gy = 820 + row * 112; c.gi = k;
+  });
+  var stack = [0, 0, 0, 0], restN = 0;
+  C.forEach(function (c) {
+    if (c.m === 1) { var day = c.d - 21; c.tx = [780, 580, 380, 180][day]; c.ty = 790 + stack[day]++ * 90; c.ts = 1; }
+    else { c.tx = 480 + (restN++ - 5.5) * 70; c.ty = 1250; c.ts = .6; }
+    c.fl = document.createElement('img'); c.fl.className = 'fl'; c.fl.src = '../../public/flags/' + c.cc + '.svg'; c.fl.alt = '';
+    flagsBox.appendChild(c.fl);
+  });
+
+  // --- Date cards: one card per scene, one block per date
+  [3, 4, 6, 7, 8].forEach(function (s) {
+    var list = C.filter(function (c) { return c.sc === s; }), html = '', groups = [];
+    list.forEach(function (c) {
+      var g = groups[groups.length - 1];
+      if (!g || g.m !== c.m || g.d !== c.d) groups.push(g = { m: c.m, d: c.d, wd: c.wd, items: [] });
+      g.items.push(c);
+    });
+    groups.forEach(function (g) {
+      html += '<div class="grp"><div class="dt' + (g.m === 1 ? ' jan' : '') + '"><div class="w">' + WD[g.wd] + '</div><div class="n">' + g.d + '</div><div class="m">' + MO[g.m - 1] + '</div></div><div class="lns">';
+      g.items.forEach(function (c) {
+        html += '<div class="ln" data-i="' + c.i + '"><img src="../../public/flags/' + c.cc + '.svg" alt=""><span class="c">' + c.ar + '</span>' + (c.port ? '<span class="p">' + c.port + '</span>' : '') + '</div>';
+      });
+      html += '</div></div>';
+    });
+    var box = document.createElement('div'); box.className = 'rows'; box.innerHTML = html; $('#s' + s).appendChild(box);
+    // Lines appear in the order the voice reads them, across the first 70 % of the scene
+    var a = D[s - 1], b = D[s], L = list.length;
+    list.forEach(function (c, k) { c.rt = a + .35 + k * ((b - a) * .7 - .35) / Math.max(1, L - 1); c.ln = $('#s' + s + ' .ln[data-i="' + c.i + '"]'); });
+    $$('#s' + s + ' .grp').forEach(function (el, k) { el.firstChild.dataset.rt = groups[k].items[0].rt; });
+  });
+
+  // --- Dotted map (fixed view of the whole Arab world, Morocco to Oman, Algiers to the Comoros)
+  var CW = 940, CH = 640, VIEW = [21.5, 12.8, 86];
+  var PAD = 600, mask = document.createElement('canvas'); mask.width = M.w; mask.height = M.h + PAD;
+  var mc = mask.getContext('2d');
+  mc.fillStyle = '#00f'; mc.fill(new Path2D(M.other)); mc.fillStyle = '#f00'; mc.fill(new Path2D(M.arab));
+  var MD = mc.getImageData(0, 0, mask.width, mask.height).data;
+  var land = function (x, y) {
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= mask.width || y >= mask.height) return 0;
+    var i = (y * mask.width + x) * 4; return MD[i] > 128 ? 2 : MD[i + 2] > 128 ? 1 : 0;
+  };
+  var px = function (lon) { return (lon - M.L0) * M.K * M.C; }, py = function (lat) { return (M.B1 - lat) * M.K; };
+  var VW = VIEW[2] * M.K * M.C, VH = VW * CH / CW, vx = px(VIEW[0]) - VW / 2, vy = py(VIEW[1]) - VH / 2, sc = CW / VW;
+  var where = function (c) { return [(px(c.lon) - vx) * sc, (py(c.lat) - vy) * sc]; };
+  // Arab land teal, other land pale blue; coast dots stronger so the shape reads
+  var INLAND_C = [0, [96, 135, 165, .16], [13, 148, 136, .30]], COAST_C = [0, [80, 120, 155, .32], [13, 148, 136, .78]];
+  var dots = [], F = 44;
+  for (var i = Math.floor(vx / F); i * F <= vx + VW; i++) for (var j = Math.floor(vy / F); j * F <= vy + VH; j++) {
+    var X = i * F, Y = j * F, lc = land(X, Y);
+    if (!lc) continue;
+    var coast = !land(X + F, Y) || !land(X - F, Y) || !land(X, Y + F) || !land(X, Y - F);
+    dots.push({ x: (X - vx) * sc, y: (Y - vy) * sc, col: (coast ? COAST_C : INLAND_C)[lc], ph: i * .9 + j * 1.7 });
+  }
+  var ctx = $('#map').getContext('2d');
+  function drawMap(t) {
+    ctx.clearRect(0, 0, CW, CH);
+    dots.forEach(function (q) {
+      var a = q.col[3] * (.8 + .2 * Math.sin(q.ph + t * 1.6));
+      ctx.fillStyle = 'rgba(' + q.col[0] + ',' + q.col[1] + ',' + q.col[2] + ',' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(q.x, q.y, 4.6, 0, 6.2832); ctx.fill();
+    });
+  }
+  C.forEach(function (c) {
+    var xy = where(c);
+    c.ring = document.createElement('div'); c.ring.className = 'ring'; $('#pins').appendChild(c.ring);
+    c.pin = document.createElement('div'); c.pin.className = 'pin'; $('#pins').appendChild(c.pin);
+    c.xy = xy;
+    c.ring.style.borderColor = c.m === 1 ? '#0d9488' : '#0b2540';
+  });
+
+  // --- Kuwait staff ticks (1.4 px per cm, 0 at y 1420)
+  var tk = '';
+  for (var m = 1; m <= 4; m++) { var y = 1420 - m * 140; tk += '<line x1="238" x2="262" y1="' + y + '" y2="' + y + '" stroke="#0b2540" stroke-width="5"/><text x="226" y="' + (y + 12) + '">' + m + ' م</text>'; }
+  $('#ticks').innerHTML = tk;
+
+  function drawAt(t) {
+    $('#bwaves').style.transform = 'translateX(' + ((t * 40) % 810) + 'px)';
+    $('#bw2').style.transform = 'translateX(' + (-(t * 28) % 810) + 'px)';
+
+    var so = [1 - seg(t, D[1] - .4, D[1])];
+    for (var n = 1; n < 8; n++) so.push(vis(t, D[n], D[n + 1]));
+    so.push(seg(t, D[8], D[8] + .5, out));
+    so.forEach(function (o, n) { $('#s' + (n + 1)).style.opacity = o; });
+
+    // Scene 1: the hook is up at frame 1 with a small pop; the year and the pill follow
+    var h1 = seg(t, 0, .35, out);
+    $('#s1 .ttl').style.transform = 'scale(' + (1.1 - .1 * h1) + ')';
+    $('#s1 .yr').style.transform = 'scale(' + (.7 + .3 * seg(t, .1, .5, out)) + ')';
+    show($('#s1 .pill'), seg(t, .6, 1), 24 * (1 - seg(t, .6, 1.1, out)));
+
+    // Flags: pop into the grid from frame 1, then the January ten drop into their day, the other twelve wait below
+    var fo = 1 - seg(t, D[2] - .4, D[2]);
+    C.forEach(function (c) {
+      var pop = out((t + .3 - c.gi * .045) / .35);
+      var mv = seg(t, D[1] + 1.1 + c.i * .04, D[1] + 2.1 + c.i * .04);
+      var x = lerp(c.gx, c.tx, mv), y = lerp(c.gy, c.ty, mv) - 60 * Math.sin(Math.PI * mv), s = lerp(1, c.ts, mv) * (.4 + .6 * pop);
+      c.fl.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+      c.fl.style.opacity = fo * pop * (c.m === 1 ? 1 : 1 - .5 * mv);
+      c.fl.style.filter = c.m === 1 ? 'none' : 'grayscale(' + (.8 * mv) + ')';
+    });
+    $$('.tile').forEach(function (el, k) { var a = D[1] + .5 + k * .12; el.style.opacity = fo * seg(t, a, a + .4); el.style.transform = 'translateY(' + (40 * (1 - seg(t, a, a + .5, out))) + 'px)'; });
+    $('#rest').style.opacity = fo * seg(t, D[1] + 2.3, D[1] + 2.8);
+
+    // Map: scenes 3–4, then again from scene 6 to the end (Kuwait has the screen in scene 5)
+    var mo = t < D[4] ? vis(t, D[2], D[4]) : seg(t, D[5], D[5] + .5, out);
+    $('#mapbox').style.opacity = mo; $('#pins').style.opacity = mo;
+    if (mo > 0) drawMap(t);
+    C.forEach(function (c) {
+      var on = seg(t, c.rt, c.rt + .3, out), act = t >= c.rt && t < D[c.sc] ? 1 : 0, end = t >= D[8] ? 1 : 0;
+      var pulse = end ? .12 * Math.sin(t * 3 + c.i) : 0;
+      c.pin.style.background = on > .5 ? (c.m === 1 ? '#0d9488' : '#0b2540') : '#94a3b8';
+      c.pin.style.opacity = .55 + .45 * on;
+      c.pin.style.transform = 'translate(' + c.xy[0] + 'px,' + c.xy[1] + 'px) scale(' + (.8 + .45 * on - .2 * on * (1 - act) + pulse) + ')';
+      var r = (t * .9 + c.i * .13) % 1;
+      c.ring.style.opacity = act * (1 - r) * on;
+      c.ring.style.transform = 'translate(' + c.xy[0] + 'px,' + c.xy[1] + 'px) scale(' + (.4 + r) + ')';
+      if (c.ln) { var o = seg(t, c.rt, c.rt + .35, out); c.ln.style.opacity = o; c.ln.style.transform = 'translateX(' + (-30 * (1 - o)) + 'px)'; }
+    });
+    $$('.rows .dt').forEach(function (el) { var a = +el.dataset.rt - .1; el.style.opacity = seg(t, a, a + .3); el.style.transform = 'scale(' + (.85 + .15 * seg(t, a, a + .4, out)) + ')'; });
+    $$('.rows').forEach(function (el) { var a = D[+el.parentNode.id.slice(1) - 1]; el.style.transform = 'translateY(' + (50 * (1 - seg(t, a, a + .5, out))) + 'px)'; });
+
+    // Scene 5: Kuwait, the water climbs 411 cm past a 1.75 m angler while the count runs
+    var ko = vis(t, D[4], D[5]);
+    $('#kw').style.opacity = ko;
+    var lv = 411 * seg(t, D[4] + .7, D[4] + 3.4), wy = 1420 - lv * 1.4, dpath = 'M0 ' + wy;
+    for (var x = 0; x <= 1080; x += 40) dpath += ' L' + x + ' ' + (wy + 9 * Math.sin(x / 70 + t * 3));
+    $('#water').setAttribute('d', dpath + ' L1080 1440 L0 1440 Z');
+    $('#kn').textContent = Math.round(lv);
+    $('#hiMark').setAttribute('opacity', seg(t, D[4] + 3.3, D[4] + 3.6));
+    $('#manLb').setAttribute('opacity', seg(t, D[4] + .4, D[4] + .8) * (1 - seg(t, D[4] + 1.6, D[4] + 2)));
+    show($('#s5 .chip'), seg(t, D[4] + 3.4, D[4] + 3.8), 20 * (1 - seg(t, D[4] + 3.4, D[4] + 3.9, out)));
+
+    // Scene 9: the ask, then the answer, then the calendar teaser
+    $$('#s9 .end > div').forEach(function (el, k) { var a = D[8] + .4 + k * .7; show(el, seg(t, a, a + .4), 24 * (1 - seg(t, a, a + .5, out))); });
+  }
+
+  // Timeline remap: scenes designed on DESIGN; a voiceover can stretch them to REAL.
+  var REAL = DESIGN.slice();
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.renderAt = function (t) {
+    var i = 0;
+    while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var p = Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]));
+    drawAt(DESIGN[i] + p * (DESIGN[i + 1] - DESIGN[i]) + Math.max(0, t - REAL[REAL.length - 1]));
+  };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  var q = new URLSearchParams(location.search);
+  window.renderAt(q.has('t') ? +q.get('t') : 0);
+</script>
+</body>
+</html>

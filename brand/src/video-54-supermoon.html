@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Video 54: Supermoon, the strongest tide comes later</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&display=block');
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #01040b; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #01040b; }
+  #bg { position: absolute; inset: 0; z-index: 0; }
+  #ft, #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #ft { z-index: 1; } #gl { z-index: 2; }
+  #ov { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  #vig { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+         background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,4,12,.55) 100%),
+                     linear-gradient(to bottom, rgba(1,6,16,.55) 0, rgba(1,6,16,0) 300px, rgba(1,6,16,0) 1180px, rgba(1,6,16,.75) 1560px, rgba(1,6,16,.9) 1920px); }
+  #grain { position: absolute; inset: -64px; z-index: 7; pointer-events: none; opacity: .075; mix-blend-mode: overlay; }
+  #flash { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: #fff; opacity: 0; }
+  #black { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: #01040b; opacity: 0; }
+
+  .k { font-family: var(--font-num); direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+  .d { font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 800; }
+  .el { position: absolute; opacity: 0; white-space: nowrap; will-change: transform, opacity; }
+  .center { left: 50%; transform: translateX(-50%); }
+
+  #brandbar { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); z-index: 9; display: flex; align-items: center; gap: 14px;
+              padding: 10px 28px 10px 12px; border-radius: 40px; background: rgba(255,255,255,.92); box-shadow: 0 10px 30px rgba(0,0,0,.35);
+              direction: ltr; font-family: var(--font-num); font-weight: 800; font-size: 36px; color: #0b2540; white-space: nowrap; }
+  #brandbar img { width: 56px; height: 56px; }
+  #brandbar b { color: #0d9488; }
+
+  /* titles */
+  .t-xl { font-size: 150px; line-height: 1.1; color: #fff; text-shadow: 0 0 40px rgba(253,230,138,.35), 0 8px 30px rgba(0,0,0,.6); }
+  .t-l  { font-size: 84px; line-height: 1.2; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.6); }
+  .t-m  { font-size: 58px; line-height: 1.25; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.7); }
+  .sand { color: #fde68a; } .lagoon { color: #2dd4bf; } .coral { color: #fb7185; } .mist { color: #9fb3c8; }
+  .pill { display: inline-flex; align-items: center; gap: 16px; padding: 14px 34px; border-radius: 999px; font-size: 46px; font-weight: 700;
+          background: rgba(13,148,136,.92); color: #fff; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+  .pill.dark { background: rgba(6,20,38,.78); border: 2px solid rgba(45,212,191,.55); }
+  .pill.sandp { background: #fde68a; color: #0b2540; }
+  .tag { display: inline-block; padding: 8px 22px; border-radius: 14px; font-size: 38px; font-weight: 700; color: #fff;
+         background: rgba(6,20,38,.8); border: 2px solid rgba(255,255,255,.18); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .tag.big { font-size: 50px; padding: 12px 28px; }
+  .tag.teal { border-color: #2dd4bf; } .tag.gold { border-color: #fde68a; color: #fde68a; } .tag.grey { border-color: #64748b; color: #cbd5e1; }
+  .lbl { transform: translate(-50%, -50%); }
+  .credit { position: absolute; left: 40px; top: 1338px; z-index: 9; direction: ltr; font-family: var(--font-num); font-size: 22px; font-weight: 600;
+            color: rgba(255,255,255,.72); text-shadow: 0 1px 4px rgba(0,0,0,.9); opacity: 0; white-space: nowrap; }
+
+  /* subtitles */
+  #sub { position: absolute; left: 50%; top: 1390px; transform: translateX(-50%); z-index: 9; max-width: 980px; text-align: center;
+         font-family: 'Noto Kufi Arabic', var(--font-display); font-weight: 700; font-size: 50px; line-height: 1.45; color: #fff; opacity: 0;
+         padding: 10px 30px; border-radius: 22px; background: rgba(2,10,22,.55); white-space: normal; width: max-content; }
+  #sub .k { font-weight: 800; color: #fde68a; }
+
+  /* scene bits */
+  #hookT1 { top: 300px; } #hookT2 { top: 520px; } #hookT3 { top: 1050px; }
+  #counter { top: 270px; text-align: center; }
+  #counter .num { font-size: 132px; font-weight: 800; color: #fff; text-shadow: 0 0 34px rgba(45,212,191,.45); }
+  #counter .u { font-size: 54px; color: #9fb3c8; font-family: 'Noto Kufi Arabic'; font-weight: 700; }
+  .scale-note { font-size: 26px; color: rgba(255,255,255,.6); font-family: 'Noto Kufi Arabic'; font-weight: 600; }
+  .stamp { padding: 22px 40px; border: 6px solid #fb7185; border-radius: 26px; color: #fff; background: rgba(120,18,40,.62);
+           font-size: 56px; line-height: 1.3; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+  .day { width: 310px; padding: 26px 20px; border-radius: 30px; text-align: center; color: #fff; background: rgba(6,20,38,.82);
+         border: 3px solid rgba(45,212,191,.7); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .day .n { font-size: 52px; } .day .dt { font-size: 92px; font-weight: 800; color: #fde68a; line-height: 1.1; }
+  .day .r { margin-top: 10px; font-size: 34px; color: #2dd4bf; }
+  .dots { display: flex; gap: 10px; justify-content: center; margin-top: 12px; direction: ltr; }
+  .dots i { width: 26px; height: 26px; border-radius: 50%; background: #15803d; box-shadow: 0 0 12px rgba(34,197,94,.7); }
+  .url { font-family: var(--font-num); font-weight: 800; font-size: 74px; color: #2dd4bf; direction: ltr; }
+  .arc { position: absolute; border: 5px solid #2dd4bf; border-radius: 50%; box-shadow: 0 0 24px rgba(45,212,191,.8), inset 0 0 18px rgba(45,212,191,.5); }
+  #fish { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 4; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <canvas id="ft" width="1080" height="1920"></canvas>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <svg id="fish" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+  <div id="ov"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="black"></div>
+  <div id="flash"></div>
+  <div id="brandbar"><img src="../logo/arabtides-mark.svg" alt=""><span>Arab<b>Tides</b></span></div>
+  <div id="sub"></div>
+  <div id="credit" class="credit"></div>
+</div>
+<script src="vendor/three-0.160.0.global.js"></script>
+<script src="../video/video-54-supermoon/tex.js"></script>
+<script src="../video/video-54-supermoon/data.js"></script>
+<script>
+(function () {
+  // Scene starts (s). The voiceover (eleven_v3 + ar, x1.15, FIRST_LEAD 0.15) sized them; voiceover.mjs keeps them as they are.
+  var DESIGN = [0, 5.404, 14.215, 22.056, 29.193, 40.156, 47.505, 56.858, 64.611, 70.92, 78.823, 85.471, 92.613, 100.656];
+  var VOICE = [4.80, 8.01, 7.04, 6.34, 10.16, 6.55, 8.55, 6.95, 5.51, 7.10, 5.85, 6.34, 6.34];
+  var LEAD = VOICE.map(function (_, i) { return i === 0 ? 0.15 : i === VOICE.length - 1 ? 0.45 : 0.35; });
+  var SUBS = [
+    null,
+    ['القمر يدور حولنا في مدار بيضاوي.', 'في بدر مايو كان على بعد <span class="k">406</span> آلاف كيلومتر.'],
+    ['ويوم الثلاثاء يقترب إلى <span class="k">361</span> ألفاً:', 'أقرب بدر في السنة حتى الآن.'],
+    ['يبدو أكبر قليلاً…', 'لكن الأهم أنه يشدّ البحر أقوى،', 'والشمس معه على خطّ واحد.'],
+    ['في الكويت: أسبوع بدر مايو،', '<span class="k">3.22</span> م بين المدّ والجزر.', 'وهذا الأسبوع: <span class="k">4.23</span> م.'],
+    ['لكن انظر إلى الأيام:', 'البدر يوم الثلاثاء،', 'والمدّ يبلغ قمّته بعده بيومين.'],
+    ['البحر يتأخّر عن القمر.', 'في <span class="k">51</span> ميناءً عربياً من <span class="k">63</span>،', 'القمّة بين الأربعاء والجمعة.'],
+    ['وفي عدن وجيبوتي وبربرة', 'والمكلا والشحر ومقديشو:', 'أكبر مدّ في السنة كلّها.'],
+    ['والماء الذي يتحرّك بهذه القوّة', 'يحمل الطعام،', 'فتقترب الأسماك من الشاطئ.'],
+    ['وفي الجزر، ينحسر البحر', 'أبعد من المعتاد:', 'انظر أين الصخور والحفر', 'التي يختبئ فيها السمك.'],
+    ['لكن الماء يعود بسرعة،', 'ويقطع طريق الرجوع.', 'ارجع من الصخور', 'قبل المدّ العالي بساعة.'],
+    ['أيامك هذا الأسبوع:', 'من الثلاثاء إلى الخميس.', 'افتح جدول ميناءك', 'على عرب تايدز.'],
+    null
+  ];
+  var CREDITS = {
+    0: 'Moon: NASA LRO (public domain)',
+    1: 'Earth and Moon: NASA (public domain)',
+    2: 'Earth and Moon: NASA (public domain)',
+    3: 'Moon: NASA LRO (public domain). Bulge exaggerated',
+    6: 'Earth: NASA Blue Marble / Black Marble (public domain)',
+    7: 'Earth: NASA Blue Marble / Black Marble (public domain)',
+    8: 'Footage: Judson McCranie, CC BY-SA 4.0, via Wikimedia Commons',
+    9: 'Footage: Pansosh, CC0, via Wikimedia Commons',
+    10: 'Footage: Gregory Keenan, CC BY 3.0, via Wikimedia Commons',
+    11: 'Footage: Joe Mabel, CC BY-SA 4.0, via Wikimedia Commons',
+    12: 'Moon: NASA LRO (public domain)'
+  };
+
+  var D = window.DATA, $ = function (id) { return document.getElementById(id); };
+  var W = 1080, H = 1920;
+  var clamp = function (x, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, x)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  var eio = function (t) { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var eout = function (t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+  var back = function (t) { t = clamp(t); var c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  // ---------- overlay elements ----------
+  var ov = $('ov');
+  function el(html, cls, css) { var e = document.createElement('div'); e.className = 'el ' + (cls || ''); e.innerHTML = html; if (css) e.style.cssText += css; ov.appendChild(e); return e; }
+  function show(e, o, tf) { e.style.opacity = o; if (tf !== undefined) e.style.transform = tf; }
+  // pop in at local time a (s), out at b (s)
+  function pop(e, lt, a, b, base) {
+    base = base || '';
+    var i = eout((lt - a) / 0.45), o = b === undefined ? 1 : 1 - sm(b, b + 0.3, lt);
+    var s = lt < a ? 0 : i * o;
+    show(e, s, base + ' translateY(' + ((1 - i) * 40) + 'px) scale(' + (0.92 + 0.08 * back((lt - a) / 0.5)) + ')');
+  }
+  var all = [];
+  function E(html, cls, css) { var e = el(html, cls, css); all.push(e); return e; }
+
+  // S0 hook
+  var hook1 = E('<span class="d t-xl">قمرٌ عملاق</span>', 'center', 'top:300px;');
+  var hook2 = E('<span class="pill d"><span>الثلاثاء</span><span class="k">24</span><span>نوفمبر</span></span>', 'center', 'top:500px;');
+  var hook3 = E('<div class="d t-l" style="text-align:center;padding:18px 44px;border-radius:30px;background:rgba(2,10,22,.62);box-shadow:0 18px 50px rgba(0,0,0,.45)">لكن أقوى مدّ<br><span class="sand">ليس يوم الثلاثاء</span></div>', 'center', 'top:930px;');
+  // S1/S2 orbit
+  var oTitle = E('<span class="d t-m">القمر <span class="lagoon">يقترب</span> و<span class="sand">يبتعد</span></span>', 'center', 'top:250px;');
+  var oNote = E('<span class="scale-note">الأحجام مكبّرة للتوضيح · المسافات بمقياس حقيقي</span>', 'center', 'top:1285px;');
+  var lMay = E('<span class="tag"><span>بدر مايو</span> · <span class="k">406,096</span> كم</span>', 'lbl');
+  var lEarth = E('<span class="tag teal">الأرض</span>', 'lbl');
+  var lOrbit = E('<span class="tag grey">مدار بيضاوي</span>', 'lbl');
+  var counter = E('<div><span class="k" id="cnum" style="font-size:120px;font-weight:800;color:#fff;text-shadow:0 0 34px rgba(45,212,191,.5)">406,096</span> <span class="d" style="font-size:52px;color:#9fb3c8">كم</span></div><div class="d" style="font-size:44px;color:#fb7185;margin-top:-6px" id="cdiff"></div>', 'center', 'top:500px;text-align:center;');
+  var lNov = E('<span class="tag gold big"><span>الثلاثاء 24 نوفمبر</span></span>', 'lbl');
+  var closest = E('<span class="pill d sandp">أقرب بدر في <span class="k">2026</span> حتى الآن</span>', 'center', 'top:1050px;');
+  // S3 size + pull
+  var sTitle = E('<span class="d t-m">نفس البدر… <span class="sand">أكبر بـ<span class="k">12%</span></span></span>', 'center', 'top:260px;');
+  var sMay = E('<div class="d" style="text-align:center;font-size:44px;color:#cbd5e1">مايو<br><span class="k" style="font-size:36px">406,096 km</span></div>', 'lbl');
+  var sNov = E('<div class="d" style="text-align:center;font-size:44px;color:#fde68a">نوفمبر<br><span class="k" style="font-size:36px">361,068 km</span></div>', 'lbl');
+  var pTitle = E('<span class="d t-m">شدّ القمر للبحر <span class="lagoon k">+42%</span></span>', 'center', 'top:250px;');
+  var pSub = E('<span class="tag">مقارنةً ببدر مايو</span>', 'center', 'top:350px;');
+  var pSun = E('<span class="tag gold">الشمس</span>', 'lbl');
+  var pMoon = E('<span class="tag">القمر</span>', 'lbl');
+  var pLine = E('<span class="pill dark d">على خطٍّ واحد</span>', 'center', 'top:1200px;');
+  // S4 Kuwait gauges
+  var kTitle = E('<span class="d t-m"><img src="../../public/flags/kw.svg" style="height:52px;border-radius:6px;vertical-align:-6px;margin-inline-end:16px">الكويت</span>', 'center', 'top:250px;');
+  var kSub = E('<span class="tag">أكبر فرق بين المدّ والجزر في يوم</span>', 'center', 'top:350px;');
+  var kMayL = E('<div class="d" style="text-align:center;font-size:40px;color:#cbd5e1">أسبوع<br>بدر مايو</div>', 'lbl');
+  var kNovL = E('<div class="d" style="text-align:center;font-size:40px;color:#fde68a">هذا<br>الأسبوع</div>', 'lbl');
+  var kMayV = E('<span class="tag big"><span class="k" id="kmv">0.00</span> م</span>', 'lbl');
+  var kNovV = E('<span class="tag big gold"><span class="k" id="knv">0.00</span> م</span>', 'lbl');
+  var kDiff = E('<span class="pill d"><span class="k">+1.01</span> م</span>', 'lbl');
+  var kMan = E('<span class="scale-note">صيّاد <span class="k">1.75</span> م</span>', 'lbl');
+  var kTicks = [1, 2, 3, 4].map(function (m) { return E('<span class="k" style="font-size:28px;color:rgba(255,255,255,.55)">' + m + ' m</span>', 'lbl'); });
+  // S5 ribbon
+  var rTitle = E('<span class="d t-m"><img src="../../public/flags/ma.svg" style="height:52px;border-radius:6px;vertical-align:-6px;margin-inline-end:16px">الدار البيضاء · هذا الأسبوع</span>', 'center', 'top:250px;');
+  var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var casaR = D.detail.casablanca.map(function (x) { return x.r; });
+  var rDay = DAYS.map(function (n, i) { return E('<div style="text-align:center"><div class="d" style="font-size:34px;color:#fff">' + n + ' <span class="k">' + (22 + i) + '</span></div><div class="k" style="font-size:30px;color:#9fb3c8">' + casaR[i] + ' cm</div></div>', 'lbl'); });
+  var rMoon = E('<div style="text-align:center"><svg width="110" height="110" viewBox="0 0 110 110"><defs><radialGradient id="mg"><stop offset="0" stop-color="#fffbe8"/><stop offset=".7" stop-color="#fde68a"/><stop offset="1" stop-color="#f5c542"/></radialGradient></defs><circle cx="55" cy="55" r="40" fill="url(#mg)" style="filter:drop-shadow(0 0 18px #fde68a)"/></svg><div class="tag gold">البدر</div></div>', 'lbl');
+  var rPeak = E('<div style="text-align:center"><span class="pill d sandp">القمّة · <span class="k">303</span> سم</span><div style="font-size:60px;color:#fde68a;line-height:1">▼</div></div>', 'lbl');
+  // S6/S7 globe
+  var gTitle = E('<span class="d t-m">متى تبلغ القمّة؟</span>', 'center', 'top:250px;');
+  var gCount = E('<div style="text-align:center"><span class="k" style="font-size:150px;font-weight:800;color:#2dd4bf;text-shadow:0 0 40px rgba(45,212,191,.6)" id="gnum">0</span><span class="k" style="font-size:70px;color:#9fb3c8"> / 63</span><div class="d" style="font-size:44px;color:#fff">ميناءً: القمّة <span class="lagoon">بعد البدر</span></div></div>', 'center', 'top:1000px;');
+  var gLeg = E('<div style="display:flex;gap:22px;direction:rtl"><span class="tag teal">الأربعاء – الجمعة</span><span class="tag grey">الثلاثاء</span></div>', 'center', 'top:345px;');
+  var yTitle = E('<span class="d t-m">أكبر مدّ في <span class="sand k">2026</span> كلّها</span>', 'center', 'top:250px;');
+  var RANK1 = ['aden', 'djibouti', 'berbera', 'mukalla', 'shihr', 'mogadishu'];
+  var rankLbl = {};
+  RANK1.forEach(function (id) {
+    var p = D.ports.find(function (q) { return q.id === id; });
+    rankLbl[id] = E('<span class="tag gold" style="font-size:34px">' + p.name + ' <span class="k">' + (p.nov.r / 100).toFixed(2) + ' m</span></span>', 'lbl');
+  });
+  var gKw = E('<span class="tag" style="font-size:32px">الكويت <span class="k">4.23 m</span></span>', 'lbl');
+  // S8 rising
+  var fTitle = E('<span class="d t-l" style="text-align:center">ماءٌ يتحرّك<br><span class="lagoon">= طعامٌ يتحرّك</span></span>', 'center', 'top:260px;text-align:center;');
+  // S9 low tide
+  var lTitle = E('<span class="d t-l">الجزر <span class="sand">أبعد</span> من المعتاد</span>', 'center', 'top:260px;');
+  var arcA = E('', 'arc', 'width:260px;height:120px;'); var arcB = E('', 'arc', 'width:200px;height:96px;');
+  var arcAL = E('<span class="tag teal">قاعٌ مكشوف</span>', 'lbl'); var arcBL = E('<span class="tag teal">صخور وحُفَر</span>', 'lbl');
+  var tip = E('<span class="pill dark d">احفظ المكان… وعُد إليه مع المدّ</span>', 'center', 'top:1200px;');
+  // S10 flood
+  var wTitle = E('<span class="d t-l">الماء <span class="coral">يعود بسرعة</span></span>', 'center', 'top:260px;');
+  var stamp = E('<div class="stamp d">ارجع من الصخور<br>قبل المدّ العالي <span class="sand">بساعة</span></div>', 'center', 'top:1020px;');
+  // S11 days
+  var dTitle = E('<span class="d t-l">أيامك <span class="sand">هذا الأسبوع</span></span>', 'center', 'top:260px;');
+  var dCards = [['الثلاثاء', 24, 'البدر'], ['الأربعاء', 25, ''], ['الخميس', 26, 'القمّة']].map(function (c) {
+    return E('<div class="day d"><div class="n">' + c[0] + '</div><div class="dt k">' + c[1] + '</div><div style="font-size:34px;color:#cbd5e1">نوفمبر</div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="r">' + (c[2] || 'ممتاز') + '</div></div>', '');
+  });
+  var dNote = E('<span class="scale-note" style="font-size:30px">ممتاز <span class="k">5/5</span> في أغلب موانئنا · الأيام بتوقيتك المحلي</span>', 'center', 'top:1010px;');
+  var dUrl = E('<div style="text-align:center"><div class="d" style="font-size:46px;color:#fff">افتح جدول ميناءك</div><div class="url">arabtides.com</div></div>', 'center', 'top:1110px;');
+  // S12 end
+  var eT1 = E('<span class="d t-m">البدر القادم</span>', 'center', 'top:250px;');
+  var eT2 = E('<span class="pill d sandp"><span>الخميس</span> <span class="k">24</span> <span>ديسمبر</span></span>', 'center', 'top:350px;');
+  var eT3 = E('<span class="tag big"><span class="k">356,763</span> كم · <span class="sand">أقرب من هذا</span></span>', 'center', 'top:1010px;');
+  var eSave = E('<div style="display:flex;gap:24px;direction:rtl"><span class="pill d"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>احفظ الفيديو</span><span class="pill dark d">تابعنا</span></div>', 'center', 'top:1150px;');
+
+  // ---------- subtitles ----------
+  var subEl = $('sub');
+  var REAL = DESIGN.slice();
+  function subAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var chunks = SUBS[i]; if (!chunks) { subEl.style.opacity = 0; return; }
+    var s0 = REAL[i] + LEAD[i], dur = VOICE[i];
+    var len = chunks.map(function (c) { return c.replace(/<[^>]+>/g, '').length; }), tot = len.reduce(function (a, b) { return a + b; }, 0);
+    var acc = 0, k = 0, x = (t - s0) / dur * tot;
+    for (k = 0; k < chunks.length - 1; k++) { if (x < acc + len[k]) break; acc += len[k]; }
+    var vis = t >= s0 - 0.05 && t <= s0 + dur + 0.35;
+    subEl.innerHTML = chunks[k];
+    subEl.style.opacity = vis ? 1 : 0;
+  }
+
+  // ---------- grain ----------
+  (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d'), im = g.createImageData(256, 256);
+    for (var i = 0; i < im.data.length; i += 4) { var v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); $('grain').style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  })();
+
+  // ---------- footage ----------
+  var CLIPS = { rising: 240, lowtide: 240, flood: 240, waves: 270 };
+  var ft = $('ft'), fx = ft.getContext('2d'), img = new Image(), lastSrc = '';
+  function frameSrc(clip, p) { var n = CLIPS[clip]; var i = 1 + Math.min(n - 1, Math.floor(clamp(p) * (n - 1) + 0.5)); return '../video/video-54-supermoon/footage/frames/' + clip + '/f' + String(i).padStart(3, '0') + '.jpg'; }
+  function drawFootage(clip, p, opts) {
+    opts = opts || {};
+    var src = frameSrc(clip, p);
+    var go = function () {
+      fx.save(); fx.clearRect(0, 0, W, H);
+      fx.filter = opts.filter || 'contrast(1.08) saturate(.92) brightness(.9)';
+      var z = opts.zoom || 1, w = W * z, h = H * z;
+      fx.drawImage(img, (W - w) / 2 + (opts.dx || 0), (H - h) / 2 + (opts.dy || 0), w, h);
+      fx.filter = 'none';
+      // cinematic grade: cool shadows, warm-ish highlights
+      fx.globalCompositeOperation = 'soft-light'; fx.fillStyle = opts.tint || 'rgba(20,90,140,.35)'; fx.fillRect(0, 0, W, H);
+      fx.globalCompositeOperation = 'source-over';
+      var tg = fx.createLinearGradient(0, 0, 0, 700); tg.addColorStop(0, 'rgba(1,8,20,.7)'); tg.addColorStop(1, 'rgba(1,8,20,0)'); fx.fillStyle = tg; fx.fillRect(0, 0, W, 700);
+      fx.restore();
+    };
+    if (src === lastSrc) { go(); return Promise.resolve(); }
+    lastSrc = src;
+    return new Promise(function (res) { img.onload = function () { go(); res(); }; img.onerror = function () { res(); }; img.src = src; });
+  }
+  function clearFootage() { fx.clearRect(0, 0, W, H); lastSrc = lastSrc; }
+
+  // ---------- three.js ----------
+  var T = THREE;
+  var renderer = new T.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  var scene = new T.Scene();
+  var cam = new T.PerspectiveCamera(35, W / H, 0.5, 40000);
+  var amb = new T.AmbientLight(0x6688aa, 0.12); scene.add(amb);
+  var sun = new T.DirectionalLight(0xffffff, 3.2); scene.add(sun); scene.add(sun.target);
+
+  function texFrom(src, srgb) {
+    return new Promise(function (res) {
+      var im = new Image(); im.onload = function () { var t = new T.Texture(im); t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.needsUpdate = true; res(t); };
+      im.src = src;
+    });
+  }
+
+  // geometry helpers
+  var RE = 58, RM = 20;                     // display radii (enlarged)
+  var A = 383.58, ECC = 0.05867;            // km/1000: perigee 361.07, apogee 406.10 (this year's two full moons)
+  function orbitPos(nu) { var r = A * (1 - ECC * ECC) / (1 + ECC * Math.cos(nu)); return new T.Vector3(r * Math.cos(nu), 0, -r * Math.sin(nu)); }
+  function lonlat(lat, lon, r) { var phi = (lon + 180) * Math.PI / 180, th = lat * Math.PI / 180; return new T.Vector3(-Math.cos(phi) * Math.cos(th) * r, Math.sin(th) * r, Math.sin(phi) * Math.cos(th) * r); }
+  function proj(v) { var p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, z: p.z }; }
+  function place(e, v, dx, dy) { var p = proj(v); e.style.left = (p.x + (dx || 0)) + 'px'; e.style.top = (p.y + (dy || 0)) + 'px'; return p; }
+  function setCam(pos, look, up) { cam.position.copy(pos); cam.up.copy(up || new T.Vector3(0, 1, 0)); cam.lookAt(look); cam.updateMatrixWorld(); }
+  var qa = new T.Quaternion(), qb = new T.Quaternion(), tmpCam = new T.PerspectiveCamera();
+  function camQuat(pos, look, up) { tmpCam.position.copy(pos); tmpCam.up.copy(up); tmpCam.lookAt(look); return tmpCam.quaternion.clone(); }
+  function blendCam(p0, l0, u0, p1, l1, u1, t) {
+    cam.position.copy(p0.clone().lerp(p1, t));
+    cam.quaternion.copy(camQuat(p0, l0, u0).slerp(camQuat(p1, l1, u1), t)); cam.updateMatrixWorld();
+  }
+  function glowSprite(color, size) {
+    var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d');
+    var gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, color); gr.addColorStop(0.25, color.replace('1)', '.5)')); gr.addColorStop(1, color.replace('1)', '0)'));
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    var s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
+    s.scale.set(size, size, 1); return s;
+  }
+
+  var G = {};
+  function build(tx) {
+    // stars (follow the camera, like a sky)
+    var sg = new T.BufferGeometry(), pos = [], col = [];
+    for (var i = 0; i < 4200; i++) {
+      var u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u), b = 0.35 + 0.65 * Math.pow(rnd(), 3);
+      pos.push(r * Math.cos(a) * 9000, u * 9000, r * Math.sin(a) * 9000);
+      var tint = rnd(); col.push(b * (tint > .8 ? 1 : .85), b * .92, b * (tint < .2 ? .8 : 1));
+    }
+    sg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); sg.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    G.stars = new T.Points(sg, new T.PointsMaterial({ size: 2.4, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false }));
+    scene.add(G.stars);
+
+    // Earth: day/night shader with moonlit night side, city lights and an atmosphere rim
+    G.earthMat = new T.ShaderMaterial({
+      uniforms: { day: { value: tx.day }, night: { value: tx.night }, sunDir: { value: new T.Vector3(1, 0, 0) }, moonlit: { value: 1 }, lights: { value: 1 } },
+      vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vW; void main(){ vUv=uv; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
+      fragmentShader: [
+        'uniform sampler2D day; uniform sampler2D night; uniform vec3 sunDir; uniform float moonlit; uniform float lights;',
+        'varying vec2 vUv; varying vec3 vN; varying vec3 vW;',
+        'void main(){ vec3 n=normalize(vN); float d=dot(n,normalize(sunDir)); float k=smoothstep(-0.12,0.22,d);',
+        ' vec3 dc=pow(texture2D(day,vUv).rgb,vec3(2.2)); vec3 nc=pow(texture2D(night,vUv).rgb,vec3(2.2));',
+        ' vec3 nightSide = dc*vec3(0.20,0.30,0.52)*0.42*moonlit + nc*vec3(1.0,0.72,0.42)*1.6*lights;',
+        ' vec3 daySide = dc*(0.05+1.35*max(d,0.));',
+        ' vec3 col = mix(nightSide, daySide, k);',
+        ' vec3 v=normalize(cameraPosition-vW); float rim=pow(1.-max(dot(n,v),0.),2.6);',
+        ' col += vec3(0.22,0.55,1.0)*rim*(0.35+0.9*smoothstep(-0.35,0.5,d));',
+        ' col = col/(1.+col*0.35); gl_FragColor=vec4(pow(col,vec3(1./2.2)),1.); }'
+      ].join('\n')
+    });
+    G.earth = new T.Mesh(new T.SphereGeometry(RE, 160, 120), G.earthMat); scene.add(G.earth);
+    var halo = new T.Mesh(new T.SphereGeometry(RE * 1.06, 96, 64), new T.ShaderMaterial({
+      transparent: true, depthWrite: false, side: T.BackSide, blending: T.AdditiveBlending,
+      vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+      fragmentShader: 'varying vec3 vN; varying vec3 vV; void main(){ float r=pow(max(0.,1.-abs(dot(vN,vV))),1.0); float a=smoothstep(0.0,1.0,r); gl_FragColor=vec4(vec3(0.25,0.55,1.0)*a*0.55, a*0.55); }'
+    }));
+    G.earth.add(halo); G.halo = halo;
+
+    // Moon (real LRO colour + LOLA bump)
+    G.moonMat = new T.MeshStandardMaterial({ map: tx.moon, bumpMap: tx.ldem, bumpScale: 2.2, roughness: 1, metalness: 0, emissive: 0xffffff, emissiveMap: tx.moon, emissiveIntensity: 0 });
+    G.moon = new T.Mesh(new T.SphereGeometry(RM, 192, 128), G.moonMat); scene.add(G.moon);
+
+    // Orbit ellipse (real eccentricity of this year's full moons)
+    var pts = []; for (var j = 0; j < 360; j++) pts.push(orbitPos(j / 360 * Math.PI * 2));
+    var curve = new T.CatmullRomCurve3(pts, true);
+    G.orbit = new T.Group();
+    G.orbit.add(new T.Mesh(new T.TubeGeometry(curve, 720, 1.1, 8, true), new T.MeshBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: .85 })));
+    G.orbit.add(new T.Mesh(new T.TubeGeometry(curve, 720, 4.5, 8, true), new T.MeshBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: .12, blending: T.AdditiveBlending, depthWrite: false })));
+    scene.add(G.orbit);
+    G.beam = new T.Mesh(new T.CylinderGeometry(0.9, 0.9, 1, 12, 1, true), new T.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: .8 }));
+    scene.add(G.beam);
+    G.mhalo = glowSprite('rgba(253,240,190,1)', 95); scene.add(G.mhalo);
+    G.ghost = new T.Mesh(new T.SphereGeometry(RM, 48, 32), new T.MeshBasicMaterial({ color: 0x9fb3c8, transparent: true, opacity: .18, wireframe: true }));
+    scene.add(G.ghost);
+
+    // Water bulge shell
+    G.shell = new T.Mesh(new T.SphereGeometry(RE * 1.035, 128, 96), new T.ShaderMaterial({
+      transparent: true, depthWrite: false, uniforms: { o: { value: 1 } },
+      vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+      fragmentShader: 'uniform float o; varying vec3 vN; varying vec3 vV; void main(){ float r=pow(1.-abs(dot(vN,vV)),2.2); gl_FragColor=vec4(vec3(0.2,0.8,1.0), (0.10+r*0.85)*o); }'
+    }));
+    scene.add(G.shell);
+    G.sunGlow = glowSprite('rgba(255,236,170,1)', 260); scene.add(G.sunGlow);
+    G.sunCore = glowSprite('rgba(255,255,240,1)', 70); scene.add(G.sunCore);
+
+    // Twin moons for the size comparison (placed far away, own corner of the world)
+    G.duo = new T.Group(); G.duo.position.set(0, -6000, 0);
+    G.mMay = new T.Mesh(new T.SphereGeometry(100, 128, 96), G.moonMat); G.mNov = new T.Mesh(new T.SphereGeometry(112.47, 128, 96), G.moonMat);
+    G.mMay.position.set(125, 0, 0); G.mNov.position.set(-135, 0, 0);
+    G.duo.add(G.mMay, G.mNov); scene.add(G.duo);
+
+    // Kuwait gauges (1 m = 40 units)
+    G.gauge = new T.Group(); G.gauge.position.set(20000, 0, 0);
+    var floorC = document.createElement('canvas'); floorC.width = floorC.height = 512; var fg = floorC.getContext('2d');
+    var fgr = fg.createRadialGradient(256, 256, 0, 256, 256, 256); fgr.addColorStop(0, 'rgba(45,212,191,.35)'); fgr.addColorStop(.5, 'rgba(15,61,92,.25)'); fgr.addColorStop(1, 'rgba(0,0,0,0)');
+    fg.fillStyle = fgr; fg.fillRect(0, 0, 512, 512);
+    var floor = new T.Mesh(new T.CircleGeometry(420, 64), new T.MeshBasicMaterial({ map: new T.CanvasTexture(floorC), transparent: true, depthWrite: false }));
+    floor.rotation.x = -Math.PI / 2; G.gauge.add(floor);
+    G.cols = [-82, 82].map(function (x, i) {
+      var g = new T.Group(); g.position.x = x;
+      g.add(new T.Mesh(new T.CylinderGeometry(30, 30, 190, 64, 1, true), new T.MeshStandardMaterial({ color: 0xcfe8ff, transparent: true, opacity: .13, side: T.DoubleSide, depthWrite: false, roughness: .2, metalness: .1 })));
+      g.children[0].position.y = 95;
+      [0, 190].forEach(function (y) { var r = new T.Mesh(new T.TorusGeometry(30, 1.1, 8, 64), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 })); r.rotation.x = Math.PI / 2; r.position.y = y; g.add(r); });
+      [1, 2, 3, 4].forEach(function (m) { var r = new T.Mesh(new T.TorusGeometry(30.3, .5, 6, 64), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .22 })); r.rotation.x = Math.PI / 2; r.position.y = m * 40; g.add(r); });
+      var wg = new T.CylinderGeometry(28.6, 28.6, 1, 64); wg.translate(0, 0.5, 0);
+      var water = new T.Mesh(wg, new T.MeshStandardMaterial({ color: i ? 0x14b8a6 : 0x0e7490, emissive: i ? 0x0d9488 : 0x0c4a6e, emissiveIntensity: .55, transparent: true, opacity: .82, roughness: .25 }));
+      g.add(water);
+      var top = new T.Mesh(new T.CircleGeometry(28.6, 64), new T.MeshBasicMaterial({ color: i ? 0x99f6e4 : 0x7dd3fc, transparent: true, opacity: .9 })); top.rotation.x = -Math.PI / 2; g.add(top);
+      var lo = new T.Mesh(new T.TorusGeometry(31.5, 1.3, 8, 64), new T.MeshBasicMaterial({ color: 0xfb7185 })); lo.rotation.x = Math.PI / 2; g.add(lo);
+      var hi = new T.Mesh(new T.TorusGeometry(31.5, 1.3, 8, 64), new T.MeshBasicMaterial({ color: 0xfde68a })); hi.rotation.x = Math.PI / 2; g.add(hi);
+      G.gauge.add(g);
+      return { g: g, water: water, top: top, lo: lo, hi: hi };
+    });
+    var manC = document.createElement('canvas'); manC.width = 128; manC.height = 320; var mg = manC.getContext('2d');
+    mg.fillStyle = 'rgba(230,240,250,.92)'; mg.strokeStyle = 'rgba(230,240,250,.92)'; mg.lineCap = 'round';
+    mg.beginPath(); mg.arc(52, 30, 20, 0, 7); mg.fill();                       // head
+    mg.lineWidth = 34; mg.beginPath(); mg.moveTo(52, 70); mg.lineTo(52, 170); mg.stroke(); // torso
+    mg.lineWidth = 20; mg.beginPath(); mg.moveTo(44, 170); mg.lineTo(36, 310); mg.moveTo(60, 170); mg.lineTo(70, 310); mg.stroke(); // legs
+    mg.lineWidth = 14; mg.beginPath(); mg.moveTo(52, 82); mg.lineTo(90, 130); mg.stroke(); // arm
+    mg.lineWidth = 4; mg.beginPath(); mg.moveTo(84, 140); mg.lineTo(124, 2); mg.stroke(); // rod
+    G.man = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(manC), transparent: true, depthWrite: false }));
+    G.man.center.set(0.5, 0); G.man.scale.set(28, 70, 1); G.gauge.add(G.man);
+    scene.add(G.gauge);
+
+    // Casablanca week ribbon (1 cm = 0.8 units, 1 day = 230 units)
+    G.rib = new T.Group(); G.rib.position.set(0, 0, 20000);
+    var DW = 230, YS = 0.8, h = D.curve.h, step = DW / 72;
+    var shape = new T.Shape(); shape.moveTo(0, 0);
+    h.forEach(function (v, i) { shape.lineTo(i * step, v * YS); });
+    shape.lineTo((h.length - 1) * step, 0); shape.lineTo(0, 0);
+    var rg = new T.ExtrudeGeometry(shape, { depth: 26, bevelEnabled: false, steps: 1, curveSegments: 1 });
+    var cA = new T.Color(0x0b2f4f), cB = new T.Color(0x2dd4bf), cols = [], pa = rg.attributes.position;
+    for (var v = 0; v < pa.count; v++) { var c = cA.clone().lerp(cB, clamp(pa.getY(v) / 270)); cols.push(c.r, c.g, c.b); }
+    rg.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+    G.ribMesh = new T.Mesh(rg, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .93 }));
+    G.rib.add(G.ribMesh);
+    var tp = h.map(function (v, i) { return new T.Vector3(i * step, v * YS, 26.5); });
+    G.ribTop = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(tp), 1500, 1.8, 6, false), new T.MeshBasicMaterial({ color: 0xfde68a }));
+    G.rib.add(G.ribTop);
+    for (var dd = 0; dd <= 7; dd++) {
+      var sep = new T.Mesh(new T.BoxGeometry(0.8, 300, 0.8), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .14 }));
+      sep.position.set(dd * DW, 150, 30); G.rib.add(sep);
+    }
+    var gridC = document.createElement('canvas'); gridC.width = gridC.height = 256; var gg = gridC.getContext('2d');
+    gg.strokeStyle = 'rgba(45,212,191,.35)'; gg.lineWidth = 2; gg.strokeRect(0, 0, 256, 256);
+    var gt = new T.CanvasTexture(gridC); gt.wrapS = gt.wrapT = T.RepeatWrapping; gt.repeat.set(40, 8);
+    var gfloor = new T.Mesh(new T.PlaneGeometry(2400, 480), new T.MeshBasicMaterial({ map: gt, transparent: true, opacity: .35, depthWrite: false }));
+    gfloor.rotation.x = -Math.PI / 2; gfloor.position.set(800, -0.5, 0); G.rib.add(gfloor);
+    G.DW = DW; G.YS = YS; G.step = step;
+    scene.add(G.rib);
+
+    // Port columns on the globe (peak range this week, Iran left out by the data script)
+    G.ports = new T.Group(); G.earth.add(G.ports);
+    G.pcols = D.ports.map(function (p) {
+      var after = p.nov.d !== '2026-11-24';
+      var hgt = Math.max(0.5, p.nov.r / 423 * 13);
+      var geo = new T.CylinderGeometry(0.32, 0.32, 1, 10); geo.translate(0, 0.5, 0);
+      var mat = new T.MeshBasicMaterial({ color: after ? 0x2dd4bf : 0x7c8ea3, transparent: true, opacity: 1 });
+      var m = new T.Mesh(geo, mat);
+      var base = lonlat(p.lat, p.lon, RE * 0.999);
+      m.position.copy(base); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), base.clone().normalize());
+      var cap = glowSprite(after ? 'rgba(45,212,191,1)' : 'rgba(150,170,190,1)', 2.6); G.ports.add(cap);
+      G.ports.add(m);
+      return { p: p, m: m, cap: cap, h: hgt, base: base, after: after };
+    });
+  }
+
+  function hideAll() {
+    ['mhalo', 'earth', 'moon', 'orbit', 'beam', 'ghost', 'shell', 'sunGlow', 'sunCore', 'duo', 'gauge', 'rib', 'stars', 'ports'].forEach(function (k) { G[k].visible = false; });
+  }
+  function moonFace(m, target) { m.lookAt(target); m.rotateY(-Math.PI / 2); }
+  function lightFrom(dir, target) { sun.position.copy(target.clone().add(dir.clone().normalize().multiplyScalar(1000))); sun.target.position.copy(target); sun.target.updateMatrixWorld(); }
+  function setBeam(a, b) { var d = b.clone().sub(a), L = d.length(); G.beam.position.copy(a.clone().add(b).multiplyScalar(.5)); G.beam.scale.set(1, L, 1); G.beam.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); }
+
+  // ---------- scenes ----------
+  var S = [];
+  // 0 hook: telescope footage of the Moon
+  S[0] = function (lt, L, p) {
+    // a giant 3D Moon (NASA LRO 4K colour map) rising from the bottom of the frame
+    space(); G.moon.visible = true; G.stars.visible = true;
+    G.moon.position.set(0, 0, -30000); var mp = G.moon.position;
+    G.moon.rotation.set(0.08, -Math.PI / 2 + 0.32 - p * 0.18, 0);
+    lightFrom(new T.Vector3(-0.45, 0.25, 1), mp); sun.intensity = 2.6;
+    var d = lerp(100, 92, eout(p)), yOff = lerp(19, 10.5, eout(p * 1.1));
+    setCam(mp.clone().add(new T.Vector3(0, yOff, d)), mp.clone().add(new T.Vector3(0, yOff, 0)));
+    var fp;
+    hook1.style.opacity = 1; hook1.style.transform = 'translateX(-50%) scale(' + (0.6 + 0.4 * back(lt / 0.45)) + ')';
+    hook1.style.opacity = clamp(lt / 0.12);
+    pop(hook2, lt, 0.35, undefined, 'translateX(-50%)');
+    pop(hook3, lt, 2.25, undefined, 'translateX(-50%)');
+    $('black').style.opacity = sm(L - 0.25, L, lt) * 0.0;
+    $('flash').style.opacity = sm(L - 0.18, L, lt) * 0.85;
+    return fp;
+  };
+  // 1 pull back from the Moon to the orbit
+  var nuMay = Math.PI;
+  var wideCenter = new T.Vector3(-A * ECC * 0.5, 0, 0);
+  var wideLook = wideCenter.clone().add(new T.Vector3(95, 0, 0));
+  var widePos = new T.Vector3(Math.sin(0.26) * 2450, Math.cos(0.26) * 2450, 0).add(wideLook), wideUp = new T.Vector3(-1, 0, 0);
+  S[1] = function (lt, L, p) {
+    space(); G.orbit.visible = true; G.earth.visible = true; G.moon.visible = true; G.stars.visible = true;
+    var mp = orbitPos(nuMay); G.moon.position.copy(mp); moonFace(G.moon, new T.Vector3()); G.mhalo.visible = p > 0.5; G.mhalo.position.copy(mp); G.mhalo.material.opacity = 0.55 * sm(0.5, 0.7, p); G.moonMat.emissiveIntensity = 0.9 * sm(0.4, 0.7, p);
+    lightFrom(mp.clone().negate(), mp); G.earthMat.uniforms.sunDir.value.copy(mp.clone().negate().normalize());
+    var toE = mp.clone().negate().normalize();
+    var p0 = mp.clone().add(toE.clone().multiplyScalar(RM * 3.1)).add(new T.Vector3(0, RM * 0.4, 0));
+    var t = eio(sm(0, 0.62, p));
+    cam.position.copy(p0.clone().lerp(widePos, t)); cam.up.copy(new T.Vector3(0, 1, 0).lerp(wideUp, sm(0.35, 0.95, t)).normalize());
+    cam.lookAt(mp.clone().lerp(wideLook, eio(sm(0.3, 0.95, t)))); cam.updateMatrixWorld();
+    G.orbit.children[0].material.opacity = .85 * sm(0.25, 0.55, p); G.orbit.children[1].material.opacity = .12 * sm(0.25, 0.55, p);
+    $('flash').style.opacity = 0.85 * (1 - sm(0, 0.35, lt));
+    pop(oTitle, lt, 2.2, undefined, 'translateX(-50%)');
+    pop(oNote, lt, 3.0, undefined, 'translateX(-50%)');
+    G.beam.visible = p > 0.55; setBeam(new T.Vector3().add(mp.clone().normalize().multiplyScalar(RE)), mp.clone().sub(mp.clone().normalize().multiplyScalar(RM)));
+    G.beam.scale.x = G.beam.scale.z = sm(0.55, 0.7, p);
+    place(lMay, mp, 215, 10); pop(lMay, lt, L * 0.62, undefined, 'translate(-50%,-50%)');
+    place(lEarth, new T.Vector3(), 0, 120); pop(lEarth, lt, L * 0.45, undefined, 'translate(-50%,-50%)');
+    place(lOrbit, orbitPos(Math.PI * 0.5), -120, 0); pop(lOrbit, lt, L * 0.5, undefined, 'translate(-50%,-50%)');
+  };
+  // 2 the Moon slides to perigee; the counter drops
+  S[2] = function (lt, L, p) {
+    space(); G.orbit.visible = true; G.earth.visible = true; G.moon.visible = true; G.stars.visible = true; G.ghost.visible = true; G.beam.visible = true;
+    var k = eio(sm(0.04, 0.7, p)), nu = nuMay + k * Math.PI;
+    var mp = orbitPos(nu); G.moon.position.copy(mp); moonFace(G.moon, new T.Vector3()); G.mhalo.visible = true; G.mhalo.position.copy(mp); G.mhalo.material.opacity = 0.55; G.moonMat.emissiveIntensity = 0.9;
+    G.ghost.position.copy(orbitPos(nuMay)); G.ghost.rotation.y = lt * 0.3;
+    lightFrom(mp.clone().negate(), mp); G.earthMat.uniforms.sunDir.value.copy(mp.clone().negate().normalize());
+    var wp = widePos.clone().sub(wideLook).multiplyScalar(lerp(1, 0.9, eio(p))).add(wideLook);
+    setCam(wp, wideLook, wideUp);
+    setBeam(mp.clone().normalize().multiplyScalar(RE), mp.clone().sub(mp.clone().normalize().multiplyScalar(RM)));
+    var km = lerp(D.moon.may.km, D.moon.nov.km, k);
+    $('cnum').textContent = fmt(km); $('cdiff').innerHTML = k > 0.02 ? '<span class="k">−' + fmt(D.moon.may.km - km) + '</span> كم' : '';
+    show(counter, 1, 'translateX(-50%)');
+    show(oNote, 1 - sm(0.6, 0.7, p), 'translateX(-50%)');
+    place(lMay, orbitPos(nuMay), 215, 10); show(lMay, 0.55, 'translate(-50%,-50%) scale(.85)');
+    place(lEarth, new T.Vector3(), 0, 120); show(lEarth, 1, 'translate(-50%,-50%)');
+    place(lNov, mp, 230, -70); pop(lNov, lt, L * 0.68, undefined, 'translate(-50%,-50%)');
+    pop(closest, lt, L * 0.62, undefined, 'translateX(-50%)');
+  };
+  // 3 bigger, then the pull: Sun, Earth and Moon in a line, the water bulges
+  S[3] = function (lt, L, p) {
+    space(); G.stars.visible = true;
+    var cut = 0.4;
+    if (p < cut) {
+      G.duo.visible = true;
+      var c = G.duo.position.clone();
+      var z = lerp(1150, 1080, p / cut);
+      setCam(c.clone().add(new T.Vector3(0, 0, z)), c);
+      lightFrom(new T.Vector3(0.12, 0.05, 1), c);
+      G.mMay.rotation.y = -Math.PI / 2 + 0.2; G.mNov.rotation.y = -Math.PI / 2 + 0.2;
+      var g = eout(sm(0.02, 0.2, p)); G.mNov.scale.setScalar(lerp(0.889, 1, g));
+      pop(sTitle, lt, 0.1, cut * L - 0.3, 'translateX(-50%)');
+      place(sMay, G.mMay.getWorldPosition(new T.Vector3()), 0, 175); pop(sMay, lt, 0.3, cut * L - 0.3, 'translate(-50%,-50%)');
+      place(sNov, G.mNov.getWorldPosition(new T.Vector3()), 0, 190); pop(sNov, lt, 0.5, cut * L - 0.3, 'translate(-50%,-50%)');
+      [pTitle, pSub, pSun, pMoon, pLine].forEach(function (e) { show(e, 0); });
+    } else {
+      var q = (p - cut) / (1 - cut), lq = lt - cut * L;
+      G.earth.visible = true; G.moon.visible = true; G.shell.visible = true; G.sunGlow.visible = true; G.sunCore.visible = true;
+      var mp = new T.Vector3(-98, -98, 0); G.moon.position.copy(mp); moonFace(G.moon, new T.Vector3());
+      G.sunGlow.position.set(112, 112, -40); G.sunCore.position.set(112, 112, -40); G.sunGlow.scale.set(150, 150, 1);
+      lightFrom(new T.Vector3(0.75, 0.75, 0.9), new T.Vector3());
+      G.earthMat.uniforms.sunDir.value.set(1, 1, 0.3).normalize();
+      var a = lerp(-0.25, 0.25, q);
+      setCam(new T.Vector3(Math.sin(a) * 900, 0, Math.cos(a) * 900), new T.Vector3(0, 0, 0));
+      var kk = 0.28 * eout(sm(0.15, 0.6, q)) * (1 + 0.04 * Math.sin(lq * 3));
+      G.shell.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(1, 1, 0).normalize());
+      G.shell.scale.set(1 - kk * 0.4, 1 + kk, 1 - kk * 0.4);
+      G.shell.material.uniforms.o.value = sm(0.05, 0.3, q);
+      $('flash').style.opacity = 0.9 * (1 - sm(0, 0.35, lq));
+      pop(pTitle, lq, 0.5, undefined, 'translateX(-50%)'); pop(pSub, lq, 0.8, undefined, 'translateX(-50%)');
+      place(pSun, new T.Vector3(112, 112, -40), -40, 110); pop(pSun, lq, 1.0, undefined, 'translate(-50%,-50%)');
+      place(pMoon, mp, 0, -90); pop(pMoon, lq, 1.2, undefined, 'translate(-50%,-50%)');
+      pop(pLine, lq, 2.2, undefined, 'translateX(-50%)');
+      [sTitle, sMay, sNov].forEach(function (e) { show(e, 0); });
+    }
+  };
+  // 4 Kuwait: May full-moon week vs this week (glass gauges)
+  S[4] = function (lt, L, p) {
+    studio('radial-gradient(ellipse 90% 60% at 50% 55%, #0f3d5c 0%, #071a2e 55%, #01040b 100%)');
+    G.gauge.visible = true;
+    var c = G.gauge.position.clone().add(new T.Vector3(0, 100, 0));
+    var a = lerp(0.22, -0.12, eio(p));
+    setCam(c.clone().add(new T.Vector3(Math.sin(a) * 900, lerp(170, 110, p), Math.cos(a) * 900)), c.clone().add(new T.Vector3(0, -50, 0)));
+    lightFrom(new T.Vector3(0.4, 1, 0.8), c);
+    var vals = [[D.kuwaitMay.lo, D.kuwaitMay.hi, 0.10, 0.42], [D.detail['kuwait-city'][5].lo, D.detail['kuwait-city'][5].hi, 0.50, 0.82]];
+    vals.forEach(function (v, i) {
+      var col = G.cols[i], f = eio(sm(v[2], v[3], p));
+      var lev = Math.max(0.5, (lerp(v[0], v[1], f)) / 100 * 40) * (p < v[2] ? (v[0] / 100 * 40 > 0 ? 1 : 1) : 1);
+      col.water.scale.y = lev; col.top.position.y = lev;
+      col.lo.position.y = v[0] / 100 * 40; col.hi.position.y = v[1] / 100 * 40;
+      col.hi.visible = f > 0.98; col.lo.visible = p > v[2] - 0.05;
+      var rng = (v[1] - v[0]) * f / 100;
+      $(i ? 'knv' : 'kmv').textContent = rng.toFixed(2);
+      var tw = G.gauge.position.clone().add(new T.Vector3(col.g.position.x, lev + 32, 0));
+      place(i ? kNovV : kMayV, tw, 0, -10); pop(i ? kNovV : kMayV, lt, v[2] * L, undefined, 'translate(-50%,-50%)');
+      place(i ? kNovL : kMayL, G.gauge.position.clone().add(new T.Vector3(col.g.position.x, -8, 0)), 0, 70); pop(i ? kNovL : kMayL, lt, 0.2 + i * 0.3, undefined, 'translate(-50%,-50%)');
+    });
+    G.man.position.set(0, 0, 10);
+    place(kMan, G.gauge.position.clone().add(new T.Vector3(0, 0, 10)), 0, 34); pop(kMan, lt, 1.0, undefined, 'translate(-50%,-50%)');
+    kTicks.forEach(function (e, m) { place(e, G.gauge.position.clone().add(new T.Vector3(G.cols[0].g.position.x + 46, (m + 1) * 40, 0)), 0, 0); pop(e, lt, 0.6, undefined, 'translate(-50%,-50%)'); });
+    place(kDiff, G.gauge.position.clone().add(new T.Vector3(0, 150, 0)), 0, 0); pop(kDiff, lt, 0.86 * L, undefined, 'translate(-50%,-50%)');
+    pop(kTitle, lt, 0.05, undefined, 'translateX(-50%)'); pop(kSub, lt, 0.4, undefined, 'translateX(-50%)');
+    $('black').style.opacity = 1 - sm(0, 0.3, lt);
+  };
+  // 5 Casablanca week: the 3D tide ribbon, full moon Tue, peak Thu
+  S[5] = function (lt, L, p) {
+    studio('linear-gradient(#01040b 0%, #071a2e 45%, #0b2540 100%)');
+    G.rib.visible = true;
+    var DW = G.DW, o = G.rib.position;
+    var x0 = lerp(1.2, 3.6, eio(sm(0, 0.92, p))) * DW;
+    var look = o.clone().add(new T.Vector3(x0 + 200, 40, 0));
+    setCam(o.clone().add(new T.Vector3(x0 - 520, 560, 1250)), look);
+    rDay.forEach(function (e, i) {
+      var pp = place(e, o.clone().add(new T.Vector3((i + 0.5) * DW, -4, 30)), 0, 44);
+      var vis = pp.x > -100 && pp.x < W + 100 ? 1 : 0;
+      e.style.opacity = vis * sm(0.1, 0.5, lt); e.style.transform = 'translate(-50%,-50%)';
+      e.style.filter = (i === 2 || i === 4) ? 'none' : 'opacity(.8)';
+    });
+    // Tue = day index 2, peak Thu = 4
+    var tueMax = 0, thuI = 0, thuMax = 0;
+    for (var i = 2 * 72; i < 3 * 72; i++) tueMax = Math.max(tueMax, D.curve.h[i]);
+    for (var j = 4 * 72; j < 5 * 72; j++) if (D.curve.h[j] > thuMax) { thuMax = D.curve.h[j]; thuI = j; }
+    place(rMoon, o.clone().add(new T.Vector3(2.5 * DW, tueMax * G.YS + 30, 13)), 0, -95); pop(rMoon, lt, 2.1, undefined, 'translate(-50%,-50%)');
+    place(rPeak, o.clone().add(new T.Vector3(thuI * G.step, thuMax * G.YS + 10, 13)), 0, -70); pop(rPeak, lt, 4.1, undefined, 'translate(-50%,-50%)');
+    pop(rTitle, lt, 0.05, undefined, 'translateX(-50%)');
+    $('black').style.opacity = 1 - sm(0, 0.3, lt);
+  };
+  // 6 globe: 51 of 63 ports peak after the full moon
+  var g6Pos = lonlat(2, 27, 320), g6Look = lonlat(20, 27, RE * 0.55);
+  S[6] = function (lt, L, p) {
+    space(); G.earth.visible = true; G.stars.visible = true; G.ports.visible = true;
+    G.earthMat.uniforms.sunDir.value.copy(lonlat(5, -120, 1)); G.earthMat.uniforms.moonlit.value = 2.3; G.earthMat.uniforms.lights.value = 0.8;
+    var far = lonlat(10, 5, 620);
+    blendCam(far, new T.Vector3(), new T.Vector3(0, 1, 0), g6Pos, g6Look, new T.Vector3(0, 1, 0), eio(sm(0, 0.45, p)));
+    var n = 0;
+    G.pcols.forEach(function (c) {
+      var st = 0.25 + (c.p.lon + 18) / 80 * 0.35, g = eout(sm(st, st + 0.12, p));
+      c.m.scale.set(1, Math.max(0.001, c.h * g), 1);
+      c.m.material.color.set(c.after ? 0x2dd4bf : 0x7c8ea3); c.m.material.opacity = 1;
+      c.cap.position.copy(c.base.clone().normalize().multiplyScalar(RE + c.h * g)); c.cap.material.opacity = g;
+      if (c.after && g > 0.5) n++;
+    });
+    $('gnum').textContent = n;
+    pop(gTitle, lt, 0.1, undefined, 'translateX(-50%)');
+    pop(gCount, lt, L * 0.3, undefined, 'translateX(-50%)'); pop(gLeg, lt, L * 0.45, undefined, 'translateX(-50%)');
+    $('black').style.opacity = 1 - sm(0, 0.35, lt);
+  };
+  // 7 globe: Gulf of Aden and the Horn of Africa, the year's biggest tide
+  S[7] = function (lt, L, p) {
+    space(); G.earth.visible = true; G.stars.visible = true; G.ports.visible = true;
+    G.earthMat.uniforms.sunDir.value.copy(lonlat(5, -120, 1)); G.earthMat.uniforms.moonlit.value = 2.3; G.earthMat.uniforms.lights.value = 0.8;
+    var pos = lonlat(-8, 47, 165), look = lonlat(8, 46.5, RE);
+    blendCam(g6Pos, g6Look, new T.Vector3(0, 1, 0), pos, look, new T.Vector3(0, 1, 0), eio(sm(0, 0.5, p)));
+    var hl = sm(0.3, 0.5, p);
+    G.pcols.forEach(function (c) {
+      var top = RANK1.indexOf(c.p.id) >= 0;
+      c.m.scale.set(top ? 1 + hl * 1.4 : 1, c.h * (top ? 1 + 0.25 * hl : 1), top ? 1 + hl * 1.4 : 1);
+      c.m.material.color.set(top ? new T.Color(0x2dd4bf).lerp(new T.Color(0xfde68a), hl) : (c.after ? 0x2dd4bf : 0x7c8ea3));
+      c.m.material.opacity = top ? 1 : 1 - 0.6 * hl;
+      c.cap.position.copy(c.base.clone().normalize().multiplyScalar(RE + c.h * (top ? 1 + 0.25 * hl : 1))); c.cap.material.opacity = top ? 1 : 1 - 0.7 * hl;
+    });
+    var offs = { aden: [-60, -80], djibouti: [-170, 10], berbera: [40, 70], mukalla: [60, -130], shihr: [170, -40], mogadishu: [0, 60] };
+    RANK1.forEach(function (id, i) {
+      var c = G.pcols.find(function (q) { return q.p.id === id; });
+      place(rankLbl[id], c.base.clone().normalize().multiplyScalar(RE + c.h * 1.25), offs[id][0], offs[id][1]);
+      pop(rankLbl[id], lt, L * 0.35 + i * 0.35, undefined, 'translate(-50%,-50%)');
+    });
+    pop(yTitle, lt, 0.4, undefined, 'translateX(-50%)');
+    show(gCount, 1 - sm(0, 0.4, lt), 'translateX(-50%)'); show(gLeg, 1 - sm(0, 0.4, lt), 'translateX(-50%)'); show(gTitle, 1 - sm(0, 0.3, lt), 'translateX(-50%)');
+    $('flash').style.opacity = sm(L - 0.2, L, lt) * 0.0;
+    $('black').style.opacity = sm(L - 0.3, L, lt);
+  };
+  // fish line-art swimming toward the shore (S8)
+  var fishSvg = $('fish');
+  (function () {
+    var html = '';
+    for (var i = 0; i < 7; i++) html += '<g class="f" opacity=".9"><path d="M0 0 C 26 -18 64 -18 86 0 C 64 18 26 18 0 0 Z M86 0 L 112 -16 L 106 0 L 112 16 Z" fill="rgba(45,212,191,.16)" stroke="#a7f3d0" stroke-width="3.2" stroke-linejoin="round" style="filter:drop-shadow(0 0 8px #2dd4bf)"/><circle cx="20" cy="-3" r="3.4" fill="#a7f3d0"/></g>';
+    fishSvg.innerHTML = html;
+  })();
+  var FISH = [[170, 640, 0], [430, 720, .3], [720, 600, .6], [900, 780, .2], [300, 900, .8], [620, 960, .45], [860, 1040, .7]];
+  S[8] = function (lt, L, p) {
+    var pr = drawFootage('rising', p, { zoom: 1.02 + 0.06 * p });
+    fishSvg.style.opacity = sm(0.8, 1.6, lt);
+    var fs = fishSvg.querySelectorAll('.f');
+    FISH.forEach(function (f, i) {
+      var tt = lt + f[2] * 3, x = f[0] + Math.sin(tt * 1.3 + i) * 30, y = f[1] + 160 * sm(0, L, lt) - (i % 2) * 40, a = -90 + Math.sin(tt * 2 + i) * 14;
+      fs[i].setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + (a + 180) + ') scale(1.35)');
+    });
+    pop(fTitle, lt, 0.3, undefined, 'translateX(-50%)');
+    $('black').style.opacity = 1 - sm(0, 0.3, lt);
+    return pr;
+  };
+  S[9] = function (lt, L, p) {
+    var pr = drawFootage('lowtide', p, { zoom: 1.03 + 0.05 * p, filter: 'contrast(1.1) saturate(.9) brightness(.92)' });
+    pop(lTitle, lt, 0.3, undefined, 'translateX(-50%)');
+    arcA.style.left = '330px'; arcA.style.top = '780px'; arcAL.style.left = '460px'; arcAL.style.top = '720px';
+    arcB.style.left = '640px'; arcB.style.top = '1150px'; arcBL.style.left = '740px'; arcBL.style.top = '1090px';
+    var pa = sm(2.2, 2.7, lt), pb = sm(3.6, 4.1, lt), pulse = 1 + 0.06 * Math.sin(lt * 6);
+    show(arcA, pa, 'scale(' + pa * pulse + ')'); show(arcB, pb, 'scale(' + pb * pulse + ')');
+    pop(arcAL, lt, 2.4, undefined, 'translate(-50%,-50%)'); pop(arcBL, lt, 3.8, undefined, 'translate(-50%,-50%)');
+    pop(tip, lt, 4.9, undefined, 'translateX(-50%)');
+    $('black').style.opacity = 1 - sm(0, 0.25, lt);
+    return pr;
+  };
+  S[10] = function (lt, L, p) {
+    var pr = drawFootage('flood', p, { zoom: 1.02 + 0.05 * p, filter: 'contrast(1.18) saturate(.95) brightness(' + lerp(.9, .74, p) + ')', tint: 'rgba(10,60,110,.45)' });
+    pop(wTitle, lt, 0.3, undefined, 'translateX(-50%)');
+    var s = sm(2.8, 3.1, lt);
+    show(stamp, s, 'translateX(-50%) rotate(-4deg) scale(' + (1.5 - 0.5 * eout((lt - 2.8) / 0.3)) + ')');
+    $('black').style.opacity = 1 - sm(0, 0.25, lt);
+    return pr;
+  };
+  S[11] = function (lt, L, p) {
+    var pr = drawFootage('waves', p, { zoom: 1.08, filter: 'blur(5px) brightness(.55) saturate(.8)', tint: 'rgba(10,40,80,.5)' });
+    pop(dTitle, lt, 0.2, undefined, 'translateX(-50%)');
+    dCards.forEach(function (e, i) {
+      var a = 0.9 + i * 0.45, g = eout((lt - a) / 0.5);
+      e.style.left = (880 - i * 340) + 'px'; e.style.top = '470px';
+      show(e, lt < a ? 0 : g, 'translateX(-50%) perspective(900px) rotateY(' + ((1 - g) * -70) + 'deg) translateY(' + ((1 - g) * 40) + 'px)');
+    });
+    pop(dNote, lt, 2.6, undefined, 'translateX(-50%)');
+    pop(dUrl, lt, 3.4, undefined, 'translateX(-50%)');
+    $('black').style.opacity = 1 - sm(0, 0.25, lt);
+    return pr;
+  };
+  S[12] = function (lt, L, p) {
+    space(); G.moon.visible = true; G.stars.visible = true;
+    G.moon.position.set(0, 0, -30000);
+    var mp = G.moon.position;
+    G.moon.rotation.set(0.05, -Math.PI / 2 + 0.2 - p * 0.3, 0);
+    lightFrom(new T.Vector3(0.25, 0.1, 1), mp); sun.intensity = 1.9;
+    setCam(mp.clone().add(new T.Vector3(0, -4, lerp(150, 128, eio(p)))), mp.clone().add(new T.Vector3(0, -4, 0)));
+    pop(eT1, lt, 0.3, undefined, 'translateX(-50%)'); pop(eT2, lt, 0.6, undefined, 'translateX(-50%)');
+    pop(eT3, lt, 1.8, undefined, 'translateX(-50%)'); pop(eSave, lt, 3.0, undefined, 'translateX(-50%)');
+    $('black').style.opacity = 1 - sm(0, 0.4, lt);
+  };
+
+  var bg = $('bg');
+  function space() { bg.style.background = '#01040b'; G.earthMat.uniforms.moonlit.value = 1; G.earthMat.uniforms.lights.value = 1; G.earth.position.set(0, 0, 0); }
+  function studio(css) { bg.style.background = css; }
+
+  var CUSE = { 8: 'ft', 9: 'ft', 10: 'ft', 11: 'ft' };
+  function drawAt(t) {
+    var i = 0; while (i < REAL.length - 2 && t >= REAL[i + 1]) i++;
+    var L = REAL[i + 1] - REAL[i], lt = t - REAL[i], p = clamp(lt / L);
+    all.forEach(function (e) { e.style.opacity = 0; });
+    $('flash').style.opacity = 0; $('black').style.opacity = 0; fishSvg.style.opacity = 0;
+    hideAll(); sun.intensity = 3.2; G.moonMat.emissiveIntensity = 0;
+    var foot = CUSE[i] === 'ft';
+    $('ft').style.opacity = foot ? 1 : 0; $('gl').style.opacity = foot ? 0 : 1;
+    if (foot) bg.style.background = '#01040b';
+    var r = S[i](lt, L, p);
+    if (!foot) {
+      G.stars.position.copy(cam.position);
+      renderer.render(scene, cam);
+    }
+    subAt(t);
+    var cr = location.search.indexOf('cover') >= 0 ? '' : CREDITS[i]; $('credit').textContent = cr || ''; $('credit').style.opacity = cr ? 1 : 0;
+    $('grain').style.backgroundPosition = Math.floor(rnd() * 256) + 'px ' + Math.floor(rnd() * 256) + 'px';
+    return r;
+  }
+
+  window.setTimeline = function (real) { REAL = real; window.DURATION = real[real.length - 1]; };
+  window.DURATION = DESIGN[DESIGN.length - 1];
+  Promise.all([texFrom(TEX['earth-day']), texFrom(TEX['earth-night']), texFrom(TEX['moon-color'], true), texFrom(TEX['moon-ldem'])]).then(function (tx) {
+    build({ day: tx[0], night: tx[1], moon: tx[2], ldem: tx[3] });
+    window.renderAt = function (t) { seed = 1 + Math.floor(t * 30) * 7919 % 2147483646; return drawAt(t); };
+    var q = new URLSearchParams(location.search);
+    window.renderAt(q.has('t') ? +q.get('t') : 0);
+  });
+})();
+</script>
+</body>
+</html>
