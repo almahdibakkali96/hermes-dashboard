@@ -19,6 +19,7 @@ import { altNamesAr, frenchName, nameWithAlts } from '../../lib/portNames';
 import { CAL, forPort, hasCalendar, portYearSummary } from '../../lib/calendar';
 import PortMiniMap from '../../components/PortMiniMap.astro';
 import { isWorld } from '../../lib/regions';
+import { portNotes } from '../../data/port-notes';
 
 export function getStaticPaths() {
   return placesIndex.map((p: { id: string }) => ({ params: { id: p.id } }));
@@ -36,6 +37,7 @@ const constituents = port.constituents as Record<string, { amp: number; phase: n
 const waves = Object.entries(constituents).filter(([name]) => name !== DATUM_KEY);
 const datumCm = Math.round(constituents[DATUM_KEY]?.amp ?? 0);
 const portFish = fishForPort(id!);
+const notes = portNotes[id!];
 
 // "Today" is the port's local date; the daily refresh rebuilds just after each timezone's midnight
 const now = new Date();
@@ -160,7 +162,8 @@ const leadingBlanks = (firstWeekday + 1) % 7;
 const calWeekdays = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
 
 // Name in the title as people search it (Search Console: "المد والجزر الكويت", never "مدينة الكويت")
-const TITLE_NAME: Record<string, string> = { 'kuwait-city': 'الكويت' };
+// Searches name the country for these capitals («المد والجزر قطر»: 831 impressions, 1 click by Dec 2026)
+const TITLE_NAME: Record<string, string> = { 'kuwait-city': 'الكويت', doha: 'الدوحة (قطر)' };
 // Leads with the words people type ("المد والجزر الدار البيضاء", "جدول المد والجزر في …", "حالة الصيد اليوم")
 const title = `المد والجزر في ${TITLE_NAME[port.id] || port.name_ar} اليوم — جدول 7 أيام وحالة الصيد`;
 const pageUrl = new URL(`${BASE}ports/${port.id}`, Astro.site).href;
@@ -306,7 +309,7 @@ const pageJsonLd = [
 ];
 ---
 
-<BaseLayout title={title} jsonLd={pageJsonLd} description={metaDescription}>
+<BaseLayout title={title} jsonLd={pageJsonLd} description={metaDescription} ads={!!notes}>
   <!-- Hero -->
   <section class="hero">
     <div class="max-w-6xl mx-auto px-4 pt-8 pb-20 sm:pb-24">
@@ -518,6 +521,20 @@ const pageJsonLd = [
             ))}
           </ul>
         </section>
+
+        <!-- Written for this port alone (src/data/port-notes.ts) -->
+        {notes && <section class="card p-5" aria-labelledby="notes-title">
+          <h2 id="notes-title" class="text-lg font-semibold display">البحر في {port.name_ar}</h2>
+          {notes.sections.map(s => (
+            <>
+              <h3 class="mt-4 font-semibold">{s.h}</h3>
+              <p class="mt-1 text-[0.95rem] leading-relaxed text-[var(--text-secondary)]">{s.p}</p>
+            </>
+          ))}
+          <p class="mt-4 text-xs text-[var(--text-muted)] leading-relaxed">
+            المصادر: {notes.sources.map((s, i) => <>{i > 0 && '، '}<a href={s.url} rel="noopener" target="_blank" class="underline"><bdi dir="rtl">{s.label}</bdi></a></>)}. أوقات المد وارتفاعاته من حساباتنا. راجعنا هذه المعلومات في <time datetime={notes.checked} class="latin whitespace-nowrap">{notes.checked}</time>.
+          </p>
+        </section>}
 
         <!-- Monthly calendar + fishing summary -->
         <section class="card p-5" aria-labelledby="cal-title">

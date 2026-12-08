@@ -39,3 +39,18 @@ expo/
 # Email campaign: real contact lists stay local
 brand/campaign-10k/06-email/input/
 brand/campaign-10k/06-email/output/
+
+# Search Console exports and business planning: private, kept local
+arabtides.com-Performance-*
+brand/arabtides.com-Performance-*
+founder/
+
+# Brand media too heavy for the repo (sources, scripts and captions are committed; renders, footage and
+# voice takes stay local): video renders and their folders, the Lemo film library, downloaded photos
+brand/Lemo/
+brand/video/*
+!brand/video/*.txt
+brand/photos-generic/*
+!brand/photos-generic/credits.json
+brand/**/*.mp4
+brand/series/golden-hour/photos/*/*_*.jpg
